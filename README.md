@@ -36,7 +36,7 @@ An educational arcade collection for Preschool through 5th Grade, written in Rus
 ### Content
 
 - Seven grades, Preschool through 5th. Math questions scale from counting through arithmetic, fractions, percentages, pre-algebra, area and ratios (`src/question.rs`).
-- 145 generated lessons (72 math, 73 literacy) for Kindergarten through 5th Grade, compiled into the binary from a separate lesson-plan corpus, plus 24 hand-tuned Pre-K lessons (`src/lesson_plans.rs`).
+- 145 generated lessons (72 math, 73 literacy) for Kindergarten through 5th Grade, compiled into the binary from a separate lesson-plan corpus, plus 27 hand-tuned Pre-K lessons (`src/lesson_plans.rs`).
 - Filling the 10-star meter offers a grade-up ceremony. Moving up is always the player's choice.
 
 ### Where it is going
