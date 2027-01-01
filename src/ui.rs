@@ -339,7 +339,7 @@ pub fn draw_hud(grade: &Grade, score: u32, lives: u8, wave: usize, question_text
 
     // Score (top-center)
     let score_txt = format!("SCORE: {}", score);
-    let tm = measure_text(&score_txt, None, font_size as u16, 1.0);
+    let tm = measure_text(&score_txt, None, font_size, 1.0);
     draw_text(
         &score_txt,
         center_x() - tm.w / 2.0,
@@ -350,7 +350,7 @@ pub fn draw_hud(grade: &Grade, score: u32, lives: u8, wave: usize, question_text
 
     // Wave number (top-right)
     let wave_txt = format!("WAVE: {}", wave);
-    let tm_w = measure_text(&wave_txt, None, font_size as u16, 1.0);
+    let tm_w = measure_text(&wave_txt, None, font_size, 1.0);
     draw_text(
         &wave_txt,
         screen::screen_w() - tm_w.w - 10.0,
@@ -528,7 +528,7 @@ fn draw_question_banner(text: &str) {
     // Question text (centered in banner)
     set_color(YELLOW);
     for (i, line) in lines.iter().enumerate() {
-        let tm = measure_text(line, None, font_size as u16, 1.0);
+        let tm = measure_text(line, None, font_size, 1.0);
         draw_text(
             line,
             center_x() - tm.w / 2.0,
@@ -693,6 +693,8 @@ fn draw_star_map_background() {
     }
 }
 
+// Layout rectangle plus the palette colors the scene draws with.
+#[allow(clippy::too_many_arguments)]
 fn draw_mobile_space_scene(
     x: f32,
     y: f32,
@@ -865,6 +867,8 @@ fn draw_stone_frame(x: f32, y: f32, w: f32, h: f32, stone: Color, stone_light: C
     }
 }
 
+// Layout rectangle plus the palette colors the scene draws with.
+#[allow(clippy::too_many_arguments)]
 fn draw_title_scene(
     x: f32,
     y: f32,
@@ -907,6 +911,8 @@ fn draw_title_scene(
     draw_rectangle_lines(x + 172.0, y + 278.0, 44.0, 28.0);
 }
 
+// Layout rectangle plus the palette colors the scene draws with.
+#[allow(clippy::too_many_arguments)]
 fn draw_adventure_menu(
     x: f32,
     y: f32,
@@ -973,6 +979,8 @@ fn draw_adventure_menu(
     }
 }
 
+// Layout rectangle plus the palette colors the scene draws with.
+#[allow(clippy::too_many_arguments)]
 fn draw_adventure_menu_row(
     rx: f32,
     ry: f32,

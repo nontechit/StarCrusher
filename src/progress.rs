@@ -298,16 +298,20 @@ mod tests {
             Grade::FourthGrade,
             Grade::FifthGrade,
         ] {
-            let mut p = PlayerProgress::default();
-            p.grade_index = grade.index() as u8;
+            let p = PlayerProgress {
+                grade_index: grade.index() as u8,
+                ..Default::default()
+            };
             assert_eq!(p.grade(), grade);
         }
     }
 
     #[test]
     fn progress_serialises_and_deserialises() {
-        let mut original = PlayerProgress::default();
-        original.grade_index = 2;
+        let mut original = PlayerProgress {
+            grade_index: 2,
+            ..Default::default()
+        };
         original.add_stars(5);
         original.record_best(AcademyGame::MeteorCatch, 3);
         original.record_best(AcademyGame::NumberRain, 1);

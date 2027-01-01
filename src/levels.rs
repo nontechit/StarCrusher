@@ -1,6 +1,9 @@
 use macroquad::prelude::*;
 
 /// Represents each grade level from Preschool through 5th Grade.
+// The "Grade" suffix mirrors how the grades are spoken ("First Grade"), so the
+// variant names stay as they are.
+#[allow(clippy::enum_variant_names)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Grade {
     Preschool,

@@ -392,12 +392,14 @@ impl MeteorCatch {
             // Collision with shield: meteor bottom crosses shield top while
             // within shield horizontal span.
             let m_bottom = m.y + METEOR_R;
-            if m_bottom >= shield_top && m.y <= SHIELD_Y + SHIELD_H {
-                if m.x >= shield_left - METEOR_R * 0.6 && m.x <= shield_right + METEOR_R * 0.6 {
-                    m.state = MeteorState::Hit;
-                    m.flash_until = get_time() + 0.25;
-                    continue;
-                }
+            if m_bottom >= shield_top
+                && m.y <= SHIELD_Y + SHIELD_H
+                && m.x >= shield_left - METEOR_R * 0.6
+                && m.x <= shield_right + METEOR_R * 0.6
+            {
+                m.state = MeteorState::Hit;
+                m.flash_until = get_time() + 0.25;
+                continue;
             }
 
             // Passed the shield line entirely

@@ -241,7 +241,7 @@ impl FrogLane {
         // Only spawn in danger lanes (1..LANES-1) — never goal (0) or start (6).
         for lane in 1..(LANES - 1) {
             let y = Self::lane_y(lane);
-            let is_river = lane >= 2 && lane <= 4;
+            let is_river = (2..=4).contains(&lane);
             let count: u8 = if is_river { river_count } else { road_count };
 
             // Consistent, readable speed per lane type and a single direction per
@@ -840,7 +840,7 @@ impl FrogLane {
         );
 
         // PLAY button (pulsing)
-        let pulse = ((self.time * 3.0).sin() * 0.15 + 0.85) as f32;
+        let pulse = (self.time * 3.0).sin() * 0.15 + 0.85;
         let play_color = Color::new(0.20, 0.85 * pulse, 0.40, 1.0);
         let r = select_play_rect();
         filled_pill(
@@ -879,7 +879,7 @@ impl FrogLane {
 
             if lane == 0 || lane == LANES - 1 {
                 self.draw_grass(top);
-            } else if lane >= 2 && lane <= 4 {
+            } else if (2..=4).contains(&lane) {
                 self.draw_water(top, lane);
             } else {
                 self.draw_road(top, &lesson);
@@ -1491,7 +1491,7 @@ fn lane_bg_color(lane: i32, lesson: &LessonPlan) -> Color {
         .math
         .map(|m| m.concept)
         .unwrap_or(MathConcept::Counting);
-    let is_river = lane >= 2 && lane <= 4;
+    let is_river = (2..=4).contains(&lane);
     let is_grass = lane == 0 || lane == LANES - 1;
     if matches!(concept, MathConcept::Colors) {
         if lesson.id == "PK-MATH-07" {
@@ -1552,7 +1552,7 @@ fn lane_label(lane: i32, lesson: &LessonPlan) -> &'static str {
             0 => "GOAL",
             6 => "START",
             1 | 5 => "ROAD",
-            2 | 3 | 4 => "RIVER",
+            2..=4 => "RIVER",
             _ => "",
         }
     }
@@ -1746,7 +1746,7 @@ fn hazard_color(h: &Hazard, lesson: &LessonPlan) -> Color {
         }
         MathConcept::Patterns => {
             if h.kind == 0 {
-                if h.pat_idx % 2 == 0 {
+                if h.pat_idx.is_multiple_of(2) {
                     Color::from_rgba(220, 60, 60, 255)
                 } else {
                     Color::from_rgba(60, 110, 230, 255)
@@ -1816,7 +1816,7 @@ fn hazard_label(h: &Hazard, lesson: &LessonPlan) -> &'static str {
         }
         MathConcept::Patterns => {
             if h.kind == 0 {
-                if h.pat_idx % 2 == 0 {
+                if h.pat_idx.is_multiple_of(2) {
                     "A"
                 } else {
                     "B"

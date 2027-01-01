@@ -648,9 +648,7 @@ impl PlasmaBreaker {
             let text = b.value.to_string();
             let ts = fit_text(&text, 28, bw - 10.0, 14);
             let tm = measure_text(&text, None, ts, 1.0);
-            let text_col = if flashing {
-                WHITE
-            } else if b.is_correct {
+            let text_col = if flashing || b.is_correct {
                 WHITE
             } else {
                 Color {

@@ -542,7 +542,6 @@ impl Game {
         {
             self.mode = GameMode::StarAcademyHub;
             set_site_exit_visible(false);
-            return;
         }
         // Native: reload back to the HTML landing (or stay on the canvas title).
         #[cfg(not(target_arch = "wasm32"))]
