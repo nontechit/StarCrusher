@@ -15,16 +15,17 @@
 // Stars: win→3, lose with ≥3→2, lose with 1-2→1, 0→0.
 
 use crate::levels::Grade;
-use crate::question::{generate_question, Question};
+use crate::question::{generate_number_target_question, Question};
 use crate::random;
 use crate::screen;
+use crate::shapes::filled_pill;
 use crate::theme;
 use macroquad::prelude::*;
 
 // ── Tunables ──────────────────────────────────────────────────────────────────
 
 pub const WIN_CORRECT: u8 = 5;
-pub const MAX_LIVES:   u8 = 3;
+pub const MAX_LIVES: u8 = 3;
 
 const SW: f32 = 720.0;
 const SH: f32 = 1280.0;
@@ -40,42 +41,42 @@ const BLOCK_GAP: f32 = 8.0;
 // Total grid width: COLS*(BLOCK_W+BLOCK_GAP) - BLOCK_GAP = 5*134 - 8 = 662
 // Centre in SW=720 → left edge = (720-662)/2 = 29
 const BLOCK_LEFT: f32 = 29.0;
-const BLOCK_TOP:  f32 = 252.0;
+const BLOCK_TOP: f32 = 252.0;
 
 // Ball
 const BALL_R: f32 = 15.0;
 const BALL_BASE_SPEED: f32 = 5.6; // px/frame at grade 0
 
 // Walls
-const TOP_WALL:  f32 = 228.0;  // bounce ceiling (below header)
+const TOP_WALL: f32 = 228.0; // bounce ceiling (below header)
 const LEFT_WALL: f32 = 0.0;
 const RIGHT_WALL: f32 = SW;
 
 // Paddle
-const PAD_W:  f32 = 190.0;
-const PAD_H:  f32 = 26.0;
-const PAD_Y:  f32 = 1110.0; // centre-y
+const PAD_W: f32 = 190.0;
+const PAD_H: f32 = 26.0;
+const PAD_Y: f32 = 1110.0; // centre-y
 const PAD_X_MIN: f32 = PAD_W / 2.0 + 10.0;
 const PAD_X_MAX: f32 = SW - PAD_W / 2.0 - 10.0;
 
 // Header
-const HOME_X: f32 =  24.0;
-const HOME_Y: f32 =  24.0;
+const HOME_X: f32 = 24.0;
+const HOME_Y: f32 = 24.0;
 const HOME_W: f32 = 110.0;
-const HOME_H: f32 =  56.0;
+const HOME_H: f32 = 56.0;
 
 // Colors — GW blue & gold palette (see theme.rs).
-const C_BG:        Color = theme::BG_TOP;
+const C_BG: Color = theme::BG_TOP;
 const C_HEADER_BG: Color = theme::PANEL;
-const C_HOME_BG:   Color = theme::BUTTON;
-const C_BALL:      Color = theme::GOLD;
+const C_HOME_BG: Color = theme::BUTTON;
+const C_BALL: Color = theme::GOLD;
 const C_BALL_GLOW: Color = theme::GOLD_GLOW;
-const C_PAD:       Color = theme::ROYAL;
-const C_PAD_GLOW:  Color = theme::ROYAL_GLOW;
-const C_CORRECT:   Color = theme::CORRECT;
-const C_WRONG:     Color = theme::WRONG;
-const C_LABEL:     Color = theme::LABEL;
-const C_QUESTION:  Color = theme::QUESTION;
+const C_PAD: Color = theme::ROYAL;
+const C_PAD_GLOW: Color = theme::ROYAL_GLOW;
+const C_CORRECT: Color = theme::CORRECT;
+const C_WRONG: Color = theme::WRONG;
+const C_LABEL: Color = theme::LABEL;
+const C_QUESTION: Color = theme::QUESTION;
 
 // ── Public action ─────────────────────────────────────────────────────────────
 
@@ -100,10 +101,9 @@ struct Block {
 impl Block {
     fn rect(&self) -> (f32, f32, f32, f32) {
         let x = BLOCK_LEFT + self.col as f32 * (BLOCK_W + BLOCK_GAP);
-        let y = BLOCK_TOP  + self.row as f32 * (BLOCK_H + BLOCK_GAP);
+        let y = BLOCK_TOP + self.row as f32 * (BLOCK_H + BLOCK_GAP);
         (x, y, BLOCK_W, BLOCK_H)
     }
-
 }
 
 // ── Ball ──────────────────────────────────────────────────────────────────────
@@ -165,14 +165,14 @@ impl Ball {
         }
 
         // Paddle bounce
-        let pad_left  = pad_x - PAD_W / 2.0;
+        let pad_left = pad_x - PAD_W / 2.0;
         let pad_right = pad_x + PAD_W / 2.0;
-        let pad_top   = PAD_Y - PAD_H / 2.0;
+        let pad_top = PAD_Y - PAD_H / 2.0;
         if self.vy > 0.0
             && self.y + BALL_R >= pad_top
-            && self.y          <= PAD_Y + PAD_H / 2.0
-            && self.x          >= pad_left  - BALL_R * 0.7
-            && self.x          <= pad_right + BALL_R * 0.7
+            && self.y <= PAD_Y + PAD_H / 2.0
+            && self.x >= pad_left - BALL_R * 0.7
+            && self.x <= pad_right + BALL_R * 0.7
         {
             self.y = pad_top - BALL_R;
             // Spin: where ball hits paddle (-1 = far left, +1 = far right)
@@ -191,7 +191,7 @@ impl Ball {
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Phase {
-    Ready,      // ball on paddle, waiting for launch tap
+    Ready, // ball on paddle, waiting for launch tap
     Playing,
     EndScreen,
 }
@@ -210,7 +210,7 @@ pub struct PlasmaBreaker {
 
 impl PlasmaBreaker {
     pub fn new(grade: Grade) -> Self {
-        let question = generate_question(grade);
+        let question = generate_number_target_question(grade, "Break");
         let pad_x = CX;
         let blocks = Self::build_blocks(&question);
         Self {
@@ -242,10 +242,13 @@ impl PlasmaBreaker {
         // Preschool only supply 3 wrong_answers but we need 14 total).
         let mut budget = 500u32;
         while wrongs.len() < BLOCK_COUNT - 1 && budget > 0 {
-            let delta = random::i32_inclusive(1, 30) as i64
-                * if random::bool(0.5) { 1 } else { -1 };
+            let delta =
+                random::i32_inclusive(1, 30) as i64 * if random::bool(0.5) { 1 } else { -1 };
             let v = question.correct_answer + delta;
-            if !wrongs.contains(&v) && v != question.correct_answer {
+            // Young grades have not met negative numbers, so only offer them
+            // when the answer itself is negative.
+            let sign_ok = v >= 0 || question.correct_answer < 0;
+            if sign_ok && !wrongs.contains(&v) && v != question.correct_answer {
                 wrongs.push(v);
             }
             budget -= 1;
@@ -274,10 +277,19 @@ impl PlasmaBreaker {
                 let value = if is_correct {
                     question.correct_answer
                 } else {
-                    distractor_iter.next().unwrap_or(question.correct_answer + 1)
+                    distractor_iter
+                        .next()
+                        .unwrap_or(question.correct_answer + 1)
                 };
-                blocks.push(Block { col, row, value, is_correct, alive: true,
-                    flash_until: 0.0, flash_correct: false });
+                blocks.push(Block {
+                    col,
+                    row,
+                    value,
+                    is_correct,
+                    alive: true,
+                    flash_until: 0.0,
+                    flash_correct: false,
+                });
             }
         }
         blocks
@@ -290,8 +302,8 @@ impl PlasmaBreaker {
         random::shuffle(&mut wrongs);
         let mut budget = 500u32;
         while wrongs.len() < BLOCK_COUNT - 1 && budget > 0 {
-            let delta = random::i32_inclusive(1, 30) as i64
-                * if random::bool(0.5) { 1 } else { -1 };
+            let delta =
+                random::i32_inclusive(1, 30) as i64 * if random::bool(0.5) { 1 } else { -1 };
             let v = self.question.correct_answer + delta;
             if !wrongs.contains(&v) && v != self.question.correct_answer {
                 wrongs.push(v);
@@ -333,8 +345,8 @@ impl PlasmaBreaker {
         }
 
         match self.phase {
-            Phase::Ready    => self.update_ready(),
-            Phase::Playing  => self.update_playing(),
+            Phase::Ready => self.update_ready(),
+            Phase::Playing => self.update_playing(),
             Phase::EndScreen => self.update_end_screen(),
         }
     }
@@ -389,7 +401,7 @@ impl PlasmaBreaker {
         let now = get_time();
 
         let mut hit_correct = false;
-        let mut hit_wrong   = false;
+        let mut hit_wrong = false;
 
         for block in &mut self.blocks {
             if !block.alive || block.flash_until > now {
@@ -417,16 +429,22 @@ impl PlasmaBreaker {
                 self.ball.vy = -self.ball.vy;
             }
             // Push ball out of block
-            if self.ball.vy < 0.0 { self.ball.y = ry + rh + BALL_R; }
-            else                   { self.ball.y = ry - BALL_R; }
+            if self.ball.vy < 0.0 {
+                self.ball.y = ry + rh + BALL_R;
+            } else {
+                self.ball.y = ry - BALL_R;
+            }
 
             // Score
             block.flash_until = now + 0.22;
             block.flash_correct = block.is_correct;
             block.alive = false;
 
-            if block.is_correct { hit_correct = true; }
-            else                 { hit_wrong   = true; }
+            if block.is_correct {
+                hit_correct = true;
+            } else {
+                hit_wrong = true;
+            }
 
             break; // one block per frame keeps physics clean
         }
@@ -434,7 +452,7 @@ impl PlasmaBreaker {
         if hit_correct {
             self.correct_count = self.correct_count.saturating_add(1);
             if self.correct_count < WIN_CORRECT {
-                self.question = generate_question(self.grade);
+                self.question = generate_number_target_question(self.grade, "Break");
                 self.refresh_blocks();
             }
         }
@@ -452,7 +470,7 @@ impl PlasmaBreaker {
         }
         // If every block is dead (all wrong cleared) respawn the grid.
         if self.blocks.iter().all(|b| !b.alive && b.flash_until == 0.0) {
-            self.question = generate_question(self.grade);
+            self.question = generate_number_target_question(self.grade, "Break");
             self.refresh_blocks();
         }
     }
@@ -471,16 +489,23 @@ impl PlasmaBreaker {
         let tap = screen::primary_tap_position().is_some();
         let key = is_key_pressed(KeyCode::Enter) || is_key_pressed(KeyCode::Space);
         if tap || key {
-            return PlasmaAction::Completed { stars: self.compute_stars() };
+            return PlasmaAction::Completed {
+                stars: self.compute_stars(),
+            };
         }
         PlasmaAction::None
     }
 
     pub fn compute_stars(&self) -> u8 {
-        if self.correct_count >= WIN_CORRECT { 3 }
-        else if self.correct_count >= 3      { 2 }
-        else if self.correct_count >= 1      { 1 }
-        else                                 { 0 }
+        if self.correct_count >= WIN_CORRECT {
+            3
+        } else if self.correct_count >= 3 {
+            2
+        } else if self.correct_count >= 1 {
+            1
+        } else {
+            0
+        }
     }
 
     // ── Draw ──────────────────────────────────────────────────────────────────
@@ -506,7 +531,18 @@ impl PlasmaBreaker {
         // Subtle vertical plasma columns
         for i in 0..8u32 {
             let x = i as f32 * (SW / 7.0);
-            draw_rectangle(x, TOP_WALL, 1.0, SH - TOP_WALL, Color { r: 0.35, g: 0.15, b: 0.55, a: 0.12 });
+            draw_rectangle(
+                x,
+                TOP_WALL,
+                1.0,
+                SH - TOP_WALL,
+                Color {
+                    r: 0.35,
+                    g: 0.15,
+                    b: 0.55,
+                    a: 0.12,
+                },
+            );
         }
     }
 
@@ -514,7 +550,17 @@ impl PlasmaBreaker {
         for i in 0..55 {
             let x = ((i * 97 + 13) % SW as i32) as f32;
             let y = ((i * 61 + 41) % (SH as i32 - 40)) as f32;
-            draw_circle(x, y, 1.2, Color { r: 0.8, g: 0.7, b: 1.0, a: 0.30 });
+            draw_circle(
+                x,
+                y,
+                1.2,
+                Color {
+                    r: 0.8,
+                    g: 0.7,
+                    b: 1.0,
+                    a: 0.30,
+                },
+            );
         }
     }
 
@@ -525,14 +571,30 @@ impl PlasmaBreaker {
         let q = &self.question.text;
         let qs = fit_text(q, 44, SW - 100.0, 22);
         let m = measure_text(q, None, qs, 1.0);
-        draw_text_ex(q, CX - m.width / 2.0, 166.0,
-            TextParams { font_size: qs, color: C_QUESTION, ..Default::default() });
+        draw_text_ex(
+            q,
+            CX - m.width / 2.0,
+            166.0,
+            TextParams {
+                font_size: qs,
+                color: C_QUESTION,
+                ..Default::default()
+            },
+        );
 
         // Score
         let score = format!("{}/{}", self.correct_count, WIN_CORRECT);
         let sm = measure_text(&score, None, 28, 1.0);
-        draw_text_ex(&score, SW - 30.0 - sm.width, 72.0,
-            TextParams { font_size: 28, color: C_LABEL, ..Default::default() });
+        draw_text_ex(
+            &score,
+            SW - 30.0 - sm.width,
+            72.0,
+            TextParams {
+                font_size: 28,
+                color: C_LABEL,
+                ..Default::default()
+            },
+        );
     }
 
     fn draw_blocks(&self) {
@@ -543,22 +605,42 @@ impl PlasmaBreaker {
             let (bx, by, bw, bh) = b.rect();
             let flashing = b.flash_until > now;
 
-            if !b.alive && !flashing { continue; }
+            if !b.alive && !flashing {
+                continue;
+            }
 
             let fill = if flashing {
-                if b.flash_correct { C_CORRECT } else { C_WRONG }
+                if b.flash_correct {
+                    C_CORRECT
+                } else {
+                    C_WRONG
+                }
             } else if b.is_correct {
                 // Correct block: subtle accent tint to hint without giving away
-                Color { r: accent.r * 0.30 + 0.12, g: accent.g * 0.30 + 0.08,
-                        b: accent.b * 0.30 + 0.22, a: 1.0 }
+                Color {
+                    r: accent.r * 0.30 + 0.12,
+                    g: accent.g * 0.30 + 0.08,
+                    b: accent.b * 0.30 + 0.22,
+                    a: 1.0,
+                }
             } else {
-                Color { r: 0.14, g: 0.10, b: 0.28, a: 1.0 }
+                Color {
+                    r: 0.14,
+                    g: 0.10,
+                    b: 0.28,
+                    a: 1.0,
+                }
             };
 
             let border = if b.is_correct && !flashing {
                 Color { a: 0.7, ..accent }
             } else {
-                Color { r: 0.45, g: 0.30, b: 0.70, a: 0.55 }
+                Color {
+                    r: 0.45,
+                    g: 0.30,
+                    b: 0.70,
+                    a: 0.55,
+                }
             };
 
             // Fill
@@ -570,11 +652,26 @@ impl PlasmaBreaker {
             let text = b.value.to_string();
             let ts = fit_text(&text, 28, bw - 10.0, 14);
             let tm = measure_text(&text, None, ts, 1.0);
-            let text_col = if flashing { WHITE }
-                           else if b.is_correct { WHITE }
-                           else { Color { r: 0.82, g: 0.78, b: 0.95, a: 1.0 } };
-            draw_text_ex(&text, bx + (bw - tm.width) / 2.0, by + bh * 0.68,
-                TextParams { font_size: ts, color: text_col, ..Default::default() });
+            let text_col = if flashing || b.is_correct {
+                WHITE
+            } else {
+                Color {
+                    r: 0.82,
+                    g: 0.78,
+                    b: 0.95,
+                    a: 1.0,
+                }
+            };
+            draw_text_ex(
+                &text,
+                bx + (bw - tm.width) / 2.0,
+                by + bh * 0.68,
+                TextParams {
+                    font_size: ts,
+                    color: text_col,
+                    ..Default::default()
+                },
+            );
         }
     }
 
@@ -583,13 +680,30 @@ impl PlasmaBreaker {
         let py = PAD_Y - PAD_H / 2.0;
 
         // Glow
-        filled_pill(px - 5.0, py - 5.0, PAD_W + 10.0, PAD_H + 10.0,
-            (PAD_H + 10.0) / 2.0, C_PAD_GLOW);
+        filled_pill(
+            px - 5.0,
+            py - 5.0,
+            PAD_W + 10.0,
+            PAD_H + 10.0,
+            (PAD_H + 10.0) / 2.0,
+            C_PAD_GLOW,
+        );
         // Body
         filled_pill(px, py, PAD_W, PAD_H, PAD_H / 2.0, C_PAD);
         // Highlight
-        filled_pill(px + 8.0, py + 4.0, PAD_W - 16.0, 6.0, 3.0,
-            Color { r: 1.0, g: 1.0, b: 1.0, a: 0.30 });
+        filled_pill(
+            px + 8.0,
+            py + 4.0,
+            PAD_W - 16.0,
+            6.0,
+            3.0,
+            Color {
+                r: 1.0,
+                g: 1.0,
+                b: 1.0,
+                a: 0.30,
+            },
+        );
     }
 
     fn draw_ball(&self) {
@@ -603,8 +717,17 @@ impl PlasmaBreaker {
             for i in 1..=4u8 {
                 let t = i as f32;
                 let alpha = 0.20 - t * 0.04;
-                draw_circle(bx + trail_dx * t, by + trail_dy * t, BALL_R * (1.0 - t * 0.15),
-                    Color { r: C_BALL.r, g: C_BALL.g, b: C_BALL.b, a: alpha.max(0.0) });
+                draw_circle(
+                    bx + trail_dx * t,
+                    by + trail_dy * t,
+                    BALL_R * (1.0 - t * 0.15),
+                    Color {
+                        r: C_BALL.r,
+                        g: C_BALL.g,
+                        b: C_BALL.b,
+                        a: alpha.max(0.0),
+                    },
+                );
             }
         }
 
@@ -613,34 +736,78 @@ impl PlasmaBreaker {
         // Body
         draw_circle(bx, by, BALL_R, C_BALL);
         // Shine
-        draw_circle(bx - BALL_R * 0.30, by - BALL_R * 0.30, BALL_R * 0.22,
-            Color { r: 1.0, g: 1.0, b: 1.0, a: 0.45 });
+        draw_circle(
+            bx - BALL_R * 0.30,
+            by - BALL_R * 0.30,
+            BALL_R * 0.22,
+            Color {
+                r: 1.0,
+                g: 1.0,
+                b: 1.0,
+                a: 0.45,
+            },
+        );
     }
 
     fn draw_home_button(&self) {
         let r = home_rect();
         filled_pill(r.x, r.y, r.w, r.h, r.h / 2.0, C_HOME_BG);
         let m = measure_text("HOME", None, 22, 1.0);
-        draw_text_ex("HOME", r.x + (r.w - m.width) / 2.0, r.y + r.h * 0.66,
-            TextParams { font_size: 22, color: WHITE, ..Default::default() });
+        draw_text_ex(
+            "HOME",
+            r.x + (r.w - m.width) / 2.0,
+            r.y + r.h * 0.66,
+            TextParams {
+                font_size: 22,
+                color: WHITE,
+                ..Default::default()
+            },
+        );
     }
 
     fn draw_launch_hint(&self) {
         let label = "Tap to launch!";
         let m = measure_text(label, None, 26, 1.0);
-        draw_text_ex(label, CX - m.width / 2.0, PAD_Y + 56.0,
-            TextParams { font_size: 26, color: C_LABEL, ..Default::default() });
+        draw_text_ex(
+            label,
+            CX - m.width / 2.0,
+            PAD_Y + 56.0,
+            TextParams {
+                font_size: 26,
+                color: C_LABEL,
+                ..Default::default()
+            },
+        );
     }
 
     fn draw_end_screen(&self) {
-        draw_rectangle(0.0, 0.0, SW, SH, Color { r: 0.0, g: 0.0, b: 0.0, a: 0.80 });
+        draw_rectangle(
+            0.0,
+            0.0,
+            SW,
+            SH,
+            Color {
+                r: 0.0,
+                g: 0.0,
+                b: 0.0,
+                a: 0.80,
+            },
+        );
 
         let won = self.correct_count >= WIN_CORRECT;
         let title = if won { "WAVE COMPLETE!" } else { "GAME OVER" };
-        let col   = if won { C_CORRECT } else { C_WRONG };
+        let col = if won { C_CORRECT } else { C_WRONG };
         let tm = measure_text(title, None, 56, 1.0);
-        draw_text_ex(title, CX - tm.width / 2.0, SH * 0.38,
-            TextParams { font_size: 56, color: col, ..Default::default() });
+        draw_text_ex(
+            title,
+            CX - tm.width / 2.0,
+            SH * 0.38,
+            TextParams {
+                font_size: 56,
+                color: col,
+                ..Default::default()
+            },
+        );
 
         let stars = self.compute_stars();
         let r = 30.0;
@@ -649,27 +816,62 @@ impl PlasmaBreaker {
         for i in 0..3u8 {
             let cx = start_x + i as f32 * (r * 2.0 + gap) + r;
             let sc = if i < stars {
-                Color { r: 1.0, g: 0.85, b: 0.10, a: 1.0 }
+                Color {
+                    r: 1.0,
+                    g: 0.85,
+                    b: 0.10,
+                    a: 1.0,
+                }
             } else {
-                Color { r: 0.25, g: 0.25, b: 0.40, a: 1.0 }
+                Color {
+                    r: 0.25,
+                    g: 0.25,
+                    b: 0.40,
+                    a: 1.0,
+                }
             };
             draw_circle(cx, SH * 0.49, r, sc);
             if i < stars {
-                draw_circle(cx - r * 0.28, SH * 0.49 - r * 0.28, r * 0.22,
-                    Color { r: 1.0, g: 1.0, b: 0.9, a: 0.45 });
+                draw_circle(
+                    cx - r * 0.28,
+                    SH * 0.49 - r * 0.28,
+                    r * 0.22,
+                    Color {
+                        r: 1.0,
+                        g: 1.0,
+                        b: 0.9,
+                        a: 0.45,
+                    },
+                );
             }
         }
 
         let summary = format!("Correct blocks: {}/{}", self.correct_count, WIN_CORRECT);
         let sm = measure_text(&summary, None, 30, 1.0);
-        draw_text_ex(&summary, CX - sm.width / 2.0, SH * 0.62,
-            TextParams { font_size: 30, color: C_LABEL, ..Default::default() });
+        draw_text_ex(
+            &summary,
+            CX - sm.width / 2.0,
+            SH * 0.62,
+            TextParams {
+                font_size: 30,
+                color: C_LABEL,
+                ..Default::default()
+            },
+        );
 
         if get_time() - self.end_time >= 0.6 {
             let prompt = "Tap to return to hub";
             let pm = measure_text(prompt, None, 26, 1.0);
-            draw_text_ex(prompt, CX - pm.width / 2.0, SH * 0.72,
-                TextParams { font_size: 26, color: WHITE, ..Default::default() });
+            draw_text_ex(
+                prompt,
+                CX - pm.width / 2.0,
+                SH * 0.72,
+                TextParams {
+                    font_size: 26,
+                    color: WHITE,
+                    ..Default::default()
+                },
+            );
         }
     }
 }
@@ -678,16 +880,6 @@ impl PlasmaBreaker {
 
 fn home_rect() -> Rect {
     Rect::new(HOME_X, HOME_Y, HOME_W, HOME_H)
-}
-
-fn filled_pill(x: f32, y: f32, w: f32, h: f32, radius: f32, color: Color) {
-    let r = radius.min(w / 2.0).min(h / 2.0);
-    draw_rectangle(x + r, y, w - r * 2.0, h, color);
-    draw_rectangle(x, y + r, w, h - r * 2.0, color);
-    draw_circle(x + r,     y + r,     r, color);
-    draw_circle(x + w - r, y + r,     r, color);
-    draw_circle(x + r,     y + h - r, r, color);
-    draw_circle(x + w - r, y + h - r, r, color);
 }
 
 fn fit_text(text: &str, desired: u16, max_w: f32, min_size: u16) -> u16 {
@@ -707,7 +899,7 @@ mod tests {
     fn make(correct: u8, wrong: u8) -> PlasmaBreaker {
         let mut g = PlasmaBreaker::new(Grade::Preschool);
         g.correct_count = correct;
-        g.wrong_count   = wrong;
+        g.wrong_count = wrong;
         g
     }
 
@@ -734,6 +926,14 @@ mod tests {
     }
 
     #[test]
+    fn young_grades_get_no_negative_blocks() {
+        for _ in 0..50 {
+            let g = PlasmaBreaker::new(Grade::Preschool);
+            assert!(g.blocks.iter().all(|b| b.value >= 0));
+        }
+    }
+
+    #[test]
     fn correct_block_value_matches_question() {
         let g = PlasmaBreaker::new(Grade::ThirdGrade);
         let correct_block = g.blocks.iter().find(|b| b.is_correct).unwrap();
@@ -749,7 +949,7 @@ mod tests {
 
     #[test]
     fn ball_speed_scales_with_grade() {
-        let low  = BALL_BASE_SPEED + 0.0 * 0.28;
+        let low = BALL_BASE_SPEED + 0.0 * 0.28;
         let high = BALL_BASE_SPEED + 6.0 * 0.28;
         assert!(high > low);
     }

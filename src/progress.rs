@@ -52,11 +52,11 @@ pub enum AcademySubject {
 /// compatible — new variants must use new discriminants.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AcademyGame {
-    MeteorCatch   = 0,
-    NumberRain    = 1,
+    MeteorCatch = 0,
+    NumberRain = 1,
     PlasmaBreaker = 2,
-    FrogLane      = 3,
-    ReadingSnake  = 4,
+    FrogLane = 3,
+    ReadingSnake = 4,
 }
 
 impl AcademyGame {
@@ -76,31 +76,30 @@ impl AcademyGame {
 
     pub fn subject(self) -> AcademySubject {
         match self {
-            Self::MeteorCatch
-            | Self::NumberRain
-            | Self::PlasmaBreaker
-            | Self::FrogLane => AcademySubject::Math,
+            Self::MeteorCatch | Self::NumberRain | Self::PlasmaBreaker | Self::FrogLane => {
+                AcademySubject::Math
+            }
             Self::ReadingSnake => AcademySubject::Reading,
         }
     }
 
     pub fn display_name(self) -> &'static str {
         match self {
-            Self::MeteorCatch   => "Meteor Catch",
-            Self::NumberRain    => "Number Rain",
+            Self::MeteorCatch => "Meteor Catch",
+            Self::NumberRain => "Number Rain",
             Self::PlasmaBreaker => "Plasma Breaker",
-            Self::FrogLane      => "Frog Lane",
-            Self::ReadingSnake  => "Reading Snake",
+            Self::FrogLane => "Frog Lane",
+            Self::ReadingSnake => "Reading Snake",
         }
     }
 
     pub fn tagline(self) -> &'static str {
         match self {
-            Self::MeteorCatch   => "Shield the right answer",
-            Self::NumberRain    => "Tap before it lands",
+            Self::MeteorCatch => "Shield the right answer",
+            Self::NumberRain => "Tap before it lands",
             Self::PlasmaBreaker => "Break the right blocks",
-            Self::FrogLane      => "Hop, count, and dodge!",
-            Self::ReadingSnake  => "Spell the lesson word",
+            Self::FrogLane => "Hop, count, and dodge!",
+            Self::ReadingSnake => "Spell the lesson word",
         }
     }
 }
@@ -299,16 +298,20 @@ mod tests {
             Grade::FourthGrade,
             Grade::FifthGrade,
         ] {
-            let mut p = PlayerProgress::default();
-            p.grade_index = grade.index() as u8;
+            let p = PlayerProgress {
+                grade_index: grade.index() as u8,
+                ..Default::default()
+            };
             assert_eq!(p.grade(), grade);
         }
     }
 
     #[test]
     fn progress_serialises_and_deserialises() {
-        let mut original = PlayerProgress::default();
-        original.grade_index = 2;
+        let mut original = PlayerProgress {
+            grade_index: 2,
+            ..Default::default()
+        };
         original.add_stars(5);
         original.record_best(AcademyGame::MeteorCatch, 3);
         original.record_best(AcademyGame::NumberRain, 1);

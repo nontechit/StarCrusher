@@ -14,9 +14,10 @@
 // Stars: win→3, lose with ≥3→2, lose with 1-2→1, 0→0.
 
 use crate::levels::Grade;
-use crate::question::{generate_question, Question};
+use crate::question::{generate_number_target_question, Question};
 use crate::random;
 use crate::screen;
+use crate::shapes::filled_pill;
 use crate::theme;
 use macroquad::prelude::*;
 
@@ -47,17 +48,27 @@ const HOME_W: f32 = 110.0;
 const HOME_H: f32 = 56.0;
 
 // Colors — GW blue & gold palette (see theme.rs).
-const C_BG: Color         = theme::BG_TOP;
-const C_DROP: Color       = theme::ROYAL;
-const C_DROP_GLOW: Color  = theme::ROYAL_GLOW;
-const C_CORRECT: Color    = theme::CORRECT;
-const C_WRONG: Color      = theme::WRONG;
-const C_MISSED: Color     = Color { r: 0.95, g: 0.60, b: 0.10, a: 1.0 }; // amber: missed-correct warning
-const C_LABEL: Color      = theme::LABEL;
-const C_QUESTION: Color   = theme::QUESTION;
-const C_HEADER_BG: Color  = theme::PANEL;
-const C_HOME_BG: Color    = theme::BUTTON;
-const C_STREAK: Color     = Color { r: 0.30, g: 0.50, b: 0.95, a: 0.16 };
+const C_BG: Color = theme::BG_TOP;
+const C_DROP: Color = theme::ROYAL;
+const C_DROP_GLOW: Color = theme::ROYAL_GLOW;
+const C_CORRECT: Color = theme::CORRECT;
+const C_WRONG: Color = theme::WRONG;
+const C_MISSED: Color = Color {
+    r: 0.95,
+    g: 0.60,
+    b: 0.10,
+    a: 1.0,
+}; // amber: missed-correct warning
+const C_LABEL: Color = theme::LABEL;
+const C_QUESTION: Color = theme::QUESTION;
+const C_HEADER_BG: Color = theme::PANEL;
+const C_HOME_BG: Color = theme::BUTTON;
+const C_STREAK: Color = Color {
+    r: 0.30,
+    g: 0.50,
+    b: 0.95,
+    a: 0.16,
+};
 
 // ── Public action ─────────────────────────────────────────────────────────────
 
@@ -117,14 +128,10 @@ pub struct NumberRain {
     end_time: f64,
 }
 
-/// Number Rain's own question generator. It reuses the shared question pool but
-/// rewords the prompt for touch: Number Rain is tap-based, so "Shoot number
-/// three" becomes "Tap number three". Other games keep the shared "Shoot"
-/// wording (Math Invaders actually shoots).
+/// Number Rain is tap-based and shows only numbers, so count and "Shoot"
+/// prompts from the shared pool are reworded to "Tap number three".
 fn generate_number_rain_question(grade: Grade) -> Question {
-    let mut question = generate_question(grade);
-    question.text = question.text.replace("Shoot", "Tap").replace("shoot", "tap");
-    question
+    generate_number_target_question(grade, "Tap")
 }
 
 impl NumberRain {
@@ -173,8 +180,7 @@ impl NumberRain {
 
         // Pad if question didn't supply enough wrong answers.
         while wrongs.len() < WAVE_SIZE - 1 {
-            let delta = random::i32_inclusive(1, 5) as i64
-                * if random::bool(0.5) { 1 } else { -1 };
+            let delta = random::i32_inclusive(1, 5) as i64 * if random::bool(0.5) { 1 } else { -1 };
             let candidate = self.question.correct_answer + delta;
             if !wrongs.contains(&candidate) {
                 wrongs.push(candidate);
@@ -195,9 +201,10 @@ impl NumberRain {
         let max_x = SW - PLAY_MARGIN;
         for _ in 0..10 {
             let x = random::f32_range(min_x, max_x);
-            let clash = self.drops.iter().any(|d| {
-                d.y < DROP_R * 3.5 && (d.x - x).abs() < DROP_R * 2.2
-            });
+            let clash = self
+                .drops
+                .iter()
+                .any(|d| d.y < DROP_R * 3.5 && (d.x - x).abs() < DROP_R * 2.2);
             if !clash {
                 return x;
             }
@@ -219,7 +226,7 @@ impl NumberRain {
         }
 
         match self.phase {
-            Phase::Playing   => self.update_playing(),
+            Phase::Playing => self.update_playing(),
             Phase::EndScreen => self.update_end_screen(),
         }
     }
@@ -234,7 +241,9 @@ impl NumberRain {
     }
 
     fn handle_tap(&mut self) {
-        let Some(tap) = screen::primary_tap_position() else { return };
+        let Some(tap) = screen::primary_tap_position() else {
+            return;
+        };
         // HOME already handled above; ignore it here.
         if home_button_rect().contains(tap) {
             return;
@@ -305,7 +314,7 @@ impl NumberRain {
         self.drops.retain(|d| {
             match d.state {
                 DropState::Falling => true,
-                DropState::Gone    => false, // harmless wrong drop off-screen
+                DropState::Gone => false, // harmless wrong drop off-screen
                 DropState::TappedCorrect if now >= d.flash_until => {
                     correct_taps += 1;
                     need_new_wave = true;
@@ -325,11 +334,12 @@ impl NumberRain {
         });
 
         self.correct_count = self.correct_count.saturating_add(correct_taps);
-        self.wrong_count   = self.wrong_count.saturating_add(life_losses);
+        self.wrong_count = self.wrong_count.saturating_add(life_losses);
 
         if need_new_wave && self.phase == Phase::Playing {
             // Remove any lingering drops from the old wave, then start fresh.
-            self.drops.retain(|d| d.state == DropState::Falling && !d.is_correct);
+            self.drops
+                .retain(|d| d.state == DropState::Falling && !d.is_correct);
             self.question = generate_number_rain_question(self.grade);
             self.queue_wave();
         }
@@ -350,7 +360,9 @@ impl NumberRain {
         let tap = screen::primary_tap_position().is_some();
         let key = is_key_pressed(KeyCode::Enter) || is_key_pressed(KeyCode::Space);
         if tap || key {
-            return NumberRainAction::Completed { stars: self.compute_stars() };
+            return NumberRainAction::Completed {
+                stars: self.compute_stars(),
+            };
         }
         NumberRainAction::None
     }
@@ -399,7 +411,17 @@ impl NumberRain {
         for i in 0..60 {
             let x = ((i * 83 + 11) % SW as i32) as f32;
             let y = ((i * 53 + 29) % (SH as i32 - 40)) as f32;
-            draw_circle(x, y, 1.2, Color { r: 1.0, g: 1.0, b: 1.0, a: 0.35 });
+            draw_circle(
+                x,
+                y,
+                1.2,
+                Color {
+                    r: 1.0,
+                    g: 1.0,
+                    b: 1.0,
+                    a: 0.35,
+                },
+            );
         }
     }
 
@@ -411,30 +433,66 @@ impl NumberRain {
         let q = &self.question.text;
         let qs = fit_text(q, 44, SW - 100.0, 22);
         let m = measure_text(q, None, qs, 1.0);
-        draw_text_ex(q, CX - m.width / 2.0, 166.0,
-            TextParams { font_size: qs, color: C_QUESTION, ..Default::default() });
+        draw_text_ex(
+            q,
+            CX - m.width / 2.0,
+            166.0,
+            TextParams {
+                font_size: qs,
+                color: C_QUESTION,
+                ..Default::default()
+            },
+        );
 
         // Score top-right
         let score = format!("{}/{}", self.correct_count, WIN_CORRECT);
         let sm = measure_text(&score, None, 28, 1.0);
-        draw_text_ex(&score, SW - 30.0 - sm.width, 72.0,
-            TextParams { font_size: 28, color: C_LABEL, ..Default::default() });
+        draw_text_ex(
+            &score,
+            SW - 30.0 - sm.width,
+            72.0,
+            TextParams {
+                font_size: 28,
+                color: C_LABEL,
+                ..Default::default()
+            },
+        );
 
         // "TAP THE ANSWER" hint until first correct
         if self.correct_count == 0 && self.wrong_count == 0 {
             let hint = "Tap the correct answer!";
             let hm = measure_text(hint, None, 22, 1.0);
-            draw_text_ex(hint, CX - hm.width / 2.0, 232.0,
-                TextParams { font_size: 22, color: C_LABEL, ..Default::default() });
+            draw_text_ex(
+                hint,
+                CX - hm.width / 2.0,
+                232.0,
+                TextParams {
+                    font_size: 22,
+                    color: C_LABEL,
+                    ..Default::default()
+                },
+            );
         }
     }
 
     fn draw_drop(&self, d: &Drop) {
         let (fill, glow) = match d.state {
-            DropState::TappedCorrect => (C_CORRECT, Color { a: 0.40, ..C_CORRECT }),
-            DropState::TappedWrong   => (C_WRONG,   Color { a: 0.35, ..C_WRONG   }),
-            DropState::Missed        => (C_MISSED,  Color { a: 0.35, ..C_MISSED  }),
-            _                        => (C_DROP,    C_DROP_GLOW),
+            DropState::TappedCorrect => (
+                C_CORRECT,
+                Color {
+                    a: 0.40,
+                    ..C_CORRECT
+                },
+            ),
+            DropState::TappedWrong => (C_WRONG, Color { a: 0.35, ..C_WRONG }),
+            DropState::Missed => (
+                C_MISSED,
+                Color {
+                    a: 0.35,
+                    ..C_MISSED
+                },
+            ),
+            _ => (C_DROP, C_DROP_GLOW),
         };
 
         // Motion streak above drop
@@ -442,7 +500,17 @@ impl NumberRain {
             for i in 1..=5u8 {
                 let streak_y = d.y - DROP_R * 0.6 - i as f32 * 9.0;
                 let alpha = 0.18 - i as f32 * 0.03;
-                draw_circle(d.x, streak_y, DROP_R * 0.35, Color { r: glow.r, g: glow.g, b: glow.b, a: alpha.max(0.0) });
+                draw_circle(
+                    d.x,
+                    streak_y,
+                    DROP_R * 0.35,
+                    Color {
+                        r: glow.r,
+                        g: glow.g,
+                        b: glow.b,
+                        a: alpha.max(0.0),
+                    },
+                );
             }
         }
 
@@ -451,37 +519,91 @@ impl NumberRain {
         // Body
         draw_circle(d.x, d.y, DROP_R, fill);
         // Rim
-        draw_circle_lines(d.x, d.y, DROP_R, 2.5,
-            Color { r: 1.0, g: 1.0, b: 1.0, a: 0.30 });
+        draw_circle_lines(
+            d.x,
+            d.y,
+            DROP_R,
+            2.5,
+            Color {
+                r: 1.0,
+                g: 1.0,
+                b: 1.0,
+                a: 0.30,
+            },
+        );
         // Shine
-        draw_circle(d.x - DROP_R * 0.28, d.y - DROP_R * 0.28, DROP_R * 0.20,
-            Color { r: 1.0, g: 1.0, b: 1.0, a: 0.22 });
+        draw_circle(
+            d.x - DROP_R * 0.28,
+            d.y - DROP_R * 0.28,
+            DROP_R * 0.20,
+            Color {
+                r: 1.0,
+                g: 1.0,
+                b: 1.0,
+                a: 0.22,
+            },
+        );
 
         // Value text
         let text = d.value.to_string();
         let sz = fit_text(&text, 38, DROP_R * 1.65, 20);
         let tm = measure_text(&text, None, sz, 1.0);
-        draw_text_ex(&text, d.x - tm.width / 2.0, d.y + tm.offset_y / 2.0,
-            TextParams { font_size: sz, color: WHITE, ..Default::default() });
+        draw_text_ex(
+            &text,
+            d.x - tm.width / 2.0,
+            d.y + tm.offset_y / 2.0,
+            TextParams {
+                font_size: sz,
+                color: WHITE,
+                ..Default::default()
+            },
+        );
     }
 
     fn draw_home_button(&self) {
         let r = home_button_rect();
         filled_pill(r.x, r.y, r.w, r.h, r.h / 2.0, C_HOME_BG);
         let m = measure_text("HOME", None, 22, 1.0);
-        draw_text_ex("HOME", r.x + (r.w - m.width) / 2.0, r.y + r.h * 0.66,
-            TextParams { font_size: 22, color: WHITE, ..Default::default() });
+        draw_text_ex(
+            "HOME",
+            r.x + (r.w - m.width) / 2.0,
+            r.y + r.h * 0.66,
+            TextParams {
+                font_size: 22,
+                color: WHITE,
+                ..Default::default()
+            },
+        );
     }
 
     fn draw_end_screen(&self) {
-        draw_rectangle(0.0, 0.0, SW, SH, Color { r: 0.0, g: 0.0, b: 0.0, a: 0.80 });
+        draw_rectangle(
+            0.0,
+            0.0,
+            SW,
+            SH,
+            Color {
+                r: 0.0,
+                g: 0.0,
+                b: 0.0,
+                a: 0.80,
+            },
+        );
 
         let won = self.correct_count >= WIN_CORRECT;
         let title = if won { "WAVE COMPLETE!" } else { "GAME OVER" };
         let color = if won { C_CORRECT } else { C_WRONG };
         let tm = measure_text(title, None, 56, 1.0);
-        draw_text_ex(title, CX - tm.width / 2.0, SH * 0.38,
-            TextParams { font_size: 56, color, ..Default::default() });
+        draw_text_ex(
+            title,
+            CX - tm.width / 2.0,
+            SH * 0.38,
+            TextParams {
+                font_size: 56,
+                color,
+                ..Default::default()
+            },
+        );
 
         // Star pips
         let stars = self.compute_stars();
@@ -491,27 +613,62 @@ impl NumberRain {
         for i in 0..3u8 {
             let cx = start_x + i as f32 * (r * 2.0 + gap) + r;
             let col = if i < stars {
-                Color { r: 1.0, g: 0.85, b: 0.10, a: 1.0 }
+                Color {
+                    r: 1.0,
+                    g: 0.85,
+                    b: 0.10,
+                    a: 1.0,
+                }
             } else {
-                Color { r: 0.25, g: 0.25, b: 0.40, a: 1.0 }
+                Color {
+                    r: 0.25,
+                    g: 0.25,
+                    b: 0.40,
+                    a: 1.0,
+                }
             };
             draw_circle(cx, SH * 0.49, r, col);
             if i < stars {
-                draw_circle(cx - r * 0.28, SH * 0.49 - r * 0.28, r * 0.22,
-                    Color { r: 1.0, g: 1.0, b: 0.9, a: 0.45 });
+                draw_circle(
+                    cx - r * 0.28,
+                    SH * 0.49 - r * 0.28,
+                    r * 0.22,
+                    Color {
+                        r: 1.0,
+                        g: 1.0,
+                        b: 0.9,
+                        a: 0.45,
+                    },
+                );
             }
         }
 
         let summary = format!("Correct: {}/{}", self.correct_count, WIN_CORRECT);
         let sm = measure_text(&summary, None, 30, 1.0);
-        draw_text_ex(&summary, CX - sm.width / 2.0, SH * 0.62,
-            TextParams { font_size: 30, color: C_LABEL, ..Default::default() });
+        draw_text_ex(
+            &summary,
+            CX - sm.width / 2.0,
+            SH * 0.62,
+            TextParams {
+                font_size: 30,
+                color: C_LABEL,
+                ..Default::default()
+            },
+        );
 
         if get_time() - self.end_time >= 0.6 {
             let prompt = "Tap to return to hub";
             let pm = measure_text(prompt, None, 26, 1.0);
-            draw_text_ex(prompt, CX - pm.width / 2.0, SH * 0.72,
-                TextParams { font_size: 26, color: WHITE, ..Default::default() });
+            draw_text_ex(
+                prompt,
+                CX - pm.width / 2.0,
+                SH * 0.72,
+                TextParams {
+                    font_size: 26,
+                    color: WHITE,
+                    ..Default::default()
+                },
+            );
         }
     }
 }
@@ -520,16 +677,6 @@ impl NumberRain {
 
 fn home_button_rect() -> Rect {
     Rect::new(HOME_X, HOME_Y, HOME_W, HOME_H)
-}
-
-fn filled_pill(x: f32, y: f32, w: f32, h: f32, radius: f32, color: Color) {
-    let r = radius.min(w / 2.0).min(h / 2.0);
-    draw_rectangle(x + r, y, w - r * 2.0, h, color);
-    draw_rectangle(x, y + r, w, h - r * 2.0, color);
-    draw_circle(x + r,     y + r,     r, color);
-    draw_circle(x + w - r, y + r,     r, color);
-    draw_circle(x + r,     y + h - r, r, color);
-    draw_circle(x + w - r, y + h - r, r, color);
 }
 
 fn fit_text(text: &str, desired: u16, max_w: f32, min_size: u16) -> u16 {
@@ -549,7 +696,7 @@ mod tests {
     fn make(correct: u8, wrong: u8) -> NumberRain {
         let mut g = NumberRain::new(Grade::Preschool);
         g.correct_count = correct;
-        g.wrong_count   = wrong;
+        g.wrong_count = wrong;
         g
     }
 

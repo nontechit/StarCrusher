@@ -109,7 +109,9 @@ pub enum ReadingSnakeAction {
     /// Exit back to the Star Academy hub (academy mode).
     ExitToHub,
     /// Academy mode finished. `stars` is 0-3 based on words spelled.
-    AcademyCompleted { stars: u8 },
+    AcademyCompleted {
+        stars: u8,
+    },
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -262,13 +264,13 @@ impl ReadingSnake {
         game.start_bonus_on_complete = false;
         game.completion_returns_action = true;
         game.academy_grade_label = Some(match grade {
-            Grade::Preschool   => "Preschool",
+            Grade::Preschool => "Preschool",
             Grade::Kindergarten => "Kindergarten",
-            Grade::FirstGrade  => "1st Grade",
+            Grade::FirstGrade => "1st Grade",
             Grade::SecondGrade => "2nd Grade",
-            Grade::ThirdGrade  => "3rd Grade",
+            Grade::ThirdGrade => "3rd Grade",
             Grade::FourthGrade => "4th Grade",
-            Grade::FifthGrade  => "5th Grade",
+            Grade::FifthGrade => "5th Grade",
         });
         game.definition_card_title = "Spell the lesson word:";
         game
@@ -278,10 +280,20 @@ impl ReadingSnake {
     fn academy_stars(&self) -> u8 {
         let total = self.word_count() as u32;
         let done = self.word_index as u32;
-        if total == 0 { return 0; }
-        if self.completed { return 3; }
+        if total == 0 {
+            return 0;
+        }
+        if self.completed {
+            return 3;
+        }
         let frac = done as f32 / total as f32;
-        if frac >= 0.66 { 2 } else if frac >= 0.33 { 1 } else { 0 }
+        if frac >= 0.66 {
+            2
+        } else if frac >= 0.33 {
+            1
+        } else {
+            0
+        }
     }
 
     pub fn update(&mut self) -> ReadingSnakeAction {
@@ -297,8 +309,8 @@ impl ReadingSnake {
             // Academy mode: completion or game-over both lead back to the hub
             // with a star count. Tap or Enter advances out — no in-place restart.
             if self.academy_mode {
-                let mobile_start = primary_tap_position()
-                    .is_some_and(ui::mobile_action_button_contains);
+                let mobile_start =
+                    primary_tap_position().is_some_and(ui::mobile_action_button_contains);
                 let desktop_start = !screen::portrait_layout() && primary_tap_position().is_some();
                 if is_key_pressed(KeyCode::Enter)
                     || is_key_pressed(KeyCode::Space)
@@ -769,7 +781,10 @@ impl ReadingSnake {
     }
 
     fn place_letters(&mut self) {
-        let expected = self.word.chars().nth(self.letter_index)
+        let expected = self
+            .word
+            .chars()
+            .nth(self.letter_index)
             .expect("letter_index must be within word bounds");
         self.target = LetterTile {
             pos: self.random_empty_cell(&[]),

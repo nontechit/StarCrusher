@@ -1,6 +1,9 @@
 use macroquad::prelude::*;
 
 /// Represents each grade level from Preschool through 5th Grade.
+// The "Grade" suffix mirrors how the grades are spoken ("First Grade"), so the
+// variant names stay as they are.
+#[allow(clippy::enum_variant_names)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Grade {
     Preschool,
@@ -42,13 +45,13 @@ impl Grade {
     /// Index position (0 = Preschool, 6 = Fifth).
     pub fn index(&self) -> usize {
         match self {
-            Grade::Preschool    => 0,
+            Grade::Preschool => 0,
             Grade::Kindergarten => 1,
-            Grade::FirstGrade   => 2,
-            Grade::SecondGrade  => 3,
-            Grade::ThirdGrade   => 4,
-            Grade::FourthGrade  => 5,
-            Grade::FifthGrade   => 6,
+            Grade::FirstGrade => 2,
+            Grade::SecondGrade => 3,
+            Grade::ThirdGrade => 4,
+            Grade::FourthGrade => 5,
+            Grade::FifthGrade => 6,
         }
     }
 

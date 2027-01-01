@@ -19,6 +19,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
 
 const CORPUS = process.argv[2] || "D:\\lesson-plans";
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "src", "lesson_plans_gen.rs");
@@ -105,10 +106,23 @@ function listLessons(dir, glob) {
     .map((f) => path.join(dir, f));
 }
 
+// The game draws text with macroquad's built-in font, which only covers
+// ASCII and Latin-1. Anything else (em dashes, curly quotes, ellipses) would
+// show up as an empty box, so it is folded to plain ASCII here.
+function toDrawable(s) {
+  return s
+    .replace(/\s*\u2014\s*/g, " - ")
+    .replace(/\u2013/g, "-")
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/\u2026/g, "...")
+    .replace(/[^\x20-\x7E\u00A1-\u00FF]/g, "");
+}
+
 function clean(s, maxLen = 0) {
-  let out = String(s || "").replace(/\s+/g, " ").trim();
+  let out = toDrawable(String(s || "").replace(/\s+/g, " ").trim());
   if (maxLen > 0 && out.length > maxLen) {
-    out = out.slice(0, maxLen - 1).trimEnd() + "\u2026";
+    out = out.slice(0, maxLen - 1).trimEnd() + "...";
   }
   return out;
 }
@@ -375,3 +389,9 @@ use crate::levels::Grade;
 
 fs.writeFileSync(OUT, header + body, "utf8");
 console.log(`wrote ${OUT}`);
+
+// Keep the generated file rustfmt-clean so `cargo fmt --check` passes in CI.
+const fmt = spawnSync("rustfmt", ["--edition", "2021", OUT], { stdio: "inherit" });
+if (fmt.status !== 0) {
+  console.warn("rustfmt was not run on the generated file; run `cargo fmt` before committing.");
+}

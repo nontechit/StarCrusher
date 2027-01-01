@@ -10,12 +10,13 @@
 use crate::levels::Grade;
 use crate::progress::{AcademyGame, PlayerProgress, STARS_TO_ADVANCE};
 use crate::screen;
+use crate::shapes::filled_pill;
 use crate::theme;
 use macroquad::prelude::*;
 
 // ── Layout constants ──────────────────────────────────────────────────────────
 
-const SW: f32 = 720.0;  // virtual screen width
+const SW: f32 = 720.0; // virtual screen width
 const SH: f32 = 1280.0; // virtual screen height
 const CX: f32 = SW / 2.0;
 const GUTTER: f32 = 30.0;
@@ -28,7 +29,7 @@ const BADGE_Y: f32 = 104.0;
 const BADGE_H: f32 = 58.0;
 const BADGE_W: f32 = 290.0;
 const CHANGE_Y: f32 = 196.0; // centre of the tappable "Change Grade" row
-const CHANGE_H: f32 = 80.0;  // tall enough for a reliable finger tap (~44 CSS px)
+const CHANGE_H: f32 = 80.0; // tall enough for a reliable finger tap (~44 CSS px)
 
 // Star meter
 const METER_CY: f32 = 272.0; // centre-y of the pip row
@@ -45,14 +46,14 @@ const CARD_2_Y: f32 = CARD_1_Y + CARD_H + CARD_GAP; // 518
 const CARD_3_Y: f32 = CARD_2_Y + CARD_H + CARD_GAP; // 658
 const CARD_4_Y: f32 = CARD_3_Y + CARD_H + CARD_GAP; // 798
 const READING_LABEL_Y: f32 = CARD_4_Y + CARD_H + 24.0; // 950
-const CARD_5_Y: f32 = READING_LABEL_Y + 24.0;          // 974
+const CARD_5_Y: f32 = READING_LABEL_Y + 24.0; // 974
 
 // Colors — GW blue & gold palette (see theme.rs).
-const C_CARD: Color    = theme::CARD;
-const C_LABEL: Color   = theme::LABEL;
+const C_CARD: Color = theme::CARD;
+const C_LABEL: Color = theme::LABEL;
 const C_STAR_ON: Color = theme::STAR_ON;
-const C_STAR_OFF: Color= theme::STAR_OFF;
-const C_PLAY: Color    = theme::GOLD;
+const C_STAR_OFF: Color = theme::STAR_OFF;
+const C_PLAY: Color = theme::GOLD;
 
 // Grade picker
 const PICKER_BTN_X: f32 = GUTTER;
@@ -147,7 +148,17 @@ fn draw_star_meter(progress: &PlayerProgress, accent: Color) {
         if i < stars {
             draw_circle(cx, METER_CY, PIP_R, C_STAR_ON);
             // inner shine
-            draw_circle(cx - 4.0, METER_CY - 4.0, 5.0, Color { r: 1.0, g: 1.0, b: 0.9, a: 0.35 });
+            draw_circle(
+                cx - 4.0,
+                METER_CY - 4.0,
+                5.0,
+                Color {
+                    r: 1.0,
+                    g: 1.0,
+                    b: 0.9,
+                    a: 0.35,
+                },
+            );
         } else {
             draw_circle(cx, METER_CY, PIP_R, C_STAR_OFF);
         }
@@ -214,7 +225,11 @@ fn draw_card(index: usize, game: AcademyGame, best: u8, accent: Color) {
         initial,
         icon_cx - im.width / 2.0,
         icon_cy + im.offset_y / 2.0,
-        TextParams { font_size: 30, color: accent, ..Default::default() },
+        TextParams {
+            font_size: 30,
+            color: accent,
+            ..Default::default()
+        },
     );
 
     // Text column
@@ -224,14 +239,22 @@ fn draw_card(index: usize, game: AcademyGame, best: u8, accent: Color) {
         game.display_name(),
         tx,
         r.y + 50.0,
-        TextParams { font_size: name_size, color: WHITE, ..Default::default() },
+        TextParams {
+            font_size: name_size,
+            color: WHITE,
+            ..Default::default()
+        },
     );
     let tag_size = fit_text(game.tagline(), 21, r.x + r.w - tx - 110.0);
     draw_text_ex(
         game.tagline(),
         tx,
         r.y + 82.0,
-        TextParams { font_size: tag_size, color: C_LABEL, ..Default::default() },
+        TextParams {
+            font_size: tag_size,
+            color: C_LABEL,
+            ..Default::default()
+        },
     );
 
     // Right column: best stars + PLAY badge
@@ -257,7 +280,16 @@ fn draw_card(index: usize, game: AcademyGame, best: u8, accent: Color) {
         right_x + (pb_w - pm.width) / 2.0,
         pb_y + pb_h * 0.72,
         // Dark navy reads cleanly on the gold badge.
-        TextParams { font_size: 22, color: Color { r: 0.04, g: 0.06, b: 0.18, a: 1.0 }, ..Default::default() },
+        TextParams {
+            font_size: 22,
+            color: Color {
+                r: 0.04,
+                g: 0.06,
+                b: 0.18,
+                a: 1.0,
+            },
+            ..Default::default()
+        },
     );
 }
 
@@ -266,7 +298,18 @@ fn draw_card(index: usize, game: AcademyGame, best: u8, accent: Color) {
 /// Draw the full-screen grade picker overlay (drawn on top of hub).
 pub fn draw_grade_picker(current: Grade) {
     // Dim backdrop
-    draw_rectangle(0.0, 0.0, SW, SH, Color { r: 0.0, g: 0.0, b: 0.0, a: 0.82 });
+    draw_rectangle(
+        0.0,
+        0.0,
+        SW,
+        SH,
+        Color {
+            r: 0.0,
+            g: 0.0,
+            b: 0.0,
+            a: 0.82,
+        },
+    );
 
     // Title
     centered_text("SELECT  GRADE", PICKER_TITLE_Y, 36, WHITE);
@@ -282,14 +325,22 @@ pub fn draw_grade_picker(current: Grade) {
         } else {
             // Dark fill + thin outline (no heavy circle end-caps)
             outlined_pill(
-                PICKER_BTN_X, y,
-                PICKER_BTN_W, PICKER_BTN_H, 14.0,
+                PICKER_BTN_X,
+                y,
+                PICKER_BTN_W,
+                PICKER_BTN_H,
+                14.0,
                 Color { a: 0.35, ..accent },
             );
         }
 
         let text_color = if is_cur { dark_tint(0.05) } else { WHITE };
-        centered_text_color(grade.display_name(), y + PICKER_BTN_H * 0.66, 32, text_color);
+        centered_text_color(
+            grade.display_name(),
+            y + PICKER_BTN_H * 0.66,
+            32,
+            text_color,
+        );
     }
 
     // Dismiss hint at bottom
@@ -329,7 +380,18 @@ pub fn draw_grade_ceremony(current: Grade) {
     let Some(next) = current.next() else { return };
 
     // Dim backdrop
-    draw_rectangle(0.0, 0.0, SW, SH, Color { r: 0.0, g: 0.0, b: 0.0, a: 0.86 });
+    draw_rectangle(
+        0.0,
+        0.0,
+        SW,
+        SH,
+        Color {
+            r: 0.0,
+            g: 0.0,
+            b: 0.0,
+            a: 0.86,
+        },
+    );
 
     // Celebration star ring around the title
     for i in 0..8 {
@@ -347,26 +409,92 @@ pub fn draw_grade_ceremony(current: Grade) {
     let gap = 70.0;
     let cur_x = CX - gap / 2.0 - badge_w;
     let next_x = CX + gap / 2.0;
-    filled_pill(cur_x, CEREMONY_BADGE_Y, badge_w, CEREMONY_BADGE_H, 22.0, Color { a: 0.45, ..current.enemy_color() });
-    filled_pill(next_x, CEREMONY_BADGE_Y, badge_w, CEREMONY_BADGE_H, 22.0, next.enemy_color());
+    filled_pill(
+        cur_x,
+        CEREMONY_BADGE_Y,
+        badge_w,
+        CEREMONY_BADGE_H,
+        22.0,
+        Color {
+            a: 0.45,
+            ..current.enemy_color()
+        },
+    );
+    filled_pill(
+        next_x,
+        CEREMONY_BADGE_Y,
+        badge_w,
+        CEREMONY_BADGE_H,
+        22.0,
+        next.enemy_color(),
+    );
     let cur_size = fit_text(current.display_name(), 28, badge_w - 20.0);
     let next_size = fit_text(next.display_name(), 28, badge_w - 20.0);
-    text_centered_in(current.display_name(), cur_x + badge_w / 2.0, CEREMONY_BADGE_Y + CEREMONY_BADGE_H * 0.66, cur_size, WHITE);
-    text_centered_in(next.display_name(), next_x + badge_w / 2.0, CEREMONY_BADGE_Y + CEREMONY_BADGE_H * 0.66, next_size, dark_tint(0.05));
+    text_centered_in(
+        current.display_name(),
+        cur_x + badge_w / 2.0,
+        CEREMONY_BADGE_Y + CEREMONY_BADGE_H * 0.66,
+        cur_size,
+        WHITE,
+    );
+    text_centered_in(
+        next.display_name(),
+        next_x + badge_w / 2.0,
+        CEREMONY_BADGE_Y + CEREMONY_BADGE_H * 0.66,
+        next_size,
+        dark_tint(0.05),
+    );
     // Arrow between badges
-    centered_text_color(">", CEREMONY_BADGE_Y + CEREMONY_BADGE_H * 0.68, 40, C_STAR_ON);
+    centered_text_color(
+        ">",
+        CEREMONY_BADGE_Y + CEREMONY_BADGE_H * 0.68,
+        40,
+        C_STAR_ON,
+    );
 
     // Advance button (gold, primary)
-    filled_pill(PICKER_BTN_X, CEREMONY_ADVANCE_Y, PICKER_BTN_W, PICKER_BTN_H, 16.0, C_PLAY);
+    filled_pill(
+        PICKER_BTN_X,
+        CEREMONY_ADVANCE_Y,
+        PICKER_BTN_W,
+        PICKER_BTN_H,
+        16.0,
+        C_PLAY,
+    );
     let advance_label = format!("ADVANCE TO {}", next.display_name().to_uppercase());
     let asize = fit_text(&advance_label, 32, PICKER_BTN_W - 40.0);
-    centered_text_color(&advance_label, CEREMONY_ADVANCE_Y + PICKER_BTN_H * 0.66, asize, Color { r: 0.04, g: 0.06, b: 0.18, a: 1.0 });
+    centered_text_color(
+        &advance_label,
+        CEREMONY_ADVANCE_Y + PICKER_BTN_H * 0.66,
+        asize,
+        Color {
+            r: 0.04,
+            g: 0.06,
+            b: 0.18,
+            a: 1.0,
+        },
+    );
 
     // Stay button (outlined, secondary)
-    outlined_pill(PICKER_BTN_X, CEREMONY_STAY_Y, PICKER_BTN_W, PICKER_BTN_H, 14.0, Color { a: 0.35, ..current.enemy_color() });
+    outlined_pill(
+        PICKER_BTN_X,
+        CEREMONY_STAY_Y,
+        PICKER_BTN_W,
+        PICKER_BTN_H,
+        14.0,
+        Color {
+            a: 0.35,
+            ..current.enemy_color()
+        },
+    );
     let stay_label = format!("STAY AT {}", current.display_name().to_uppercase());
     let ssize = fit_text(&stay_label, 30, PICKER_BTN_W - 40.0);
-    centered_text_color(&stay_label, CEREMONY_STAY_Y + PICKER_BTN_H * 0.66, ssize, WHITE);
+    centered_text_color(
+        &stay_label,
+        CEREMONY_STAY_Y + PICKER_BTN_H * 0.66,
+        ssize,
+        WHITE,
+    );
 
     centered_text_color("You can keep playing at any grade.", SH - 48.0, 22, C_LABEL);
 }
@@ -384,13 +512,19 @@ pub fn ceremony_tap(tap: Vec2) -> Option<CeremonyChoice> {
 
 /// Text centred horizontally on `cx` (not the screen centre).
 fn text_centered_in(text: &str, cx: f32, y: f32, size: u16, color: Color) {
-    if text.is_empty() || size == 0 { return; }
+    if text.is_empty() || size == 0 {
+        return;
+    }
     let m = measure_text(text, None, size, 1.0);
     draw_text_ex(
         text,
         cx - m.width / 2.0,
         y,
-        TextParams { font_size: size, color, ..Default::default() },
+        TextParams {
+            font_size: size,
+            color,
+            ..Default::default()
+        },
     );
 }
 
@@ -421,17 +555,6 @@ fn picker_btn_y(index: usize) -> f32 {
 
 // ── Helpers: drawing ──────────────────────────────────────────────────────────
 
-/// Filled rounded rectangle (all corners equal radius).
-fn filled_pill(x: f32, y: f32, w: f32, h: f32, radius: f32, color: Color) {
-    let r = radius.min(w / 2.0).min(h / 2.0);
-    draw_rectangle(x + r, y, w - r * 2.0, h, color);
-    draw_rectangle(x, y + r, w, h - r * 2.0, color);
-    draw_circle(x + r,     y + r,     r, color);
-    draw_circle(x + w - r, y + r,     r, color);
-    draw_circle(x + r,     y + h - r, r, color);
-    draw_circle(x + w - r, y + h - r, r, color);
-}
-
 /// Outlined rounded rectangle — thin stroke with rounded corners but no
 /// heavy circle end-caps.  Draws a dark fill then an outline ring.
 fn outlined_pill(x: f32, y: f32, w: f32, h: f32, radius: f32, color: Color) {
@@ -451,13 +574,19 @@ fn centered_text(text: &str, y: f32, size: u16, color: Color) {
 }
 
 fn centered_text_color(text: &str, y: f32, size: u16, color: Color) {
-    if text.is_empty() || size == 0 { return; }
+    if text.is_empty() || size == 0 {
+        return;
+    }
     let m = measure_text(text, None, size, 1.0);
     draw_text_ex(
         text,
         CX - m.width / 2.0,
         y,
-        TextParams { font_size: size, color, ..Default::default() },
+        TextParams {
+            font_size: size,
+            color,
+            ..Default::default()
+        },
     );
 }
 
@@ -472,5 +601,10 @@ fn fit_text(text: &str, desired: u16, max_w: f32) -> u16 {
 
 /// A very dark colour tinted toward black for text on bright badge fills.
 fn dark_tint(l: f32) -> Color {
-    Color { r: l, g: l, b: l * 1.5, a: 1.0 }
+    Color {
+        r: l,
+        g: l,
+        b: l * 1.5,
+        a: 1.0,
+    }
 }

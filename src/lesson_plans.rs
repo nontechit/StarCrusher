@@ -108,7 +108,12 @@ pub const PK_MATH_LESSONS: &[LessonPlan] = &[
             part_of_speech: "verb",
             definition: "To say the number names one by one while pointing to each object",
         }],
-        math: Some(MathLessonData { concept: MathConcept::Counting, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Counting,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "PK-MATH-02",
@@ -123,7 +128,12 @@ pub const PK_MATH_LESSONS: &[LessonPlan] = &[
             part_of_speech: "verb",
             definition: "To say the number names one by one while pointing to each object",
         }],
-        math: Some(MathLessonData { concept: MathConcept::Counting, goal_hops: 5, start_count: 5, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Counting,
+            goal_hops: 5,
+            start_count: 5,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "PK-MATH-03",
@@ -138,7 +148,12 @@ pub const PK_MATH_LESSONS: &[LessonPlan] = &[
             part_of_speech: "noun",
             definition: "A number between 10 and 20 that ends in -teen, like eleven (ten-one)",
         }],
-        math: Some(MathLessonData { concept: MathConcept::Counting, goal_hops: 5, start_count: 10, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Counting,
+            goal_hops: 5,
+            start_count: 10,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "PK-MATH-04",
@@ -153,7 +168,12 @@ pub const PK_MATH_LESSONS: &[LessonPlan] = &[
             part_of_speech: "verb",
             definition: "To say the number names one by one while pointing to each object",
         }],
-        math: Some(MathLessonData { concept: MathConcept::Counting, goal_hops: 5, start_count: 15, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Counting,
+            goal_hops: 5,
+            start_count: 15,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "PK-MATH-05",
@@ -164,11 +184,28 @@ pub const PK_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Frog = CIRCLE   Cars = RECTANGLES   Beacon = TRIANGLE",
         success: "Great shape spotting! Circle, rectangle, triangle!",
         vocabulary: &[
-            VocabEntry { term: "circle",   part_of_speech: "noun", definition: "A shape that is perfectly round with no corners or straight sides" },
-            VocabEntry { term: "square",   part_of_speech: "noun", definition: "A shape with four equal sides and four right angles" },
-            VocabEntry { term: "triangle", part_of_speech: "noun", definition: "A shape with three straight sides and three corners" },
+            VocabEntry {
+                term: "circle",
+                part_of_speech: "noun",
+                definition: "A shape that is perfectly round with no corners or straight sides",
+            },
+            VocabEntry {
+                term: "square",
+                part_of_speech: "noun",
+                definition: "A shape with four equal sides and four right angles",
+            },
+            VocabEntry {
+                term: "triangle",
+                part_of_speech: "noun",
+                definition: "A shape with three straight sides and three corners",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Shapes, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Shapes,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "PK-MATH-06",
@@ -179,11 +216,28 @@ pub const PK_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Logs = OVALS   Cars = RECTANGLES   Beacon = STAR",
         success: "You found the star! Rectangle, oval, star!",
         vocabulary: &[
-            VocabEntry { term: "rectangle", part_of_speech: "noun", definition: "A shape with four straight sides and four right angles, like a book" },
-            VocabEntry { term: "oval",      part_of_speech: "noun", definition: "A round shape that is stretched out on one side, like an egg" },
-            VocabEntry { term: "star",      part_of_speech: "noun", definition: "A five-pointed shape with sharp corners that reach outward" },
+            VocabEntry {
+                term: "rectangle",
+                part_of_speech: "noun",
+                definition: "A shape with four straight sides and four right angles, like a book",
+            },
+            VocabEntry {
+                term: "oval",
+                part_of_speech: "noun",
+                definition: "A round shape that is stretched out on one side, like an egg",
+            },
+            VocabEntry {
+                term: "star",
+                part_of_speech: "noun",
+                definition: "A five-pointed shape with sharp corners that reach outward",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Shapes, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Shapes,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "PK-MATH-07",
@@ -196,9 +250,14 @@ pub const PK_MATH_LESSONS: &[LessonPlan] = &[
         vocabulary: &[VocabEntry {
             term: "color",
             part_of_speech: "noun",
-            definition: "The name we give to how things look — like red, blue, green, or yellow",
+            definition: "The name we give to how things look - like red, blue, green, or yellow",
         }],
-        math: Some(MathLessonData { concept: MathConcept::Colors, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Colors,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "PK-MATH-08",
@@ -207,13 +266,19 @@ pub const PK_MATH_LESSONS: &[LessonPlan] = &[
         subject: Subject::Mathematics,
         concept: "More Color Recognition",
         instruction: "ORANGE road, PURPLE & BROWN rivers, WHITE goal!",
-        success: "Amazing! Orange, Purple, Brown — you crossed them all!",
+        success: "Amazing! Orange, Purple, Brown - you crossed them all!",
         vocabulary: &[VocabEntry {
             term: "color",
             part_of_speech: "noun",
-            definition: "Names for how things look — like orange, purple, brown, black, white, or gray",
+            definition:
+                "Names for how things look - like orange, purple, brown, black, white, or gray",
         }],
-        math: Some(MathLessonData { concept: MathConcept::Colors, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Colors,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "PK-MATH-09",
@@ -224,10 +289,23 @@ pub const PK_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "ORANGE = BIG.   TEAL = small.",
         success: "You spotted big AND small!",
         vocabulary: &[
-            VocabEntry { term: "big",   part_of_speech: "adjective", definition: "Something that takes up a lot of space, like a big bus" },
-            VocabEntry { term: "small", part_of_speech: "adjective", definition: "Something that takes up little space, like a small toy car" },
+            VocabEntry {
+                term: "big",
+                part_of_speech: "adjective",
+                definition: "Something that takes up a lot of space, like a big bus",
+            },
+            VocabEntry {
+                term: "small",
+                part_of_speech: "adjective",
+                definition: "Something that takes up little space, like a small toy car",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::SizeComp, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::SizeComp,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "PK-MATH-10",
@@ -238,11 +316,28 @@ pub const PK_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Which side has MORE? Which has FEWER? Count them!",
         success: "Great comparing! More, fewer, equal -- you did it!",
         vocabulary: &[
-            VocabEntry { term: "more",  part_of_speech: "adjective", definition: "Having a greater quantity of something, like more apples" },
-            VocabEntry { term: "fewer", part_of_speech: "adjective", definition: "Having a smaller quantity of something, like fewer cookies" },
-            VocabEntry { term: "equal", part_of_speech: "adjective", definition: "The same amount or number, like two groups that have the same count" },
+            VocabEntry {
+                term: "more",
+                part_of_speech: "adjective",
+                definition: "Having a greater quantity of something, like more apples",
+            },
+            VocabEntry {
+                term: "fewer",
+                part_of_speech: "adjective",
+                definition: "Having a smaller quantity of something, like fewer cookies",
+            },
+            VocabEntry {
+                term: "equal",
+                part_of_speech: "adjective",
+                definition: "The same amount or number, like two groups that have the same count",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::QuantComp, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::QuantComp,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "PK-MATH-11",
@@ -257,7 +352,12 @@ pub const PK_MATH_LESSONS: &[LessonPlan] = &[
             part_of_speech: "noun",
             definition: "A sequence that repeats over and over again, like a song that keeps going",
         }],
-        math: Some(MathLessonData { concept: MathConcept::Patterns, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Patterns,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "PK-MATH-12",
@@ -268,10 +368,24 @@ pub const PK_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "BIG cars = RED.   Small cars = BLUE.   Two attributes!",
         success: "Perfect! Color AND size -- two attributes!",
         vocabulary: &[
-            VocabEntry { term: "sort",      part_of_speech: "verb", definition: "To separate things into groups based on something they have in common" },
-            VocabEntry { term: "attribute", part_of_speech: "noun", definition: "A characteristic — like color, shape, size, or texture that helps us sort" },
+            VocabEntry {
+                term: "sort",
+                part_of_speech: "verb",
+                definition: "To separate things into groups based on something they have in common",
+            },
+            VocabEntry {
+                term: "attribute",
+                part_of_speech: "noun",
+                definition:
+                    "A characteristic - like color, shape, size, or texture that helps us sort",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Sorting, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Sorting,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
 ];
 
@@ -290,8 +404,16 @@ pub const PK_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "letter",    part_of_speech: "noun", definition: "A symbol that represents a sound in words" },
-            VocabEntry { term: "uppercase", part_of_speech: "noun", definition: "Capital letters like A, B, C" },
+            VocabEntry {
+                term: "letter",
+                part_of_speech: "noun",
+                definition: "A symbol that represents a sound in words",
+            },
+            VocabEntry {
+                term: "uppercase",
+                part_of_speech: "noun",
+                definition: "Capital letters like A, B, C",
+            },
         ],
         math: None,
     },
@@ -304,8 +426,16 @@ pub const PK_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "letter",    part_of_speech: "noun", definition: "A symbol that represents a sound in words" },
-            VocabEntry { term: "uppercase", part_of_speech: "noun", definition: "Capital letters like A, B, C" },
+            VocabEntry {
+                term: "letter",
+                part_of_speech: "noun",
+                definition: "A symbol that represents a sound in words",
+            },
+            VocabEntry {
+                term: "uppercase",
+                part_of_speech: "noun",
+                definition: "Capital letters like A, B, C",
+            },
         ],
         math: None,
     },
@@ -318,8 +448,16 @@ pub const PK_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "sound",     part_of_speech: "noun", definition: "What we hear when someone talks" },
-            VocabEntry { term: "beginning", part_of_speech: "noun", definition: "The first sound you hear in a word, like /b/ in ball" },
+            VocabEntry {
+                term: "sound",
+                part_of_speech: "noun",
+                definition: "What we hear when someone talks",
+            },
+            VocabEntry {
+                term: "beginning",
+                part_of_speech: "noun",
+                definition: "The first sound you hear in a word, like /b/ in ball",
+            },
         ],
         math: None,
     },
@@ -349,7 +487,7 @@ pub const PK_LIT_LESSONS: &[LessonPlan] = &[
         vocabulary: &[VocabEntry {
             term: "sound",
             part_of_speech: "noun",
-            definition: "What we hear when someone talks — like /f/ for f or /g/ for g",
+            definition: "What we hear when someone talks - like /f/ for f or /g/ for g",
         }],
         math: None,
     },
@@ -364,7 +502,7 @@ pub const PK_LIT_LESSONS: &[LessonPlan] = &[
         vocabulary: &[VocabEntry {
             term: "vowel",
             part_of_speech: "noun",
-            definition: "A quick, brief letter sound — like /a/ in ant, /e/ in bed, /i/ in sit",
+            definition: "A quick, brief letter sound - like /a/ in ant, /e/ in bed, /i/ in sit",
         }],
         math: None,
     },
@@ -377,8 +515,16 @@ pub const PK_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "predict",   part_of_speech: "verb", definition: "To guess what might happen next based on clues" },
-            VocabEntry { term: "character", part_of_speech: "noun", definition: "A person or animal that appears in a story" },
+            VocabEntry {
+                term: "predict",
+                part_of_speech: "verb",
+                definition: "To guess what might happen next based on clues",
+            },
+            VocabEntry {
+                term: "character",
+                part_of_speech: "noun",
+                definition: "A person or animal that appears in a story",
+            },
         ],
         math: None,
     },
@@ -408,7 +554,7 @@ pub const PK_LIT_LESSONS: &[LessonPlan] = &[
         vocabulary: &[VocabEntry {
             term: "syllable",
             part_of_speech: "noun",
-            definition: "A beat in words — banana has three beats, cat has one beat",
+            definition: "A beat in words - banana has three beats, cat has one beat",
         }],
         math: None,
     },
@@ -438,7 +584,7 @@ pub const PK_LIT_LESSONS: &[LessonPlan] = &[
         vocabulary: &[VocabEntry {
             term: "match",
             part_of_speech: "verb",
-            definition: "To find the same thing — like pairing letter A with an apple picture",
+            definition: "To find the same thing - like pairing letter A with an apple picture",
         }],
         math: None,
     },
@@ -451,8 +597,16 @@ pub const PK_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "first", part_of_speech: "adjective", definition: "The thing that happens before everything else" },
-            VocabEntry { term: "next",  part_of_speech: "adjective", definition: "The thing that comes after first in the sequence" },
+            VocabEntry {
+                term: "first",
+                part_of_speech: "adjective",
+                definition: "The thing that happens before everything else",
+            },
+            VocabEntry {
+                term: "next",
+                part_of_speech: "adjective",
+                definition: "The thing that comes after first in the sequence",
+            },
         ],
         math: None,
     },
@@ -467,7 +621,7 @@ pub const PK_LIT_LESSONS: &[LessonPlan] = &[
         vocabulary: &[VocabEntry {
             term: "direction",
             part_of_speech: "noun",
-            definition: "A way to tell someone what to do — like stand up or clap your hands",
+            definition: "A way to tell someone what to do - like stand up or clap your hands",
         }],
         math: None,
     },
@@ -482,7 +636,7 @@ pub const PK_LIT_LESSONS: &[LessonPlan] = &[
         vocabulary: &[VocabEntry {
             term: "melody",
             part_of_speech: "noun",
-            definition: "The tune or music of a song — like how the ABC song sounds",
+            definition: "The tune or music of a song - like how the ABC song sounds",
         }],
         math: None,
     },
@@ -510,26 +664,26 @@ pub const PK_LIT_LESSONS: &[LessonPlan] = &[
 /// Math lessons that apply to the given grade.
 pub fn math_lessons_for_grade(grade: Grade) -> &'static [LessonPlan] {
     match grade {
-        Grade::Preschool    => PK_MATH_LESSONS,
+        Grade::Preschool => PK_MATH_LESSONS,
         Grade::Kindergarten => gen::K_MATH_LESSONS,
-        Grade::FirstGrade   => gen::G1_MATH_LESSONS,
-        Grade::SecondGrade  => gen::G2_MATH_LESSONS,
-        Grade::ThirdGrade   => gen::G3_MATH_LESSONS,
-        Grade::FourthGrade  => gen::G4_MATH_LESSONS,
-        Grade::FifthGrade   => gen::G5_MATH_LESSONS,
+        Grade::FirstGrade => gen::G1_MATH_LESSONS,
+        Grade::SecondGrade => gen::G2_MATH_LESSONS,
+        Grade::ThirdGrade => gen::G3_MATH_LESSONS,
+        Grade::FourthGrade => gen::G4_MATH_LESSONS,
+        Grade::FifthGrade => gen::G5_MATH_LESSONS,
     }
 }
 
 /// Literacy lessons that apply to the given grade.
 pub fn literacy_lessons_for_grade(grade: Grade) -> &'static [LessonPlan] {
     match grade {
-        Grade::Preschool    => PK_LIT_LESSONS,
+        Grade::Preschool => PK_LIT_LESSONS,
         Grade::Kindergarten => gen::K_LIT_LESSONS,
-        Grade::FirstGrade   => gen::G1_LIT_LESSONS,
-        Grade::SecondGrade  => gen::G2_LIT_LESSONS,
-        Grade::ThirdGrade   => gen::G3_LIT_LESSONS,
-        Grade::FourthGrade  => gen::G4_LIT_LESSONS,
-        Grade::FifthGrade   => gen::G5_LIT_LESSONS,
+        Grade::FirstGrade => gen::G1_LIT_LESSONS,
+        Grade::SecondGrade => gen::G2_LIT_LESSONS,
+        Grade::ThirdGrade => gen::G3_LIT_LESSONS,
+        Grade::FourthGrade => gen::G4_LIT_LESSONS,
+        Grade::FifthGrade => gen::G5_LIT_LESSONS,
     }
 }
 
@@ -548,7 +702,11 @@ pub fn literacy_vocab_for_grade(grade: Grade) -> Vec<(String, String, String)> {
             if out.iter().any(|(w, _, _)| *w == upper) {
                 continue;
             }
-            out.push((upper, v.part_of_speech.to_string(), v.definition.to_string()));
+            out.push((
+                upper,
+                v.part_of_speech.to_string(),
+                v.definition.to_string(),
+            ));
         }
     }
     out
@@ -573,7 +731,11 @@ mod tests {
         assert_eq!(PK_MATH_LESSONS.len(), 12);
         for (i, lesson) in PK_MATH_LESSONS.iter().enumerate() {
             assert!(lesson.id.starts_with("PK-MATH-"));
-            assert!(lesson.math.is_some(), "math lesson {} missing math data", lesson.id);
+            assert!(
+                lesson.math.is_some(),
+                "math lesson {} missing math data",
+                lesson.id
+            );
             let expected = format!("PK-MATH-{:02}", i + 1);
             assert_eq!(lesson.id, expected);
         }
@@ -584,7 +746,11 @@ mod tests {
         assert_eq!(PK_LIT_LESSONS.len(), 15);
         for (i, lesson) in PK_LIT_LESSONS.iter().enumerate() {
             assert!(lesson.id.starts_with("PK-LIT-"));
-            assert!(lesson.math.is_none(), "literacy lesson {} should not have math data", lesson.id);
+            assert!(
+                lesson.math.is_none(),
+                "literacy lesson {} should not have math data",
+                lesson.id
+            );
             let expected = format!("PK-LIT-{:02}", i + 1);
             assert_eq!(lesson.id, expected);
         }
@@ -594,7 +760,11 @@ mod tests {
     fn counting_lessons_walk_the_full_range() {
         let counting: Vec<&LessonPlan> = PK_MATH_LESSONS
             .iter()
-            .filter(|l| l.math.map(|m| m.concept == MathConcept::Counting).unwrap_or(false))
+            .filter(|l| {
+                l.math
+                    .map(|m| m.concept == MathConcept::Counting)
+                    .unwrap_or(false)
+            })
             .collect();
         assert_eq!(counting.len(), 4);
         let mut max_seen = 0u32;
@@ -602,7 +772,10 @@ mod tests {
             let m = lesson.math.unwrap();
             max_seen = max_seen.max(m.start_count + m.goal_hops);
         }
-        assert_eq!(max_seen, 20, "counting lessons should walk 1..20 collectively");
+        assert_eq!(
+            max_seen, 20,
+            "counting lessons should walk 1..20 collectively"
+        );
     }
 
     #[test]
@@ -611,7 +784,11 @@ mod tests {
         assert!(!vocab.is_empty(), "PK literacy vocab should not be empty");
         // Every entry should be uppercase ascii letters.
         for (word, _, _) in &vocab {
-            assert!(word.chars().all(|c| c.is_ascii_uppercase()), "non-uppercase: {}", word);
+            assert!(
+                word.chars().all(|c| c.is_ascii_uppercase()),
+                "non-uppercase: {}",
+                word
+            );
             assert!(!word.is_empty());
         }
         // Spot-check some terms we transcribed from PK-LIT-01..15
@@ -638,17 +815,66 @@ mod tests {
         Grade::FifthGrade,
     ];
 
+    /// The built-in font only has glyphs for ASCII and Latin-1, so any other
+    /// character (em dash, ellipsis, arrows) is drawn as an empty box.
+    #[test]
+    fn lesson_text_only_uses_drawable_characters() {
+        fn check(id: &str, field: &str, text: &str) {
+            let bad: Vec<char> = text
+                .chars()
+                .filter(|c| !(c.is_ascii() || ('\u{A1}'..='\u{FF}').contains(c)))
+                .collect();
+            assert!(
+                bad.is_empty(),
+                "{id} {field} has undrawable {bad:?}: {text}"
+            );
+        }
+        for grade in ALL_GRADES {
+            let lessons = math_lessons_for_grade(grade)
+                .iter()
+                .chain(literacy_lessons_for_grade(grade));
+            for l in lessons {
+                check(l.id, "title", l.title);
+                check(l.id, "concept", l.concept);
+                check(l.id, "instruction", l.instruction);
+                check(l.id, "success", l.success);
+                for v in l.vocabulary {
+                    check(l.id, "term", v.term);
+                    check(l.id, "part_of_speech", v.part_of_speech);
+                    check(l.id, "definition", v.definition);
+                }
+            }
+        }
+    }
+
     #[test]
     fn every_grade_has_math_and_literacy_lessons() {
         for grade in ALL_GRADES {
             let math = math_lessons_for_grade(grade);
-            assert!(math.len() >= 8, "{grade:?} has only {} math lessons", math.len());
-            assert!(math.iter().all(|l| l.math.is_some()), "{grade:?} math lesson missing math data");
-            assert!(math.iter().all(|l| l.grade == grade), "{grade:?} math bank holds foreign lessons");
+            assert!(
+                math.len() >= 8,
+                "{grade:?} has only {} math lessons",
+                math.len()
+            );
+            assert!(
+                math.iter().all(|l| l.math.is_some()),
+                "{grade:?} math lesson missing math data"
+            );
+            assert!(
+                math.iter().all(|l| l.grade == grade),
+                "{grade:?} math bank holds foreign lessons"
+            );
 
             let lit = literacy_lessons_for_grade(grade);
-            assert!(lit.len() >= 8, "{grade:?} has only {} literacy lessons", lit.len());
-            assert!(lit.iter().all(|l| l.grade == grade), "{grade:?} literacy bank holds foreign lessons");
+            assert!(
+                lit.len() >= 8,
+                "{grade:?} has only {} literacy lessons",
+                lit.len()
+            );
+            assert!(
+                lit.iter().all(|l| l.grade == grade),
+                "{grade:?} literacy bank holds foreign lessons"
+            );
         }
     }
 
@@ -656,10 +882,17 @@ mod tests {
     fn every_grade_has_playable_vocab() {
         for grade in ALL_GRADES {
             let vocab = literacy_vocab_for_grade(grade);
-            assert!(vocab.len() >= 10, "{grade:?} has only {} vocab words", vocab.len());
+            assert!(
+                vocab.len() >= 10,
+                "{grade:?} has only {} vocab words",
+                vocab.len()
+            );
             for (word, pos, def) in &vocab {
                 // Reading Snake constraints: letters only, <= 12 chars.
-                assert!(word.chars().all(|c| c.is_ascii_uppercase()), "{grade:?}: bad word {word}");
+                assert!(
+                    word.chars().all(|c| c.is_ascii_uppercase()),
+                    "{grade:?}: bad word {word}"
+                );
                 assert!(word.len() <= 12, "{grade:?}: word too long {word}");
                 assert!(!pos.is_empty(), "{grade:?}: {word} missing part of speech");
                 assert!(!def.is_empty(), "{grade:?}: {word} missing definition");
@@ -671,12 +904,24 @@ mod tests {
     fn grades_receive_distinct_content() {
         // The whole point of per-grade banks: a 5th grader must not get
         // preschool material.
-        let pk: Vec<String> = literacy_vocab_for_grade(Grade::Preschool).into_iter().map(|(w, _, _)| w).collect();
-        let g5: Vec<String> = literacy_vocab_for_grade(Grade::FifthGrade).into_iter().map(|(w, _, _)| w).collect();
+        let pk: Vec<String> = literacy_vocab_for_grade(Grade::Preschool)
+            .into_iter()
+            .map(|(w, _, _)| w)
+            .collect();
+        let g5: Vec<String> = literacy_vocab_for_grade(Grade::FifthGrade)
+            .into_iter()
+            .map(|(w, _, _)| w)
+            .collect();
         assert_ne!(pk, g5, "5th grade still serves preschool vocab");
 
-        let pk_ids: Vec<&str> = math_lessons_for_grade(Grade::Preschool).iter().map(|l| l.id).collect();
-        let k_ids: Vec<&str> = math_lessons_for_grade(Grade::Kindergarten).iter().map(|l| l.id).collect();
+        let pk_ids: Vec<&str> = math_lessons_for_grade(Grade::Preschool)
+            .iter()
+            .map(|l| l.id)
+            .collect();
+        let k_ids: Vec<&str> = math_lessons_for_grade(Grade::Kindergarten)
+            .iter()
+            .map(|l| l.id)
+            .collect();
         assert_ne!(pk_ids, k_ids, "kindergarten still serves PK math lessons");
         assert!(k_ids.iter().all(|id| id.starts_with("K-MATH-")));
     }
@@ -708,7 +953,11 @@ mod tests {
         ];
         let concepts: Vec<MathConcept> = upper
             .iter()
-            .flat_map(|&g| math_lessons_for_grade(g).iter().filter_map(|l| l.math.map(|m| m.concept)))
+            .flat_map(|&g| {
+                math_lessons_for_grade(g)
+                    .iter()
+                    .filter_map(|l| l.math.map(|m| m.concept))
+            })
             .collect();
         assert!(
             concepts.contains(&MathConcept::SkipCount),
@@ -722,7 +971,10 @@ mod tests {
             concepts.contains(&MathConcept::Decimals),
             "no upper-grade Decimals lessons"
         );
-        let counting = concepts.iter().filter(|&&c| c == MathConcept::Counting).count();
+        let counting = concepts
+            .iter()
+            .filter(|&&c| c == MathConcept::Counting)
+            .count();
         assert!(
             counting * 2 < concepts.len(),
             "most upper-grade math lessons still fall back to Counting ({counting}/{})",

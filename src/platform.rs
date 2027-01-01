@@ -373,9 +373,7 @@ mod wasm_js {
     /// Reads localStorage progress into a caller-supplied buffer.
     /// Returns the number of valid UTF-8 bytes written.
     pub fn load_progress(buf: &mut [u8]) -> usize {
-        unsafe {
-            boohw_starcrusher_load_progress(buf.as_mut_ptr(), buf.len() as u32) as usize
-        }
+        unsafe { boohw_starcrusher_load_progress(buf.as_mut_ptr(), buf.len() as u32) as usize }
     }
 
     /// Writes `json` to localStorage via the JS bridge.
