@@ -106,10 +106,23 @@ function listLessons(dir, glob) {
     .map((f) => path.join(dir, f));
 }
 
+// The game draws text with macroquad's built-in font, which only covers
+// ASCII and Latin-1. Anything else (em dashes, curly quotes, ellipses) would
+// show up as an empty box, so it is folded to plain ASCII here.
+function toDrawable(s) {
+  return s
+    .replace(/\s*\u2014\s*/g, " - ")
+    .replace(/\u2013/g, "-")
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/\u2026/g, "...")
+    .replace(/[^\x20-\x7E\u00A1-\u00FF]/g, "");
+}
+
 function clean(s, maxLen = 0) {
-  let out = String(s || "").replace(/\s+/g, " ").trim();
+  let out = toDrawable(String(s || "").replace(/\s+/g, " ").trim());
   if (maxLen > 0 && out.length > maxLen) {
-    out = out.slice(0, maxLen - 1).trimEnd() + "\u2026";
+    out = out.slice(0, maxLen - 1).trimEnd() + "...";
   }
   return out;
 }

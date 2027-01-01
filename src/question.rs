@@ -284,6 +284,28 @@ pub fn generate_meteor_catch_question(grade: Grade) -> Question {
     }
 }
 
+/// Question for games that only show numbers, with no countable shapes on
+/// screen (Number Rain, Plasma Breaker). `verb` is what the player does to the
+/// right number, such as "Tap" or "Break".
+///
+/// The shared pool is written for Math Invaders, where "How many stars?" comes
+/// with stars to count and "Shoot number three" matches the controls. Here
+/// both become a number-word prompt ("Tap number three") so the question can
+/// always be answered from what is on screen.
+pub fn generate_number_target_question(grade: Grade, verb: &str) -> Question {
+    let mut question = generate_question(grade);
+    let is_count_prompt = question.text.starts_with("How many ");
+    let is_shoot_prompt = question.text.starts_with("Shoot number ");
+    if is_count_prompt || is_shoot_prompt {
+        question.text = format!(
+            "{} number {}",
+            verb,
+            number_word(question.correct_answer as i32)
+        );
+    }
+    question
+}
+
 /// Capitalize the first ASCII letter of a word ("two" -> "Two").
 fn capitalize(word: &str) -> String {
     let mut chars = word.chars();
@@ -334,4 +356,30 @@ fn gen_unique_wrongs(correct: i64, min_val: i64, max_val: i64, count: usize) -> 
 
     candidates.truncate(count);
     candidates
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn number_target_questions_never_ask_to_count_or_shoot() {
+        for grade in [Grade::Preschool, Grade::Kindergarten] {
+            for _ in 0..200 {
+                let q = generate_number_target_question(grade, "Tap");
+                assert!(!q.text.starts_with("How many "), "{}", q.text);
+                assert!(!q.text.contains("Shoot"), "{}", q.text);
+            }
+        }
+    }
+
+    #[test]
+    fn preschool_number_target_prompt_names_the_answer() {
+        for _ in 0..50 {
+            let q = generate_number_target_question(Grade::Preschool, "Break");
+            let expected = format!("Break number {}", number_word(q.correct_answer as i32));
+            assert_eq!(q.text, expected);
+            assert!(!q.wrong_answers.contains(&q.correct_answer));
+        }
+    }
 }

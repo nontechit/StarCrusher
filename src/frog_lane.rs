@@ -19,6 +19,7 @@ use crate::lesson_plans::{self, LessonPlan, MathConcept, MathLessonData};
 use crate::levels::Grade;
 use crate::random;
 use crate::screen;
+use crate::shapes::{filled_pill, pill_outline};
 use macroquad::prelude::*;
 use std::f32::consts::{PI, TAU};
 
@@ -710,7 +711,7 @@ impl FrogLane {
             40,
             Color::from_rgba(255, 220, 80, 255),
         );
-        let grade_str = format!("{}  ·  Pre-K Mathematics", self.grade.display_name());
+        let grade_str = format!("{}  ·  Mathematics", self.grade.display_name());
         draw_centered_text(&grade_str, 130.0, 22, Color::from_rgba(160, 200, 170, 255));
 
         // 12 lesson tiles in 2 columns x 6 rows
@@ -724,7 +725,7 @@ impl FrogLane {
             };
             filled_pill(rect.x, rect.y, rect.w, rect.h, 14.0, bg);
             if selected {
-                draw_pill_outline(
+                pill_outline(
                     rect.x,
                     rect.y,
                     rect.w,
@@ -803,9 +804,12 @@ impl FrogLane {
                 ..Default::default()
             },
         );
+        // Place the title after the id, however wide the id is ("PK-MATH-01"
+        // is wider than "K-MATH-1"), so the two never overlap.
+        let id_width = measure_text(sel.id, None, 18, 1.0).width;
         draw_text_ex(
             sel.title,
-            80.0,
+            20.0 + id_width + 12.0,
             info_y + 30.0,
             TextParams {
                 font_size: 20,
@@ -851,8 +855,8 @@ impl FrogLane {
             r.h * 0.5,
             Color::from_rgba(20, 80, 40, 240),
         );
-        draw_pill_outline(r.x, r.y, r.w, r.h, r.h * 0.5, play_color, 3.0);
-        let label = "PLAY ▶";
+        pill_outline(r.x, r.y, r.w, r.h, r.h * 0.5, play_color, 3.0);
+        let label = "PLAY >";
         let tm = measure_text(label, None, 32, 1.0);
         draw_text_ex(
             label,
@@ -1316,20 +1320,6 @@ fn draw_centered_text(text: &str, y: f32, size: u16, color: Color) {
     );
 }
 
-fn filled_pill(x: f32, y: f32, w: f32, h: f32, radius: f32, color: Color) {
-    let r = radius.min(w * 0.5).min(h * 0.5);
-    draw_rectangle(x + r, y, w - r * 2.0, h, color);
-    draw_rectangle(x, y + r, w, h - r * 2.0, color);
-    draw_circle(x + r, y + r, r, color);
-    draw_circle(x + w - r, y + r, r, color);
-    draw_circle(x + r, y + h - r, r, color);
-    draw_circle(x + w - r, y + h - r, r, color);
-}
-
-fn draw_pill_outline(x: f32, y: f32, w: f32, h: f32, _radius: f32, color: Color, thickness: f32) {
-    draw_rectangle_lines(x - 1.0, y - 1.0, w + 2.0, h + 2.0, thickness, color);
-}
-
 fn draw_home_button() {
     filled_pill(
         HOME_X,
@@ -1339,7 +1329,7 @@ fn draw_home_button() {
         HOME_H * 0.5,
         Color::from_rgba(35, 60, 80, 230),
     );
-    draw_pill_outline(
+    pill_outline(
         HOME_X,
         HOME_Y,
         HOME_W,
@@ -1348,7 +1338,7 @@ fn draw_home_button() {
         Color::from_rgba(110, 200, 235, 220),
         2.0,
     );
-    let label = "‹ HOME";
+    let label = "< HOME";
     let m = measure_text(label, None, 24, 1.0);
     draw_text_ex(
         label,

@@ -14,9 +14,10 @@
 // Stars: win→3, lose with ≥3→2, lose with 1-2→1, 0→0.
 
 use crate::levels::Grade;
-use crate::question::{generate_question, Question};
+use crate::question::{generate_number_target_question, Question};
 use crate::random;
 use crate::screen;
+use crate::shapes::filled_pill;
 use crate::theme;
 use macroquad::prelude::*;
 
@@ -127,17 +128,10 @@ pub struct NumberRain {
     end_time: f64,
 }
 
-/// Number Rain's own question generator. It reuses the shared question pool but
-/// rewords the prompt for touch: Number Rain is tap-based, so "Shoot number
-/// three" becomes "Tap number three". Other games keep the shared "Shoot"
-/// wording (Math Invaders actually shoots).
+/// Number Rain is tap-based and shows only numbers, so count and "Shoot"
+/// prompts from the shared pool are reworded to "Tap number three".
 fn generate_number_rain_question(grade: Grade) -> Question {
-    let mut question = generate_question(grade);
-    question.text = question
-        .text
-        .replace("Shoot", "Tap")
-        .replace("shoot", "tap");
-    question
+    generate_number_target_question(grade, "Tap")
 }
 
 impl NumberRain {
@@ -683,16 +677,6 @@ impl NumberRain {
 
 fn home_button_rect() -> Rect {
     Rect::new(HOME_X, HOME_Y, HOME_W, HOME_H)
-}
-
-fn filled_pill(x: f32, y: f32, w: f32, h: f32, radius: f32, color: Color) {
-    let r = radius.min(w / 2.0).min(h / 2.0);
-    draw_rectangle(x + r, y, w - r * 2.0, h, color);
-    draw_rectangle(x, y + r, w, h - r * 2.0, color);
-    draw_circle(x + r, y + r, r, color);
-    draw_circle(x + w - r, y + r, r, color);
-    draw_circle(x + r, y + h - r, r, color);
-    draw_circle(x + w - r, y + h - r, r, color);
 }
 
 fn fit_text(text: &str, desired: u16, max_w: f32, min_size: u16) -> u16 {

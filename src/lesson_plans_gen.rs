@@ -17,7 +17,7 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
         title: "Counting to 30: Extending Number Sense",
         grade: Grade::Kindergarten,
         subject: Subject::Mathematics,
-        concept: "CCSS K.CC.A.1: Count to 100 by o…",
+        concept: "CCSS K.CC.A.1: Count to 100 by o...",
         instruction: "Count each crossing! Say the number out loud.",
         success: "Great counting! Lesson complete!",
         vocabulary: &[
@@ -45,7 +45,7 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
         title: "Number Recognition and Writing: 0-10",
         grade: Grade::Kindergarten,
         subject: Subject::Mathematics,
-        concept: "CCSS K.CC.A.3: Write numbers fro…",
+        concept: "CCSS K.CC.A.3: Write numbers fro...",
         instruction: "Count each crossing! Say the number out loud.",
         success: "Great counting! Lesson complete!",
         vocabulary: &[
@@ -77,7 +77,7 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
         title: "Addition within 5: Combining Groups",
         grade: Grade::Kindergarten,
         subject: Subject::Mathematics,
-        concept: "CCSS K.OA.A.1: Represent additio…",
+        concept: "CCSS K.OA.A.1: Represent additio...",
         instruction: "Count by 2s! Each crossing adds 2.",
         success: "You counted by 2s all the way to 10!",
         vocabulary: &[
@@ -109,7 +109,7 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
         title: "Subtraction within 5: Taking Away",
         grade: Grade::Kindergarten,
         subject: Subject::Mathematics,
-        concept: "CCSS K.OA.A.1: Represent subtrac…",
+        concept: "CCSS K.OA.A.1: Represent subtrac...",
         instruction: "Which side has MORE? Which has FEWER?",
         success: "Great comparing! Lesson complete!",
         vocabulary: &[
@@ -141,7 +141,7 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
         title: "2D Shapes: Identifying and Naming",
         grade: Grade::Kindergarten,
         subject: Subject::Mathematics,
-        concept: "CCSS K.G.A.1: Describe objects i…",
+        concept: "CCSS K.G.A.1: Describe objects i...",
         instruction: "Group them! What do they have in common?",
         success: "Perfect sorting! Lesson complete!",
         vocabulary: &[
@@ -188,7 +188,7 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
         title: "Shape Properties: Sides and Corners",
         grade: Grade::Kindergarten,
         subject: Subject::Mathematics,
-        concept: "CCSS K.G.B.4: Analyze and compar…",
+        concept: "CCSS K.G.B.4: Analyze and compar...",
         instruction: "Watch the shapes as you hop across!",
         success: "Great shape spotting! Lesson complete!",
         vocabulary: &[
@@ -225,7 +225,7 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
         title: "3D Shapes: Identifying Solid Shapes",
         grade: Grade::Kindergarten,
         subject: Subject::Mathematics,
-        concept: "CCSS K.G.A.1: Describe objects u…",
+        concept: "CCSS K.G.A.1: Describe objects u...",
         instruction: "Watch the shapes as you hop across!",
         success: "Great shape spotting! Lesson complete!",
         vocabulary: &[
@@ -263,7 +263,7 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
         title: "Measurement: Comparing Length and Height",
         grade: Grade::Kindergarten,
         subject: Subject::Mathematics,
-        concept: "CCSS K.MD.A.1: Describe measurab…",
+        concept: "CCSS K.MD.A.1: Describe measurab...",
         instruction: "Compare them: which is BIG, which is small?",
         success: "Great comparing! Lesson complete!",
         vocabulary: &[
@@ -307,10 +307,10 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "K-MATH-09",
-        title: "Position and Spatial Relationships: Describing…",
+        title: "Position and Spatial Relationships: Describing...",
         grade: Grade::Kindergarten,
         subject: Subject::Mathematics,
-        concept: "CCSS K.G.A.1: Describe positions…",
+        concept: "CCSS K.G.A.1: Describe positions...",
         instruction: "Count each crossing! Say the number out loud.",
         success: "Great counting! Lesson complete!",
         vocabulary: &[
@@ -357,7 +357,7 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
         title: "Data Representation: Simple Graphs and Sorting",
         grade: Grade::Kindergarten,
         subject: Subject::Mathematics,
-        concept: "CCSS K.MD.A.2: Sort objects into…",
+        concept: "CCSS K.MD.A.2: Sort objects into...",
         instruction: "Group them! What do they have in common?",
         success: "Perfect sorting! Lesson complete!",
         vocabulary: &[
@@ -399,7 +399,7 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
         title: "Time Concepts: Days, Seasons, and Daily Routines",
         grade: Grade::Kindergarten,
         subject: Subject::Mathematics,
-        concept: "CCSS K.MD.A.1: Describe measurab…",
+        concept: "CCSS K.MD.A.1: Describe measurab...",
         instruction: "Spot the repeating pattern in the lanes!",
         success: "You spotted the patterns! Lesson complete!",
         vocabulary: &[
@@ -447,7 +447,7 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
         title: "Introduction to Money: Coins and Their Values",
         grade: Grade::Kindergarten,
         subject: Subject::Mathematics,
-        concept: "CCSS K.G.A.1: Identify coins by…",
+        concept: "CCSS K.G.A.1: Identify coins by...",
         instruction: "Count by tenths! Each crossing adds 0.2.",
         success: "You counted by decimals up to 1.0!",
         vocabulary: &[
@@ -497,7 +497,7 @@ pub const K_LIT_LESSONS: &[LessonPlan] = &[
         title: "Reading Aloud: Shared Read-Aloud Strategies",
         grade: Grade::Kindergarten,
         subject: Subject::Literacy,
-        concept: "CCSS K.RL.1: Ask and answer ques…",
+        concept: "CCSS K.RL.1: Ask and answer ques...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -505,17 +505,17 @@ pub const K_LIT_LESSONS: &[LessonPlan] = &[
             VocabEntry { term: "illustration", part_of_speech: "noun", definition: "A picture or drawing in a book that helps tell the story" },
             VocabEntry { term: "retell", part_of_speech: "verb", definition: "To say the story again in your own words" },
             VocabEntry { term: "listen", part_of_speech: "verb", definition: "To pay careful attention to sounds and words" },
-            VocabEntry { term: "sequence", part_of_speech: "noun", definition: "The order in which things happen — first, next, last" },
+            VocabEntry { term: "sequence", part_of_speech: "noun", definition: "The order in which things happen - first, next, last" },
             VocabEntry { term: "story", part_of_speech: "noun", definition: "A set of events told in words, with a beginning, middle, and end" },
         ],
         math: None,
     },
     LessonPlan {
         id: "K-ELA-02",
-        title: "Beginning Writing: Holding a Pencil and Forming…",
+        title: "Beginning Writing: Holding a Pencil and Forming...",
         grade: Grade::Kindergarten,
         subject: Subject::Literacy,
-        concept: "CCSS K.WR.1: Use a combination o…",
+        concept: "CCSS K.WR.1: Use a combination o...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -531,13 +531,13 @@ pub const K_LIT_LESSONS: &[LessonPlan] = &[
         title: "Spelling Basics: Sound-Symbol Correspondence",
         grade: Grade::Kindergarten,
         subject: Subject::Literacy,
-        concept: "CCSS K.RF.2.b: Segment spoken wo…",
+        concept: "CCSS K.RF.2.b: Segment spoken wo...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
             VocabEntry { term: "sound", part_of_speech: "noun", definition: "The noise a letter makes when you say it" },
             VocabEntry { term: "letter", part_of_speech: "noun", definition: "A symbol like A, B, or C that stands for sounds in words" },
-            VocabEntry { term: "consonant", part_of_speech: "noun", definition: "A letter that is not a vowel — letters like m, s, t, p, b, d, n, c" },
+            VocabEntry { term: "consonant", part_of_speech: "noun", definition: "A letter that is not a vowel - letters like m, s, t, p, b, d, n, c" },
             VocabEntry { term: "match", part_of_speech: "verb", definition: "To connect two things that go together" },
             VocabEntry { term: "symbol", part_of_speech: "noun", definition: "A mark or picture that stands for something" },
             VocabEntry { term: "sort", part_of_speech: "verb", definition: "To put things into groups based on how they are the same" },
@@ -549,11 +549,11 @@ pub const K_LIT_LESSONS: &[LessonPlan] = &[
         title: "Phonemic Awareness: Identifying Rhyming Words",
         grade: Grade::Kindergarten,
         subject: Subject::Literacy,
-        concept: "CCSS K.RF.3.a: Demonstrate basic…",
+        concept: "CCSS K.RF.3.a: Demonstrate basic...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "rhyme", part_of_speech: "noun/verb", definition: "Two or more words that sound the same at the end — like cat and hat" },
+            VocabEntry { term: "rhyme", part_of_speech: "noun/verb", definition: "Two or more words that sound the same at the end - like cat and hat" },
             VocabEntry { term: "sound", part_of_speech: "noun", definition: "The noise a letter or word makes" },
             VocabEntry { term: "identify", part_of_speech: "verb", definition: "To find or point out something" },
             VocabEntry { term: "generate", part_of_speech: "verb", definition: "To come up with something new on your own" },
@@ -563,35 +563,35 @@ pub const K_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "K-ELA-05",
-        title: "Letter-Sound Connection: Matching Letters to So…",
+        title: "Letter-Sound Connection: Matching Letters to So...",
         grade: Grade::Kindergarten,
         subject: Subject::Literacy,
-        concept: "CCSS K.RF.3.a: Know the alphabet…",
+        concept: "CCSS K.RF.3.a: Know the alphabet...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "uppercase", part_of_speech: "adjective", definition: "Big letters like A, B, C — used at the start of a sentence or name" },
-            VocabEntry { term: "lowercase", part_of_speech: "adjective", definition: "Small letters like a, b, c — used most of the time when we write" },
-            VocabEntry { term: "match", part_of_speech: "verb", definition: "To connect two things that go together — like a letter and its sound" },
-            VocabEntry { term: "vowel", part_of_speech: "noun", definition: "A special letter: A, E, I, O, U — vowels have their own sounds" },
-            VocabEntry { term: "consonant", part_of_speech: "noun", definition: "A letter that is not a vowel — like M, S, T, P, B, N, C" },
+            VocabEntry { term: "uppercase", part_of_speech: "adjective", definition: "Big letters like A, B, C - used at the start of a sentence or name" },
+            VocabEntry { term: "lowercase", part_of_speech: "adjective", definition: "Small letters like a, b, c - used most of the time when we write" },
+            VocabEntry { term: "match", part_of_speech: "verb", definition: "To connect two things that go together - like a letter and its sound" },
+            VocabEntry { term: "vowel", part_of_speech: "noun", definition: "A special letter: A, E, I, O, U - vowels have their own sounds" },
+            VocabEntry { term: "consonant", part_of_speech: "noun", definition: "A letter that is not a vowel - like M, S, T, P, B, N, C" },
         ],
         math: None,
     },
     LessonPlan {
         id: "K-ELA-06",
-        title: "Sight Words: Learning the Top 10 High-Frequency…",
+        title: "Sight Words: Learning the Top 10 High-Frequency...",
         grade: Grade::Kindergarten,
         subject: Subject::Literacy,
-        concept: "CCSS K.RF.3: Know and apply grad…",
+        concept: "CCSS K.RF.3: Know and apply grad...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "the", part_of_speech: "article", definition: "A sight word that points to a specific thing — like 'the dog' or 'the book'" },
+            VocabEntry { term: "the", part_of_speech: "article", definition: "A sight word that points to a specific thing - like 'the dog' or 'the book'" },
             VocabEntry { term: "and", part_of_speech: "conjunction", definition: "A sight word that joins two things together" },
             VocabEntry { term: "was", part_of_speech: "verb", definition: "A sight word that tells us about something that happened in the past" },
             VocabEntry { term: "are", part_of_speech: "verb", definition: "A sight word that tells us what is happening now with more than one thing" },
-            VocabEntry { term: "frequency", part_of_speech: "noun", definition: "How often something appears — high-frequency words appear many times in books" },
+            VocabEntry { term: "frequency", part_of_speech: "noun", definition: "How often something appears - high-frequency words appear many times in books" },
         ],
         math: None,
     },
@@ -600,14 +600,14 @@ pub const K_LIT_LESSONS: &[LessonPlan] = &[
         title: "Story Comprehension: Who, What, Where, When",
         grade: Grade::Kindergarten,
         subject: Subject::Literacy,
-        concept: "CCSS K.RL.1: Ask and answer ques…",
+        concept: "CCSS K.RL.1: Ask and answer ques...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "who", part_of_speech: "pronoun/question word", definition: "The person or animal in the story — the character" },
-            VocabEntry { term: "what", part_of_speech: "pronoun/question word", definition: "What happened in the story — the main event or action" },
+            VocabEntry { term: "who", part_of_speech: "pronoun/question word", definition: "The person or animal in the story - the character" },
+            VocabEntry { term: "what", part_of_speech: "pronoun/question word", definition: "What happened in the story - the main event or action" },
             VocabEntry { term: "where", part_of_speech: "adverb/question word", definition: "The place where the story happens" },
-            VocabEntry { term: "when", part_of_speech: "adverb/question word", definition: "The time when the story happens — could be a time of day, season, or just 'once upon a time'" },
+            VocabEntry { term: "when", part_of_speech: "adverb/question word", definition: "The time when the story happens - could be a time of day, season, or just 'once upon a time'" },
             VocabEntry { term: "character", part_of_speech: "noun", definition: "A person, animal, or creature in a story" },
             VocabEntry { term: "setting", part_of_speech: "noun", definition: "The place AND time where a story happens" },
         ],
@@ -618,14 +618,14 @@ pub const K_LIT_LESSONS: &[LessonPlan] = &[
         title: "Capitalization and Punctuation Basics",
         grade: Grade::Kindergarten,
         subject: Subject::Literacy,
-        concept: "CCSS K.L.1.d: Capitalize the fir…",
+        concept: "CCSS K.L.1.d: Capitalize the fir...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
             VocabEntry { term: "period", part_of_speech: "noun", definition: "A small dot (.) placed at the end of a sentence to show it is finished" },
             VocabEntry { term: "sentence", part_of_speech: "noun", definition: "A group of words that tells one complete thought" },
             VocabEntry { term: "punctuation", part_of_speech: "noun", definition: "Marks like periods (.) and question marks (?) that help readers understand writing" },
-            VocabEntry { term: "correct", part_of_speech: "adjective", definition: "Right — done the proper way" },
+            VocabEntry { term: "correct", part_of_speech: "adjective", definition: "Right - done the proper way" },
             VocabEntry { term: "edit", part_of_speech: "verb", definition: "To fix and improve writing by checking for mistakes" },
         ],
         math: None,
@@ -635,15 +635,15 @@ pub const K_LIT_LESSONS: &[LessonPlan] = &[
         title: "Writing Complete Sentences: I Am... / I See...",
         grade: Grade::Kindergarten,
         subject: Subject::Literacy,
-        concept: "CCSS K.W.1: Use a combination of…",
+        concept: "CCSS K.W.1: Use a combination of...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "sentence", part_of_speech: "noun", definition: "A group of words that tells one complete thought — starts with a capital and ends with a period" },
-            VocabEntry { term: "adjective", part_of_speech: "adjective", definition: "A describing word that tells what something looks like or how it feels — like big, red, or happy" },
-            VocabEntry { term: "noun", part_of_speech: "noun", definition: "A person, place, animal, or thing — like dog, ball, tree, or school" },
+            VocabEntry { term: "sentence", part_of_speech: "noun", definition: "A group of words that tells one complete thought - starts with a capital and ends with a period" },
+            VocabEntry { term: "adjective", part_of_speech: "adjective", definition: "A describing word that tells what something looks like or how it feels - like big, red, or happy" },
+            VocabEntry { term: "noun", part_of_speech: "noun", definition: "A person, place, animal, or thing - like dog, ball, tree, or school" },
             VocabEntry { term: "describe", part_of_speech: "verb", definition: "To tell what something looks like, feels like, or how it acts" },
-            VocabEntry { term: "complete", part_of_speech: "adjective", definition: "Having all the parts — a complete sentence has a capital letter, words that make sense, and a period" },
+            VocabEntry { term: "complete", part_of_speech: "adjective", definition: "Having all the parts - a complete sentence has a capital letter, words that make sense, and a period" },
         ],
         math: None,
     },
@@ -652,13 +652,13 @@ pub const K_LIT_LESSONS: &[LessonPlan] = &[
         title: "Reading Picture Books Independently",
         grade: Grade::Kindergarten,
         subject: Subject::Literacy,
-        concept: "CCSS K.RL.10: Actively engage in…",
+        concept: "CCSS K.RL.10: Actively engage in...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
             VocabEntry { term: "read", part_of_speech: "verb", definition: "Looking at pictures and words in a book to understand the story" },
             VocabEntry { term: "retell", part_of_speech: "verb", definition: "To say the story again in your own words" },
-            VocabEntry { term: "partner", part_of_speech: "noun", definition: "Someone you work with — in reading, you share your book with a partner" },
+            VocabEntry { term: "partner", part_of_speech: "noun", definition: "Someone you work with - in reading, you share your book with a partner" },
             VocabEntry { term: "independent", part_of_speech: "adjective", definition: "Doing something on your own without help" },
             VocabEntry { term: "favorite", part_of_speech: "adjective", definition: "The one you like best" },
         ],
@@ -669,13 +669,13 @@ pub const K_LIT_LESSONS: &[LessonPlan] = &[
         title: "Syllable Awareness: Breaking Words Apart",
         grade: Grade::Kindergarten,
         subject: Subject::Literacy,
-        concept: "CCSS K.RF.3.a: Segment spoken wo…",
+        concept: "CCSS K.RF.3.a: Segment spoken wo...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "syllable", part_of_speech: "noun", definition: "A part of a word — like a beat when you say it. Each clap is one syllable." },
-            VocabEntry { term: "beat", part_of_speech: "noun", definition: "A steady rhythm — each syllable in a word is one beat" },
-            VocabEntry { term: "clap", part_of_speech: "verb", definition: "To hit your hands together — we clap once for each syllable in a word" },
+            VocabEntry { term: "syllable", part_of_speech: "noun", definition: "A part of a word - like a beat when you say it. Each clap is one syllable." },
+            VocabEntry { term: "beat", part_of_speech: "noun", definition: "A steady rhythm - each syllable in a word is one beat" },
+            VocabEntry { term: "clap", part_of_speech: "verb", definition: "To hit your hands together - we clap once for each syllable in a word" },
             VocabEntry { term: "count", part_of_speech: "verb", definition: "To find out how many of something there are" },
             VocabEntry { term: "sort", part_of_speech: "verb", definition: "To put things into groups based on how they are the same" },
         ],
@@ -686,16 +686,16 @@ pub const K_LIT_LESSONS: &[LessonPlan] = &[
         title: "Beginning, Middle, End of Stories",
         grade: Grade::Kindergarten,
         subject: Subject::Literacy,
-        concept: "CCSS K.RL.3: After listening to…",
+        concept: "CCSS K.RL.3: After listening to...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "beginning", part_of_speech: "noun", definition: "The first part of a story — what happens at the start" },
-            VocabEntry { term: "middle", part_of_speech: "noun", definition: "The main part of the story — where the biggest events happen" },
-            VocabEntry { term: "end", part_of_speech: "noun", definition: "The last part of the story — how it finishes" },
-            VocabEntry { term: "first", part_of_speech: "adverb", definition: "A word that means something happens before everything else — at the beginning" },
-            VocabEntry { term: "next", part_of_speech: "adverb", definition: "A word that means something comes after the first thing — in the middle" },
-            VocabEntry { term: "last", part_of_speech: "adverb", definition: "A word that means something happens at the very end — after everything else" },
+            VocabEntry { term: "beginning", part_of_speech: "noun", definition: "The first part of a story - what happens at the start" },
+            VocabEntry { term: "middle", part_of_speech: "noun", definition: "The main part of the story - where the biggest events happen" },
+            VocabEntry { term: "end", part_of_speech: "noun", definition: "The last part of the story - how it finishes" },
+            VocabEntry { term: "first", part_of_speech: "adverb", definition: "A word that means something happens before everything else - at the beginning" },
+            VocabEntry { term: "next", part_of_speech: "adverb", definition: "A word that means something comes after the first thing - in the middle" },
+            VocabEntry { term: "last", part_of_speech: "adverb", definition: "A word that means something happens at the very end - after everything else" },
         ],
         math: None,
     },
@@ -704,16 +704,16 @@ pub const K_LIT_LESSONS: &[LessonPlan] = &[
         title: "Spelling Patterns: -at, -an, -ap Word Families",
         grade: Grade::Kindergarten,
         subject: Subject::Literacy,
-        concept: "CCSS K.RF.3.b: Decode regularly…",
+        concept: "CCSS K.RF.3.b: Decode regularly...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
             VocabEntry { term: "rime", part_of_speech: "noun", definition: "The ending part of a word that is shared in a word family, like -at in cat" },
-            VocabEntry { term: "cat", part_of_speech: "noun", definition: "A small furry animal that says meow — a word in the -at family" },
-            VocabEntry { term: "bat", part_of_speech: "noun", definition: "A stick used to hit a ball, or a flying animal — a word in the -at family" },
-            VocabEntry { term: "hat", part_of_speech: "noun", definition: "Something you wear on your head — a word in the -at family" },
-            VocabEntry { term: "mat", part_of_speech: "noun", definition: "A flat piece you put on the floor — a word in the -at family" },
-            VocabEntry { term: "rat", part_of_speech: "noun", definition: "A small animal with a long tail — a word in the -at family" },
+            VocabEntry { term: "cat", part_of_speech: "noun", definition: "A small furry animal that says meow - a word in the -at family" },
+            VocabEntry { term: "bat", part_of_speech: "noun", definition: "A stick used to hit a ball, or a flying animal - a word in the -at family" },
+            VocabEntry { term: "hat", part_of_speech: "noun", definition: "Something you wear on your head - a word in the -at family" },
+            VocabEntry { term: "mat", part_of_speech: "noun", definition: "A flat piece you put on the floor - a word in the -at family" },
+            VocabEntry { term: "rat", part_of_speech: "noun", definition: "A small animal with a long tail - a word in the -at family" },
         ],
         math: None,
     },
@@ -722,7 +722,7 @@ pub const K_LIT_LESSONS: &[LessonPlan] = &[
         title: "Writing a Simple Story with Illustration",
         grade: Grade::Kindergarten,
         subject: Subject::Literacy,
-        concept: "CCSS K.W.1: Use a combination of…",
+        concept: "CCSS K.W.1: Use a combination of...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -740,7 +740,7 @@ pub const K_LIT_LESSONS: &[LessonPlan] = &[
         title: "Poetry and Chants: Rhythm in Language",
         grade: Grade::Kindergarten,
         subject: Subject::Literacy,
-        concept: "CCSS K.RL.10: Actively engage in…",
+        concept: "CCSS K.RL.10: Actively engage in...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -761,7 +761,7 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
         title: "Addition within 20: Using Objects and Drawings",
         grade: Grade::FirstGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 1.OA.1: Use addition and su…",
+        concept: "CCSS 1.OA.1: Use addition and su...",
         instruction: "Count by 2s! Each crossing adds 2.",
         success: "You counted by 2s all the way to 10!",
         vocabulary: &[
@@ -788,7 +788,7 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
         title: "Subtraction within 20: Taking Away Strategy",
         grade: Grade::FirstGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 1.OA.1: Use addition and su…",
+        concept: "CCSS 1.OA.1: Use addition and su...",
         instruction: "Count by 2s! Each crossing adds 2.",
         success: "You counted by 2s all the way to 10!",
         vocabulary: &[
@@ -815,7 +815,7 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
         title: "Place Value: Tens and Ones",
         grade: Grade::FirstGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 1.NBT.2: Understand that th…",
+        concept: "CCSS 1.NBT.2: Understand that th...",
         instruction: "Count by 10s! Each crossing adds 10.",
         success: "You counted by 10s all the way to 50!",
         vocabulary: &[
@@ -842,7 +842,7 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
         title: "Measurement: Comparing Lengths",
         grade: Grade::FirstGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 1.MD.1: Order three objects…",
+        concept: "CCSS 1.MD.1: Order three objects...",
         instruction: "Compare them: which is BIG, which is small?",
         success: "Great comparing! Lesson complete!",
         vocabulary: &[VocabEntry {
@@ -859,10 +859,10 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "1MATH-05",
-        title: "Time: Reading O'clock and Half-Past on Analog C…",
+        title: "Time: Reading O'clock and Half-Past on Analog C...",
         grade: Grade::FirstGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 1.MD.B.3: Tell and write ti…",
+        concept: "CCSS 1.MD.B.3: Tell and write ti...",
         instruction: "Count each crossing! Say the number out loud.",
         success: "Great counting! Lesson complete!",
         vocabulary: &[],
@@ -878,7 +878,7 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
         title: "Shapes: Identifying 2D and 3D Shapes",
         grade: Grade::FirstGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 1.G.A.1: Distinguish betwee…",
+        concept: "CCSS 1.G.A.1: Distinguish betwee...",
         instruction: "Watch the shapes as you hop across!",
         success: "Great shape spotting! Lesson complete!",
         vocabulary: &[VocabEntry {
@@ -898,7 +898,7 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
         title: "Addition and Subtraction Word Problems",
         grade: Grade::FirstGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 1.OA.1: Use addition and su…",
+        concept: "CCSS 1.OA.1: Use addition and su...",
         instruction: "Count by 2s! Each crossing adds 2.",
         success: "You counted by 2s all the way to 10!",
         vocabulary: &[],
@@ -914,7 +914,7 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
         title: "Skip Counting by 2s, 5s, and 10s",
         grade: Grade::FirstGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 1.NBT.C.4: Add within 100,…",
+        concept: "CCSS 1.NBT.C.4: Add within 100,...",
         instruction: "Count by 2s! Each crossing adds 2.",
         success: "You counted by 2s all the way to 10!",
         vocabulary: &[VocabEntry {
@@ -934,7 +934,7 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
         title: "Money: Identifying Coins and Their Values",
         grade: Grade::FirstGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 1.MD.C.5: Solve word proble…",
+        concept: "CCSS 1.MD.C.5: Solve word proble...",
         instruction: "Count by tenths! Each crossing adds 0.2.",
         success: "You counted by decimals up to 1.0!",
         vocabulary: &[
@@ -976,7 +976,7 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
         title: "Data: Reading Picture Graphs and Bar Graphs",
         grade: Grade::FirstGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 1.MD.C.4: Use addition and…",
+        concept: "CCSS 1.MD.C.4: Use addition and...",
         instruction: "Group them! What do they have in common?",
         success: "Perfect sorting! Lesson complete!",
         vocabulary: &[VocabEntry {
@@ -996,7 +996,7 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
         title: "Fractions: Halves, Thirds, and Quarters",
         grade: Grade::FirstGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 1.G.A.3: Partition circles…",
+        concept: "CCSS 1.G.A.3: Partition circles...",
         instruction: "Each crossing fills 1/5 of the fraction bar!",
         success: "5/5 = one whole! Lesson complete!",
         vocabulary: &[
@@ -1028,7 +1028,7 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
         title: "Mental Math: Adding and Subtracting Mentally",
         grade: Grade::FirstGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 1.OA.C.6: Add and subtract…",
+        concept: "CCSS 1.OA.C.6: Add and subtract...",
         instruction: "Group them! What do they have in common?",
         success: "Perfect sorting! Lesson complete!",
         vocabulary: &[],
@@ -1047,7 +1047,7 @@ pub const G1_LIT_LESSONS: &[LessonPlan] = &[
         title: "Reading Comprehension: Stories and Main Ideas",
         grade: Grade::FirstGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 1.RL.1: Ask and answer ques…",
+        concept: "CCSS 1.RL.1: Ask and answer ques...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -1065,7 +1065,7 @@ pub const G1_LIT_LESSONS: &[LessonPlan] = &[
         title: "Phonics: Beginning Sounds and Letter Recognition",
         grade: Grade::FirstGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 1.RF.1.A: Identify the begi…",
+        concept: "CCSS 1.RF.1.A: Identify the begi...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -1074,7 +1074,7 @@ pub const G1_LIT_LESSONS: &[LessonPlan] = &[
             VocabEntry { term: "phoneme", part_of_speech: "noun", definition: "The smallest sound unit in a language" },
             VocabEntry { term: "uppercase", part_of_speech: "adjective", definition: "The big or capital form of a letter, like A, B, or C" },
             VocabEntry { term: "lowercase", part_of_speech: "adjective", definition: "The small form of a letter, like a, b, or c" },
-            VocabEntry { term: "consonant", part_of_speech: "noun", definition: "A letter that is not a vowel — like B, C, D, F, G, H, J, K, L, M, N, P, Q, R, S, T, V, W, X, Y, Z" },
+            VocabEntry { term: "consonant", part_of_speech: "noun", definition: "A letter that is not a vowel - like B, C, D, F, G, H, J, K, L, M, N, P, Q, R, S, T, V, W, X, Y, Z" },
         ],
         math: None,
     },
@@ -1083,7 +1083,7 @@ pub const G1_LIT_LESSONS: &[LessonPlan] = &[
         title: "Sight Words: Reading High-Frequency Words",
         grade: Grade::FirstGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 1.RF.3.G: Recognize and rea…",
+        concept: "CCSS 1.RF.3.G: Recognize and rea...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -1098,12 +1098,12 @@ pub const G1_LIT_LESSONS: &[LessonPlan] = &[
         title: "Phonemic Awareness: Rhyming and Word Families",
         grade: Grade::FirstGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 1.RF.2.B: Count, pronounce,…",
+        concept: "CCSS 1.RF.2.B: Count, pronounce,...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
             VocabEntry { term: "detail", part_of_speech: "noun", definition: "A fact or piece of information that tells more about the main idea" },
-            VocabEntry { term: "topic", part_of_speech: "noun", definition: "What a piece of writing is mostly about — usually just a word or short phrase" },
+            VocabEntry { term: "topic", part_of_speech: "noun", definition: "What a piece of writing is mostly about - usually just a word or short phrase" },
             VocabEntry { term: "paragraph", part_of_speech: "noun", definition: "A group of sentences that all talk about the same idea" },
             VocabEntry { term: "support", part_of_speech: "verb", definition: "To give reasons or details that help prove an idea is true" },
             VocabEntry { term: "evidence", part_of_speech: "noun", definition: "Information from the text that helps prove or explain an idea" },
@@ -1116,15 +1116,15 @@ pub const G1_LIT_LESSONS: &[LessonPlan] = &[
         title: "Writing: Simple Sentences and Drawing",
         grade: Grade::FirstGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 1.W.1: Write opinion pieces…",
+        concept: "CCSS 1.W.1: Write opinion pieces...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "sentence", part_of_speech: "noun", definition: "A group of words that tells a complete thought — it must have a who and a what" },
+            VocabEntry { term: "sentence", part_of_speech: "noun", definition: "A group of words that tells a complete thought - it must have a who and a what" },
             VocabEntry { term: "period", part_of_speech: "noun", definition: "A small dot at the end of a telling sentence to show it is finished" },
-            VocabEntry { term: "adjective", part_of_speech: "noun", definition: "A word that describes a noun — it tells more about a person, place, or thing" },
+            VocabEntry { term: "adjective", part_of_speech: "noun", definition: "A word that describes a noun - it tells more about a person, place, or thing" },
             VocabEntry { term: "narrative", part_of_speech: "noun", definition: "A story or piece of writing that tells about something that happened" },
-            VocabEntry { term: "draft", part_of_speech: "noun", definition: "Your first try at writing — it does not have to be perfect" },
+            VocabEntry { term: "draft", part_of_speech: "noun", definition: "Your first try at writing - it does not have to be perfect" },
             VocabEntry { term: "revise", part_of_speech: "verb", definition: "To look at your writing again and make it better by adding words or ideas" },
         ],
         math: None,
@@ -1134,7 +1134,7 @@ pub const G1_LIT_LESSONS: &[LessonPlan] = &[
         title: "Listening Comprehension: Stories and Questions",
         grade: Grade::FirstGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 1.SL.1: Participate in conv…",
+        concept: "CCSS 1.SL.1: Participate in conv...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -1151,7 +1151,7 @@ pub const G1_LIT_LESSONS: &[LessonPlan] = &[
         title: "Phonics: CVC Words and Blending",
         grade: Grade::FirstGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 1.RF.2.B: Blend sounds into…",
+        concept: "CCSS 1.RF.2.B: Blend sounds into...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -1168,7 +1168,7 @@ pub const G1_LIT_LESSONS: &[LessonPlan] = &[
         title: "Print Concepts: Books and Writing Conventions",
         grade: Grade::FirstGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 1.RF.1.A: Recognize the dis…",
+        concept: "CCSS 1.RF.1.A: Recognize the dis...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -1186,7 +1186,7 @@ pub const G1_LIT_LESSONS: &[LessonPlan] = &[
         title: "Vocabulary: Using Pictures and Context",
         grade: Grade::FirstGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 1.L.4.A: Use sentence-level…",
+        concept: "CCSS 1.L.4.A: Use sentence-level...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -1199,10 +1199,10 @@ pub const G1_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "1ELA-10",
-        title: "Speaking Skills: Sharing Ideas and Following Di…",
+        title: "Speaking Skills: Sharing Ideas and Following Di...",
         grade: Grade::FirstGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 1.SL.1: Participate in coll…",
+        concept: "CCSS 1.SL.1: Participate in coll...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -1219,7 +1219,7 @@ pub const G1_LIT_LESSONS: &[LessonPlan] = &[
         title: "Reading Fluency: Building Speed and Confidence",
         grade: Grade::FirstGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 1.RF.4: Read emergent texts…",
+        concept: "CCSS 1.RF.4: Read emergent texts...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -1236,7 +1236,7 @@ pub const G1_LIT_LESSONS: &[LessonPlan] = &[
         title: "Literature Appreciation: Reading Diverse Stories",
         grade: Grade::FirstGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 1.RL.1: Ask and answer ques…",
+        concept: "CCSS 1.RL.1: Ask and answer ques...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -1252,10 +1252,10 @@ pub const G1_LIT_LESSONS: &[LessonPlan] = &[
 pub const G2_MATH_LESSONS: &[LessonPlan] = &[
     LessonPlan {
         id: "2MATH-01",
-        title: "Addition Fluency within 20: Automaticity and St…",
+        title: "Addition Fluency within 20: Automaticity and St...",
         grade: Grade::SecondGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 2.OA.B.2: Fluently add and…",
+        concept: "CCSS 2.OA.B.2: Fluently add and...",
         instruction: "Count by 2s! Each crossing adds 2.",
         success: "You counted by 2s all the way to 10!",
         vocabulary: &[
@@ -1284,10 +1284,10 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "2MATH-02",
-        title: "Subtraction Fluency within 20: Automaticity and…",
+        title: "Subtraction Fluency within 20: Automaticity and...",
         grade: Grade::SecondGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 2.OA.B.2: Fluently add and…",
+        concept: "CCSS 2.OA.B.2: Fluently add and...",
         instruction: "Count by 2s! Each crossing adds 2.",
         success: "You counted by 2s all the way to 10!",
         vocabulary: &[
@@ -1314,7 +1314,7 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
         title: "Place Value: Understanding Tens and Ones to 100",
         grade: Grade::SecondGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 2.NBT.A.1: Understand place…",
+        concept: "CCSS 2.NBT.A.1: Understand place...",
         instruction: "Count by 10s! Each crossing adds 10.",
         success: "You counted by 10s all the way to 50!",
         vocabulary: &[VocabEntry {
@@ -1331,10 +1331,10 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "2MATH-04",
-        title: "Addition and Subtraction within 100: Strategies…",
+        title: "Addition and Subtraction within 100: Strategies...",
         grade: Grade::SecondGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 2.NBT.B.5: Fluently add and…",
+        concept: "CCSS 2.NBT.B.5: Fluently add and...",
         instruction: "Count by 10s! Each crossing adds 10.",
         success: "You counted by 10s all the way to 50!",
         vocabulary: &[VocabEntry {
@@ -1351,10 +1351,10 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "2MATH-05",
-        title: "Equal Groups and Arrays: Foundation for Multipl…",
+        title: "Equal Groups and Arrays: Foundation for Multipl...",
         grade: Grade::SecondGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 2.OA.C.3: Work with equal g…",
+        concept: "CCSS 2.OA.C.3: Work with equal g...",
         instruction: "Count by 3s! Each crossing adds 3.",
         success: "You counted by 3s all the way to 15!",
         vocabulary: &[
@@ -1383,10 +1383,10 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "2MATH-06",
-        title: "Length Measurement: Measuring and Estimating wi…",
+        title: "Length Measurement: Measuring and Estimating wi...",
         grade: Grade::SecondGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 2.MD.A.1: Measure length us…",
+        concept: "CCSS 2.MD.A.1: Measure length us...",
         instruction: "Which side has MORE? Which has FEWER?",
         success: "Great comparing! Lesson complete!",
         vocabulary: &[
@@ -1428,7 +1428,7 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
         title: "Measurement: Weight and Capacity",
         grade: Grade::SecondGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 2.MD.A.4: Measure and estim…",
+        concept: "CCSS 2.MD.A.4: Measure and estim...",
         instruction: "Compare them: which is BIG, which is small?",
         success: "Great comparing! Lesson complete!",
         vocabulary: &[
@@ -1465,7 +1465,7 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
         title: "Time: Telling Time to the Hour and Half Hour",
         grade: Grade::SecondGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 2.MD.C.7: Tell and write ti…",
+        concept: "CCSS 2.MD.C.7: Tell and write ti...",
         instruction: "Count each crossing! Say the number out loud.",
         success: "Great counting! Lesson complete!",
         vocabulary: &[VocabEntry {
@@ -1485,7 +1485,7 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
         title: "Money: Identifying Coins and Making Change",
         grade: Grade::SecondGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 2.MD.C.8: Solve word proble…",
+        concept: "CCSS 2.MD.C.8: Solve word proble...",
         instruction: "Count by tenths! Each crossing adds 0.2.",
         success: "You counted by decimals up to 1.0!",
         vocabulary: &[
@@ -1522,7 +1522,7 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
         title: "2D Shapes: Identifying and Describing Attributes",
         grade: Grade::SecondGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 2.G.A.1: Identify and descr…",
+        concept: "CCSS 2.G.A.1: Identify and descr...",
         instruction: "Watch the shapes as you hop across!",
         success: "Great shape spotting! Lesson complete!",
         vocabulary: &[
@@ -1554,7 +1554,7 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
         title: "Area and Perimeter: Visual Introduction",
         grade: Grade::SecondGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 2.G.A.2: Partition rectangl…",
+        concept: "CCSS 2.G.A.2: Partition rectangl...",
         instruction: "Compare them: which is BIG, which is small?",
         success: "Great comparing! Lesson complete!",
         vocabulary: &[
@@ -1578,10 +1578,10 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "2MATH-12",
-        title: "Word Problems: Solving Multi-Step and Real-Worl…",
+        title: "Word Problems: Solving Multi-Step and Real-Worl...",
         grade: Grade::SecondGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 2.OA.A.1: Solve word proble…",
+        concept: "CCSS 2.OA.A.1: Solve word proble...",
         instruction: "Count each crossing! Say the number out loud.",
         success: "Great counting! Lesson complete!",
         vocabulary: &[VocabEntry {
@@ -1601,10 +1601,10 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
 pub const G2_LIT_LESSONS: &[LessonPlan] = &[
     LessonPlan {
         id: "2ELA-01",
-        title: "Reading Comprehension: Understanding Stories an…",
+        title: "Reading Comprehension: Understanding Stories an...",
         grade: Grade::SecondGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 2.RL.2: Recount stories and…",
+        concept: "CCSS 2.RL.2: Recount stories and...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -1621,7 +1621,7 @@ pub const G2_LIT_LESSONS: &[LessonPlan] = &[
         title: "Phonics and Decoding: Blends and Digraphs",
         grade: Grade::SecondGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 2.RF.3: Know and apply phon…",
+        concept: "CCSS 2.RF.3: Know and apply phon...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -1636,10 +1636,10 @@ pub const G2_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "2ELA-03",
-        title: "Sight Words: Automaticity and Recognition to 10…",
+        title: "Sight Words: Automaticity and Recognition to 10...",
         grade: Grade::SecondGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 2.RF.3.c: Decode two-syllab…",
+        concept: "CCSS 2.RF.3.c: Decode two-syllab...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -1652,10 +1652,10 @@ pub const G2_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "2ELA-04",
-        title: "Vocabulary: Using Context Clues to Determine Me…",
+        title: "Vocabulary: Using Context Clues to Determine Me...",
         grade: Grade::SecondGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 2.L.4.A: Use sentence-level…",
+        concept: "CCSS 2.L.4.A: Use sentence-level...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -1669,10 +1669,10 @@ pub const G2_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "2ELA-05",
-        title: "Writing Sentences: Combining Ideas with Conjunc…",
+        title: "Writing Sentences: Combining Ideas with Conjunc...",
         grade: Grade::SecondGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 2.L.1.F: Use coordinating c…",
+        concept: "CCSS 2.L.1.F: Use coordinating c...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -1687,10 +1687,10 @@ pub const G2_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "2ELA-06",
-        title: "Writing Stories: Narrative Structure and Sequen…",
+        title: "Writing Stories: Narrative Structure and Sequen...",
         grade: Grade::SecondGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 2.W.3: Write narratives in…",
+        concept: "CCSS 2.W.3: Write narratives in...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -1705,10 +1705,10 @@ pub const G2_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "2ELA-07",
-        title: "Grammar: Parts of Speech (Nouns, Verbs, Adjecti…",
+        title: "Grammar: Parts of Speech (Nouns, Verbs, Adjecti...",
         grade: Grade::SecondGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 2.L.1.A: Use collective nou…",
+        concept: "CCSS 2.L.1.A: Use collective nou...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -1723,10 +1723,10 @@ pub const G2_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "2ELA-08",
-        title: "Punctuation and Capitalization: Writing Convent…",
+        title: "Punctuation and Capitalization: Writing Convent...",
         grade: Grade::SecondGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 2.L.2.A: Capitalize holiday…",
+        concept: "CCSS 2.L.2.A: Capitalize holiday...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -1740,10 +1740,10 @@ pub const G2_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "2ELA-09",
-        title: "Listening Skills: Following Directions and Comp…",
+        title: "Listening Skills: Following Directions and Comp...",
         grade: Grade::SecondGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 2.SL.1.A: Follow agreed-upo…",
+        concept: "CCSS 2.SL.1.A: Follow agreed-upo...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -1758,10 +1758,10 @@ pub const G2_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "2ELA-10",
-        title: "Speaking Skills: Expressing Ideas and Asking Qu…",
+        title: "Speaking Skills: Expressing Ideas and Asking Qu...",
         grade: Grade::SecondGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 2.SL.1: Participate in coll…",
+        concept: "CCSS 2.SL.1: Participate in coll...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -1779,7 +1779,7 @@ pub const G2_LIT_LESSONS: &[LessonPlan] = &[
         title: "Poetry and Rhyme: Literary Elements",
         grade: Grade::SecondGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 2.RL.5: Describe the struct…",
+        concept: "CCSS 2.RL.5: Describe the struct...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -1797,7 +1797,7 @@ pub const G2_LIT_LESSONS: &[LessonPlan] = &[
         title: "Reading Fluency: Speed and Expression",
         grade: Grade::SecondGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 2.RF.4.A: Read grade-approp…",
+        concept: "CCSS 2.RF.4.A: Read grade-approp...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -1815,10 +1815,10 @@ pub const G2_LIT_LESSONS: &[LessonPlan] = &[
 pub const G3_MATH_LESSONS: &[LessonPlan] = &[
     LessonPlan {
         id: "3MATH-01",
-        title: "Multiplication Concepts: Equal Groups, Arrays,…",
+        title: "Multiplication Concepts: Equal Groups, Arrays,...",
         grade: Grade::ThirdGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 3.OA.A.1: Interpret product…",
+        concept: "CCSS 3.OA.A.1: Interpret product...",
         instruction: "Count by 3s! Each crossing adds 3.",
         success: "You counted by 3s all the way to 15!",
         vocabulary: &[
@@ -1830,10 +1830,10 @@ pub const G3_MATH_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "3MATH-02",
-        title: "Multiplication Fluency: Building Automaticity w…",
+        title: "Multiplication Fluency: Building Automaticity w...",
         grade: Grade::ThirdGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 3.OA.C.7: Fluently multiply…",
+        concept: "CCSS 3.OA.C.7: Fluently multiply...",
         instruction: "Count by 3s! Each crossing adds 3.",
         success: "You counted by 3s all the way to 15!",
         vocabulary: &[
@@ -1847,7 +1847,7 @@ pub const G3_MATH_LESSONS: &[LessonPlan] = &[
         title: "Division Concepts: Fair Sharing and Equal Groups",
         grade: Grade::ThirdGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 3.OA.A.2: Interpret divisio…",
+        concept: "CCSS 3.OA.A.2: Interpret divisio...",
         instruction: "Count by 4s! Each crossing adds 4.",
         success: "You counted by 4s all the way to 20!",
         vocabulary: &[
@@ -1864,7 +1864,7 @@ pub const G3_MATH_LESSONS: &[LessonPlan] = &[
         title: "Place Value to 1000: Hundreds, Tens, and Ones",
         grade: Grade::ThirdGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 3.NBT.A.1: Understand the p…",
+        concept: "CCSS 3.NBT.A.1: Understand the p...",
         instruction: "Count by 10s! Each crossing adds 10.",
         success: "You counted by 10s all the way to 50!",
         vocabulary: &[
@@ -1876,10 +1876,10 @@ pub const G3_MATH_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "3MATH-05",
-        title: "Addition and Subtraction within 1000: Strategie…",
+        title: "Addition and Subtraction within 1000: Strategie...",
         grade: Grade::ThirdGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 3.NBT.A.2: Fluently add and…",
+        concept: "CCSS 3.NBT.A.2: Fluently add and...",
         instruction: "Count by 10s! Each crossing adds 10.",
         success: "You counted by 10s all the way to 50!",
         vocabulary: &[
@@ -1893,10 +1893,10 @@ pub const G3_MATH_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "3MATH-06",
-        title: "Introduction to Fractions: Halves, Thirds, and…",
+        title: "Introduction to Fractions: Halves, Thirds, and...",
         grade: Grade::ThirdGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 3.G.A.2: Partition shapes i…",
+        concept: "CCSS 3.G.A.2: Partition shapes i...",
         instruction: "Each crossing fills 1/5 of the fraction bar!",
         success: "5/5 = one whole! Lesson complete!",
         vocabulary: &[
@@ -1913,7 +1913,7 @@ pub const G3_MATH_LESSONS: &[LessonPlan] = &[
         title: "Measurement: Length and Distance",
         grade: Grade::ThirdGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 3.MD.A.4: Generate and repr…",
+        concept: "CCSS 3.MD.A.4: Generate and repr...",
         instruction: "Which side has MORE? Which has FEWER?",
         success: "Great comparing! Lesson complete!",
         vocabulary: &[
@@ -1931,7 +1931,7 @@ pub const G3_MATH_LESSONS: &[LessonPlan] = &[
         title: "Measurement: Volume and Weight",
         grade: Grade::ThirdGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 3.MD.A.2: Measure and estim…",
+        concept: "CCSS 3.MD.A.2: Measure and estim...",
         instruction: "Which side has MORE? Which has FEWER?",
         success: "Great comparing! Lesson complete!",
         vocabulary: &[
@@ -1946,10 +1946,10 @@ pub const G3_MATH_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "3MATH-09",
-        title: "Time: Telling Time to the Quarter Hour and Five…",
+        title: "Time: Telling Time to the Quarter Hour and Five...",
         grade: Grade::ThirdGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 3.MD.A.1: Tell and write ti…",
+        concept: "CCSS 3.MD.A.1: Tell and write ti...",
         instruction: "Count each crossing! Say the number out loud.",
         success: "Great counting! Lesson complete!",
         vocabulary: &[
@@ -1963,7 +1963,7 @@ pub const G3_MATH_LESSONS: &[LessonPlan] = &[
         title: "Geometry: Perimeter",
         grade: Grade::ThirdGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 3.MD.D.8: Solve real-world…",
+        concept: "CCSS 3.MD.D.8: Solve real-world...",
         instruction: "Watch the shapes as you hop across!",
         success: "Great shape spotting! Lesson complete!",
         vocabulary: &[
@@ -1980,7 +1980,7 @@ pub const G3_MATH_LESSONS: &[LessonPlan] = &[
         title: "Geometry: Area of Rectangles",
         grade: Grade::ThirdGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 3.MD.C.5.A: Understand area…",
+        concept: "CCSS 3.MD.C.5.A: Understand area...",
         instruction: "Count by 3s! Each crossing adds 3.",
         success: "You counted by 3s all the way to 15!",
         vocabulary: &[
@@ -1996,7 +1996,7 @@ pub const G3_MATH_LESSONS: &[LessonPlan] = &[
         title: "Data Analysis: Creating and Reading Graphs",
         grade: Grade::ThirdGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 3.MD.B.3: Draw a scaled pic…",
+        concept: "CCSS 3.MD.B.3: Draw a scaled pic...",
         instruction: "Group them! What do they have in common?",
         success: "Perfect sorting! Lesson complete!",
         vocabulary: &[
@@ -2014,10 +2014,10 @@ pub const G3_MATH_LESSONS: &[LessonPlan] = &[
 pub const G3_LIT_LESSONS: &[LessonPlan] = &[
     LessonPlan {
         id: "3ELA-01",
-        title: "Reading Comprehension: Understanding Complex St…",
+        title: "Reading Comprehension: Understanding Complex St...",
         grade: Grade::ThirdGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 3.RL.1: Ask and answer ques…",
+        concept: "CCSS 3.RL.1: Ask and answer ques...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -2032,10 +2032,10 @@ pub const G3_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "3ELA-02",
-        title: "Phonics and Word Study: Prefixes, Suffixes, and…",
+        title: "Phonics and Word Study: Prefixes, Suffixes, and...",
         grade: Grade::ThirdGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 3.RF.3.A: Identify and know…",
+        concept: "CCSS 3.RF.3.A: Identify and know...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -2050,10 +2050,10 @@ pub const G3_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "3ELA-03",
-        title: "Vocabulary: Word Meanings, Relationships, and C…",
+        title: "Vocabulary: Word Meanings, Relationships, and C...",
         grade: Grade::ThirdGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 3.L.4: Determine or clarify…",
+        concept: "CCSS 3.L.4: Determine or clarify...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -2068,10 +2068,10 @@ pub const G3_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "3ELA-04",
-        title: "Reading Fluency and Expression: Building Automa…",
+        title: "Reading Fluency and Expression: Building Automa...",
         grade: Grade::ThirdGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 3.RF.4.B: Read grade-approp…",
+        concept: "CCSS 3.RF.4.B: Read grade-approp...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -2086,10 +2086,10 @@ pub const G3_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "3ELA-05",
-        title: "Writing Fiction: Developing Characters and Sett…",
+        title: "Writing Fiction: Developing Characters and Sett...",
         grade: Grade::ThirdGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 3.W.3: Write narratives tha…",
+        concept: "CCSS 3.W.3: Write narratives tha...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -2104,10 +2104,10 @@ pub const G3_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "3ELA-06",
-        title: "Writing Non-Fiction: Informational and Exposito…",
+        title: "Writing Non-Fiction: Informational and Exposito...",
         grade: Grade::ThirdGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 3.W.2: Write informative/ex…",
+        concept: "CCSS 3.W.2: Write informative/ex...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -2122,10 +2122,10 @@ pub const G3_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "3ELA-07",
-        title: "Grammar and Mechanics: Complex Sentences and Ve…",
+        title: "Grammar and Mechanics: Complex Sentences and Ve...",
         grade: Grade::ThirdGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 3.L.1.I: Form and use regul…",
+        concept: "CCSS 3.L.1.I: Form and use regul...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -2137,10 +2137,10 @@ pub const G3_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "3ELA-08",
-        title: "The Writing Process: Planning, Drafting, Revisi…",
+        title: "The Writing Process: Planning, Drafting, Revisi...",
         grade: Grade::ThirdGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 3.W.5: Develop and strength…",
+        concept: "CCSS 3.W.5: Develop and strength...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -2155,10 +2155,10 @@ pub const G3_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "3ELA-09",
-        title: "Poetry and Literary Elements: Rhyme, Rhythm, an…",
+        title: "Poetry and Literary Elements: Rhyme, Rhythm, an...",
         grade: Grade::ThirdGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 3.RL.5: Refer to the struct…",
+        concept: "CCSS 3.RL.5: Refer to the struct...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -2173,10 +2173,10 @@ pub const G3_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "3ELA-10",
-        title: "Speaking and Listening: Presentations and Discu…",
+        title: "Speaking and Listening: Presentations and Discu...",
         grade: Grade::ThirdGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 3.SL.4: Report on a topic w…",
+        concept: "CCSS 3.SL.4: Report on a topic w...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -2191,10 +2191,10 @@ pub const G3_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "3ELA-11",
-        title: "Research and Information Literacy: Locating and…",
+        title: "Research and Information Literacy: Locating and...",
         grade: Grade::ThirdGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 3.RL.10: Read and comprehen…",
+        concept: "CCSS 3.RL.10: Read and comprehen...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -2209,10 +2209,10 @@ pub const G3_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "3ELA-12",
-        title: "Literature Circles and Book Discussions: Collab…",
+        title: "Literature Circles and Book Discussions: Collab...",
         grade: Grade::ThirdGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 3.RL.1: Ask and answer ques…",
+        concept: "CCSS 3.RL.1: Ask and answer ques...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -2230,10 +2230,10 @@ pub const G3_LIT_LESSONS: &[LessonPlan] = &[
 pub const G4_MATH_LESSONS: &[LessonPlan] = &[
     LessonPlan {
         id: "4MATH-01",
-        title: "Multi-Digit Multiplication: Two-Digit by Two-Di…",
+        title: "Multi-Digit Multiplication: Two-Digit by Two-Di...",
         grade: Grade::FourthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 4.NBT.B.5: Multiply a whole…",
+        concept: "CCSS 4.NBT.B.5: Multiply a whole...",
         instruction: "Count by 10s! Each crossing adds 10.",
         success: "You counted by 10s all the way to 50!",
         vocabulary: &[
@@ -2260,7 +2260,7 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
         title: "Division: Two-Digit and Three-Digit Numbers",
         grade: Grade::FourthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 4.NBT.B.6: Divide four-digi…",
+        concept: "CCSS 4.NBT.B.6: Divide four-digi...",
         instruction: "Count by 4s! Each crossing adds 4.",
         success: "You counted by 4s all the way to 20!",
         vocabulary: &[
@@ -2297,7 +2297,7 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
         title: "Fractions: Equivalence and Ordering",
         grade: Grade::FourthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 4.NF.A.1: Explain fraction…",
+        concept: "CCSS 4.NF.A.1: Explain fraction...",
         instruction: "Each crossing fills 1/5 of the fraction bar!",
         success: "5/5 = one whole! Lesson complete!",
         vocabulary: &[
@@ -2324,7 +2324,7 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
         title: "Decimals: Understanding Tenths and Hundredths",
         grade: Grade::FourthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 4.NF.C.6: Use decimal notat…",
+        concept: "CCSS 4.NF.C.6: Use decimal notat...",
         instruction: "Each crossing fills 1/5 of the fraction bar!",
         success: "5/5 = one whole! Lesson complete!",
         vocabulary: &[
@@ -2356,7 +2356,7 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
         title: "Measurement: Customary and Metric Units",
         grade: Grade::FourthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 4.MD.A.1: Know relative siz…",
+        concept: "CCSS 4.MD.A.1: Know relative siz...",
         instruction: "Which side has MORE? Which has FEWER?",
         success: "Great comparing! Lesson complete!",
         vocabulary: &[
@@ -2393,7 +2393,7 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
         title: "Angles and Lines: Attributes and Measurement",
         grade: Grade::FourthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 4.G.A.1: Draw points, lines…",
+        concept: "CCSS 4.G.A.1: Draw points, lines...",
         instruction: "Group them! What do they have in common?",
         success: "Perfect sorting! Lesson complete!",
         vocabulary: &[
@@ -2417,10 +2417,10 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "4MATH-07",
-        title: "Area and Perimeter: Relationships and Applicati…",
+        title: "Area and Perimeter: Relationships and Applicati...",
         grade: Grade::FourthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 4.MD.A.3: Know formula for…",
+        concept: "CCSS 4.MD.A.3: Know formula for...",
         instruction: "Watch the shapes as you hop across!",
         success: "Great shape spotting! Lesson complete!",
         vocabulary: &[
@@ -2447,7 +2447,7 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
         title: "Data: Creating and Interpreting Graphs",
         grade: Grade::FourthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 4.MD.B.4: Make a line plot…",
+        concept: "CCSS 4.MD.B.4: Make a line plot...",
         instruction: "Group them! What do they have in common?",
         success: "Perfect sorting! Lesson complete!",
         vocabulary: &[
@@ -2479,7 +2479,7 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
         title: "Factors and Multiples: Number Properties",
         grade: Grade::FourthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 4.OA.B.4: Find all factor p…",
+        concept: "CCSS 4.OA.B.4: Find all factor p...",
         instruction: "Count by 3s! Each crossing adds 3.",
         success: "You counted by 3s all the way to 15!",
         vocabulary: &[
@@ -2506,7 +2506,7 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
         title: "Word Problems: Multi-Step with Mixed Operations",
         grade: Grade::FourthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 4.OA.A.3: Solve multistep w…",
+        concept: "CCSS 4.OA.A.3: Solve multistep w...",
         instruction: "Count each crossing! Say the number out loud.",
         success: "Great counting! Lesson complete!",
         vocabulary: &[],
@@ -2522,7 +2522,7 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
         title: "Geometry: 2D and 3D Shapes and Properties",
         grade: Grade::FourthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 4.G.A.1: Draw and identify…",
+        concept: "CCSS 4.G.A.1: Draw and identify...",
         instruction: "Group them! What do they have in common?",
         success: "Perfect sorting! Lesson complete!",
         vocabulary: &[
@@ -2559,7 +2559,7 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
         title: "Fraction Operations: Addition and Subtraction",
         grade: Grade::FourthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 4.NF.B.3: Understand additi…",
+        concept: "CCSS 4.NF.B.3: Understand additi...",
         instruction: "Each crossing fills 1/5 of the fraction bar!",
         success: "5/5 = one whole! Lesson complete!",
         vocabulary: &[],
@@ -2575,10 +2575,10 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
 pub const G4_LIT_LESSONS: &[LessonPlan] = &[
     LessonPlan {
         id: "4ELA-01",
-        title: "Reading Comprehension: Complex Texts and Infere…",
+        title: "Reading Comprehension: Complex Texts and Infere...",
         grade: Grade::FourthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 4.RL.1: Refer to details an…",
+        concept: "CCSS 4.RL.1: Refer to details an...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -2612,10 +2612,10 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "4ELA-02",
-        title: "Writing Narratives: Developing Stories with Cha…",
+        title: "Writing Narratives: Developing Stories with Cha...",
         grade: Grade::FourthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 4.W.3: Write narratives to…",
+        concept: "CCSS 4.W.3: Write narratives to...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -2654,10 +2654,10 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "4ELA-03",
-        title: "Informative/Explanatory Writing: Presenting Fac…",
+        title: "Informative/Explanatory Writing: Presenting Fac...",
         grade: Grade::FourthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 4.W.2: Write informative/ex…",
+        concept: "CCSS 4.W.2: Write informative/ex...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -2686,10 +2686,10 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "4ELA-04",
-        title: "Opinion Writing: Supporting Viewpoints with Evi…",
+        title: "Opinion Writing: Supporting Viewpoints with Evi...",
         grade: Grade::FourthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 4.W.1: Write opinion pieces…",
+        concept: "CCSS 4.W.1: Write opinion pieces...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -2728,10 +2728,10 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "4ELA-05",
-        title: "Grammar: Complex Sentences and Subordinating Co…",
+        title: "Grammar: Complex Sentences and Subordinating Co...",
         grade: Grade::FourthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 4.L.1.F: Produce complex se…",
+        concept: "CCSS 4.L.1.F: Produce complex se...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -2755,10 +2755,10 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "4ELA-06",
-        title: "Spelling and Phonics: Patterns in Multi-Syllabi…",
+        title: "Spelling and Phonics: Patterns in Multi-Syllabi...",
         grade: Grade::FourthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 4.RF.3.A: Use combined know…",
+        concept: "CCSS 4.RF.3.A: Use combined know...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -2800,7 +2800,7 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
         title: "Vocabulary: Using Affixes and Morphology",
         grade: Grade::FourthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 4.L.4.B: Use common Greek a…",
+        concept: "CCSS 4.L.4.B: Use common Greek a...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -2839,10 +2839,10 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "4ELA-08",
-        title: "Reading Fluency: Pace, Prosody, and Comprehensi…",
+        title: "Reading Fluency: Pace, Prosody, and Comprehensi...",
         grade: Grade::FourthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 4.RF.4: Read with sufficien…",
+        concept: "CCSS 4.RF.4: Read with sufficien...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -2881,10 +2881,10 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "4ELA-09",
-        title: "Listening and Viewing: Comprehension and Critic…",
+        title: "Listening and Viewing: Comprehension and Critic...",
         grade: Grade::FourthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 4.SL.2: Paraphrase portions…",
+        concept: "CCSS 4.SL.2: Paraphrase portions...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -2926,7 +2926,7 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
         title: "Speaking: Presentations and Public Speaking",
         grade: Grade::FourthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 4.SL.4: Report on a topic o…",
+        concept: "CCSS 4.SL.4: Report on a topic o...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -2965,10 +2965,10 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "4ELA-11",
-        title: "Research and Information Literacy: Finding and…",
+        title: "Research and Information Literacy: Finding and...",
         grade: Grade::FourthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 4.W.7: Conduct research pro…",
+        concept: "CCSS 4.W.7: Conduct research pro...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -3010,7 +3010,7 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
         title: "Literature Circles and Collaborative Reading",
         grade: Grade::FourthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 4.RL.1: Refer to details an…",
+        concept: "CCSS 4.RL.1: Refer to details an...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -3047,10 +3047,10 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
 pub const G5_MATH_LESSONS: &[LessonPlan] = &[
     LessonPlan {
         id: "5MATH-01",
-        title: "Multiplication Fluency: Building Speed and Accu…",
+        title: "Multiplication Fluency: Building Speed and Accu...",
         grade: Grade::FifthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 5.NBT.B.5: Fluently multipl…",
+        concept: "CCSS 5.NBT.B.5: Fluently multipl...",
         instruction: "Count by 3s! Each crossing adds 3.",
         success: "You counted by 3s all the way to 15!",
         vocabulary: &[
@@ -3084,10 +3084,10 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "5MATH-02",
-        title: "Division: Multi-Digit Numbers and Interpreting…",
+        title: "Division: Multi-Digit Numbers and Interpreting...",
         grade: Grade::FifthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 5.NBT.B.6: Find whole-numbe…",
+        concept: "CCSS 5.NBT.B.6: Find whole-numbe...",
         instruction: "Count by 4s! Each crossing adds 4.",
         success: "You counted by 4s all the way to 20!",
         vocabulary: &[
@@ -3126,10 +3126,10 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "5MATH-03",
-        title: "Fractions: Equivalence, Comparison, and Operati…",
+        title: "Fractions: Equivalence, Comparison, and Operati...",
         grade: Grade::FifthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 5.NF.A.1: Add and subtract…",
+        concept: "CCSS 5.NF.A.1: Add and subtract...",
         instruction: "Each crossing fills 1/5 of the fraction bar!",
         success: "5/5 = one whole! Lesson complete!",
         vocabulary: &[VocabEntry {
@@ -3146,10 +3146,10 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "5MATH-04",
-        title: "Decimals: Place Value, Comparison, and Operatio…",
+        title: "Decimals: Place Value, Comparison, and Operatio...",
         grade: Grade::FifthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 5.NBT.A.1: Recognize that a…",
+        concept: "CCSS 5.NBT.A.1: Recognize that a...",
         instruction: "Count by tenths! Each crossing adds 0.2.",
         success: "You counted by decimals up to 1.0!",
         vocabulary: &[
@@ -3183,10 +3183,10 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "5MATH-05",
-        title: "Measurement: Converting Units and Solving Probl…",
+        title: "Measurement: Converting Units and Solving Probl...",
         grade: Grade::FifthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 5.MD.A.1: Convert units wit…",
+        concept: "CCSS 5.MD.A.1: Convert units wit...",
         instruction: "Compare them: which is BIG, which is small?",
         success: "Great comparing! Lesson complete!",
         vocabulary: &[
@@ -3213,7 +3213,7 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
         title: "Geometry: Volume and Area of Composite Shapes",
         grade: Grade::FifthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 5.MD.C.3: Understand volume…",
+        concept: "CCSS 5.MD.C.3: Understand volume...",
         instruction: "Watch the shapes as you hop across!",
         success: "Great shape spotting! Lesson complete!",
         vocabulary: &[VocabEntry {
@@ -3233,7 +3233,7 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
         title: "Coordinate Planes: Graphing Points and Shapes",
         grade: Grade::FifthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 5.G.A.1: Use a pair of perp…",
+        concept: "CCSS 5.G.A.1: Use a pair of perp...",
         instruction: "Group them! What do they have in common?",
         success: "Perfect sorting! Lesson complete!",
         vocabulary: &[VocabEntry {
@@ -3253,7 +3253,7 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
         title: "Data: Creating and Interpreting Graphs",
         grade: Grade::FifthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 5.MD.B.2: Make a line plot…",
+        concept: "CCSS 5.MD.B.2: Make a line plot...",
         instruction: "Group them! What do they have in common?",
         success: "Perfect sorting! Lesson complete!",
         vocabulary: &[
@@ -3290,7 +3290,7 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
         title: "Patterns and Algebraic Expressions",
         grade: Grade::FifthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 5.OA.B.3: Analyze patterns…",
+        concept: "CCSS 5.OA.B.3: Analyze patterns...",
         instruction: "Spot the repeating pattern in the lanes!",
         success: "You spotted the patterns! Lesson complete!",
         vocabulary: &[
@@ -3329,10 +3329,10 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "5MATH-10",
-        title: "Multiplicative Comparisons and Multi-Step Probl…",
+        title: "Multiplicative Comparisons and Multi-Step Probl...",
         grade: Grade::FifthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 5.OA.A.1: Use operations an…",
+        concept: "CCSS 5.OA.A.1: Use operations an...",
         instruction: "Count by 3s! Each crossing adds 3.",
         success: "You counted by 3s all the way to 15!",
         vocabulary: &[VocabEntry {
@@ -3349,10 +3349,10 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "5MATH-11",
-        title: "Geometry: Properties of Shapes, Angles, and Sym…",
+        title: "Geometry: Properties of Shapes, Angles, and Sym...",
         grade: Grade::FifthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 5.G.A.2: Classify shapes ba…",
+        concept: "CCSS 5.G.A.2: Classify shapes ba...",
         instruction: "Group them! What do they have in common?",
         success: "Perfect sorting! Lesson complete!",
         vocabulary: &[
@@ -3376,10 +3376,10 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "5MATH-12",
-        title: "Problem Solving and Application Across All Oper…",
+        title: "Problem Solving and Application Across All Oper...",
         grade: Grade::FifthGrade,
         subject: Subject::Mathematics,
-        concept: "CCSS 5.NBT.B.7: Apply operations…",
+        concept: "CCSS 5.NBT.B.7: Apply operations...",
         instruction: "Count by 3s! Each crossing adds 3.",
         success: "You counted by 3s all the way to 15!",
         vocabulary: &[
@@ -3411,10 +3411,10 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
 pub const G5_LIT_LESSONS: &[LessonPlan] = &[
     LessonPlan {
         id: "5ELA-01",
-        title: "Reading Comprehension: Analyzing Complex Texts…",
+        title: "Reading Comprehension: Analyzing Complex Texts...",
         grade: Grade::FifthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 5.RL.1: Quote accurately fr…",
+        concept: "CCSS 5.RL.1: Quote accurately fr...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -3451,7 +3451,7 @@ pub const G5_LIT_LESSONS: &[LessonPlan] = &[
         title: "Word Study: Greek and Latin Roots and Morphology",
         grade: Grade::FifthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 5.L.4.B: Use Greek and Lati…",
+        concept: "CCSS 5.L.4.B: Use Greek and Lati...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -3485,10 +3485,10 @@ pub const G5_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "5ELA-03",
-        title: "Writing Narratives: Developing Complex Stories…",
+        title: "Writing Narratives: Developing Complex Stories...",
         grade: Grade::FifthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 5.W.3: Write narratives wit…",
+        concept: "CCSS 5.W.3: Write narratives wit...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -3527,10 +3527,10 @@ pub const G5_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "5ELA-04",
-        title: "Writing Informative Texts: Organizing Research…",
+        title: "Writing Informative Texts: Organizing Research...",
         grade: Grade::FifthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 5.W.2: Write informative te…",
+        concept: "CCSS 5.W.2: Write informative te...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -3569,10 +3569,10 @@ pub const G5_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "5ELA-05",
-        title: "Writing Opinion Pieces: Supporting with Reasons…",
+        title: "Writing Opinion Pieces: Supporting with Reasons...",
         grade: Grade::FifthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 5.W.1: Write opinion pieces…",
+        concept: "CCSS 5.W.1: Write opinion pieces...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -3614,7 +3614,7 @@ pub const G5_LIT_LESSONS: &[LessonPlan] = &[
         title: "Grammar: Complex and Compound-Complex Sentences",
         grade: Grade::FifthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 5.L.1.A: Explain function o…",
+        concept: "CCSS 5.L.1.A: Explain function o...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -3643,10 +3643,10 @@ pub const G5_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "5ELA-07",
-        title: "Reading Fluency: Expression and Comprehension w…",
+        title: "Reading Fluency: Expression and Comprehension w...",
         grade: Grade::FifthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 5.RF.4: Read with sufficien…",
+        concept: "CCSS 5.RF.4: Read with sufficien...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -3685,10 +3685,10 @@ pub const G5_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "5ELA-08",
-        title: "Vocabulary: Determining Word Meanings and Under…",
+        title: "Vocabulary: Determining Word Meanings and Under...",
         grade: Grade::FifthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 5.L.4: Determine meaning of…",
+        concept: "CCSS 5.L.4: Determine meaning of...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -3727,10 +3727,10 @@ pub const G5_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "5ELA-09",
-        title: "Speaking and Listening: Collaborative Discussio…",
+        title: "Speaking and Listening: Collaborative Discussio...",
         grade: Grade::FifthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 5.SL.1: Participate effecti…",
+        concept: "CCSS 5.SL.1: Participate effecti...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -3769,10 +3769,10 @@ pub const G5_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "5ELA-10",
-        title: "Research and Inquiry: Conducting Research and W…",
+        title: "Research and Inquiry: Conducting Research and W...",
         grade: Grade::FifthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 5.W.7: Conduct research pro…",
+        concept: "CCSS 5.W.7: Conduct research pro...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -3811,10 +3811,10 @@ pub const G5_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "5ELA-11",
-        title: "Literary Analysis: Theme, Structure, and Author…",
+        title: "Literary Analysis: Theme, Structure, and Author...",
         grade: Grade::FifthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 5.RL.1: Quote accurately us…",
+        concept: "CCSS 5.RL.1: Quote accurately us...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
@@ -3853,10 +3853,10 @@ pub const G5_LIT_LESSONS: &[LessonPlan] = &[
     },
     LessonPlan {
         id: "5ELA-12",
-        title: "Independent Reading and Literature Circles: Bui…",
+        title: "Independent Reading and Literature Circles: Bui...",
         grade: Grade::FifthGrade,
         subject: Subject::Literacy,
-        concept: "CCSS 5.RL.1: Quote accurately an…",
+        concept: "CCSS 5.RL.1: Quote accurately an...",
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[

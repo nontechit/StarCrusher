@@ -10,6 +10,7 @@
 use crate::levels::Grade;
 use crate::progress::{AcademyGame, PlayerProgress, STARS_TO_ADVANCE};
 use crate::screen;
+use crate::shapes::filled_pill;
 use crate::theme;
 use macroquad::prelude::*;
 
@@ -553,17 +554,6 @@ fn picker_btn_y(index: usize) -> f32 {
 }
 
 // ── Helpers: drawing ──────────────────────────────────────────────────────────
-
-/// Filled rounded rectangle (all corners equal radius).
-fn filled_pill(x: f32, y: f32, w: f32, h: f32, radius: f32, color: Color) {
-    let r = radius.min(w / 2.0).min(h / 2.0);
-    draw_rectangle(x + r, y, w - r * 2.0, h, color);
-    draw_rectangle(x, y + r, w, h - r * 2.0, color);
-    draw_circle(x + r, y + r, r, color);
-    draw_circle(x + w - r, y + r, r, color);
-    draw_circle(x + r, y + h - r, r, color);
-    draw_circle(x + w - r, y + h - r, r, color);
-}
 
 /// Outlined rounded rectangle — thin stroke with rounded corners but no
 /// heavy circle end-caps.  Draws a dark fill then an outline ring.

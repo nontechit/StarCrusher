@@ -1699,7 +1699,7 @@ pub fn draw_victory_screen(score: u32) {
     let hue = (get_time() as f32 * 0.5) % 1.0;
     set_color(hsl_to_rgb(hue, 0.8, 0.7));
 
-    let vic_title = "★ VICTORY! ★";
+    let vic_title = "* VICTORY! *";
     let tm_vt = measure_text(vic_title, None, title_size, 1.0);
     draw_text(
         vic_title,

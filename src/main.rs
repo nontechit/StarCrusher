@@ -18,6 +18,7 @@ mod random;
 mod reading_snake;
 mod route;
 mod screen;
+mod shapes;
 mod theme;
 mod ui;
 

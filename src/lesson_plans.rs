@@ -250,7 +250,7 @@ pub const PK_MATH_LESSONS: &[LessonPlan] = &[
         vocabulary: &[VocabEntry {
             term: "color",
             part_of_speech: "noun",
-            definition: "The name we give to how things look — like red, blue, green, or yellow",
+            definition: "The name we give to how things look - like red, blue, green, or yellow",
         }],
         math: Some(MathLessonData {
             concept: MathConcept::Colors,
@@ -266,12 +266,12 @@ pub const PK_MATH_LESSONS: &[LessonPlan] = &[
         subject: Subject::Mathematics,
         concept: "More Color Recognition",
         instruction: "ORANGE road, PURPLE & BROWN rivers, WHITE goal!",
-        success: "Amazing! Orange, Purple, Brown — you crossed them all!",
+        success: "Amazing! Orange, Purple, Brown - you crossed them all!",
         vocabulary: &[VocabEntry {
             term: "color",
             part_of_speech: "noun",
             definition:
-                "Names for how things look — like orange, purple, brown, black, white, or gray",
+                "Names for how things look - like orange, purple, brown, black, white, or gray",
         }],
         math: Some(MathLessonData {
             concept: MathConcept::Colors,
@@ -377,7 +377,7 @@ pub const PK_MATH_LESSONS: &[LessonPlan] = &[
                 term: "attribute",
                 part_of_speech: "noun",
                 definition:
-                    "A characteristic — like color, shape, size, or texture that helps us sort",
+                    "A characteristic - like color, shape, size, or texture that helps us sort",
             },
         ],
         math: Some(MathLessonData {
@@ -487,7 +487,7 @@ pub const PK_LIT_LESSONS: &[LessonPlan] = &[
         vocabulary: &[VocabEntry {
             term: "sound",
             part_of_speech: "noun",
-            definition: "What we hear when someone talks — like /f/ for f or /g/ for g",
+            definition: "What we hear when someone talks - like /f/ for f or /g/ for g",
         }],
         math: None,
     },
@@ -502,7 +502,7 @@ pub const PK_LIT_LESSONS: &[LessonPlan] = &[
         vocabulary: &[VocabEntry {
             term: "vowel",
             part_of_speech: "noun",
-            definition: "A quick, brief letter sound — like /a/ in ant, /e/ in bed, /i/ in sit",
+            definition: "A quick, brief letter sound - like /a/ in ant, /e/ in bed, /i/ in sit",
         }],
         math: None,
     },
@@ -554,7 +554,7 @@ pub const PK_LIT_LESSONS: &[LessonPlan] = &[
         vocabulary: &[VocabEntry {
             term: "syllable",
             part_of_speech: "noun",
-            definition: "A beat in words — banana has three beats, cat has one beat",
+            definition: "A beat in words - banana has three beats, cat has one beat",
         }],
         math: None,
     },
@@ -584,7 +584,7 @@ pub const PK_LIT_LESSONS: &[LessonPlan] = &[
         vocabulary: &[VocabEntry {
             term: "match",
             part_of_speech: "verb",
-            definition: "To find the same thing — like pairing letter A with an apple picture",
+            definition: "To find the same thing - like pairing letter A with an apple picture",
         }],
         math: None,
     },
@@ -621,7 +621,7 @@ pub const PK_LIT_LESSONS: &[LessonPlan] = &[
         vocabulary: &[VocabEntry {
             term: "direction",
             part_of_speech: "noun",
-            definition: "A way to tell someone what to do — like stand up or clap your hands",
+            definition: "A way to tell someone what to do - like stand up or clap your hands",
         }],
         math: None,
     },
@@ -636,7 +636,7 @@ pub const PK_LIT_LESSONS: &[LessonPlan] = &[
         vocabulary: &[VocabEntry {
             term: "melody",
             part_of_speech: "noun",
-            definition: "The tune or music of a song — like how the ABC song sounds",
+            definition: "The tune or music of a song - like how the ABC song sounds",
         }],
         math: None,
     },
@@ -814,6 +814,38 @@ mod tests {
         Grade::FourthGrade,
         Grade::FifthGrade,
     ];
+
+    /// The built-in font only has glyphs for ASCII and Latin-1, so any other
+    /// character (em dash, ellipsis, arrows) is drawn as an empty box.
+    #[test]
+    fn lesson_text_only_uses_drawable_characters() {
+        fn check(id: &str, field: &str, text: &str) {
+            let bad: Vec<char> = text
+                .chars()
+                .filter(|c| !(c.is_ascii() || ('\u{A1}'..='\u{FF}').contains(c)))
+                .collect();
+            assert!(
+                bad.is_empty(),
+                "{id} {field} has undrawable {bad:?}: {text}"
+            );
+        }
+        for grade in ALL_GRADES {
+            let lessons = math_lessons_for_grade(grade)
+                .iter()
+                .chain(literacy_lessons_for_grade(grade));
+            for l in lessons {
+                check(l.id, "title", l.title);
+                check(l.id, "concept", l.concept);
+                check(l.id, "instruction", l.instruction);
+                check(l.id, "success", l.success);
+                for v in l.vocabulary {
+                    check(l.id, "term", v.term);
+                    check(l.id, "part_of_speech", v.part_of_speech);
+                    check(l.id, "definition", v.definition);
+                }
+            }
+        }
+    }
 
     #[test]
     fn every_grade_has_math_and_literacy_lessons() {

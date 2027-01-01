@@ -19,6 +19,7 @@ use crate::levels::Grade;
 use crate::question::{generate_meteor_catch_question, Question};
 use crate::random;
 use crate::screen;
+use crate::shapes::filled_pill;
 use crate::theme;
 use macroquad::prelude::*;
 
@@ -1000,16 +1001,6 @@ impl MeteorCatch {
 
 fn home_button_rect() -> Rect {
     Rect::new(HOME_X, HOME_Y, HOME_W, HOME_H)
-}
-
-fn filled_pill(x: f32, y: f32, w: f32, h: f32, radius: f32, color: Color) {
-    let r = radius.min(w / 2.0).min(h / 2.0);
-    draw_rectangle(x + r, y, w - r * 2.0, h, color);
-    draw_rectangle(x, y + r, w, h - r * 2.0, color);
-    draw_circle(x + r, y + r, r, color);
-    draw_circle(x + w - r, y + r, r, color);
-    draw_circle(x + r, y + h - r, r, color);
-    draw_circle(x + w - r, y + h - r, r, color);
 }
 
 fn fit_text(text: &str, desired: u16, max_w: f32, min_size: u16) -> u16 {

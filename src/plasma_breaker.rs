@@ -15,9 +15,10 @@
 // Stars: win→3, lose with ≥3→2, lose with 1-2→1, 0→0.
 
 use crate::levels::Grade;
-use crate::question::{generate_question, Question};
+use crate::question::{generate_number_target_question, Question};
 use crate::random;
 use crate::screen;
+use crate::shapes::filled_pill;
 use crate::theme;
 use macroquad::prelude::*;
 
@@ -209,7 +210,7 @@ pub struct PlasmaBreaker {
 
 impl PlasmaBreaker {
     pub fn new(grade: Grade) -> Self {
-        let question = generate_question(grade);
+        let question = generate_number_target_question(grade, "Break");
         let pad_x = CX;
         let blocks = Self::build_blocks(&question);
         Self {
@@ -244,7 +245,10 @@ impl PlasmaBreaker {
             let delta =
                 random::i32_inclusive(1, 30) as i64 * if random::bool(0.5) { 1 } else { -1 };
             let v = question.correct_answer + delta;
-            if !wrongs.contains(&v) && v != question.correct_answer {
+            // Young grades have not met negative numbers, so only offer them
+            // when the answer itself is negative.
+            let sign_ok = v >= 0 || question.correct_answer < 0;
+            if sign_ok && !wrongs.contains(&v) && v != question.correct_answer {
                 wrongs.push(v);
             }
             budget -= 1;
@@ -448,7 +452,7 @@ impl PlasmaBreaker {
         if hit_correct {
             self.correct_count = self.correct_count.saturating_add(1);
             if self.correct_count < WIN_CORRECT {
-                self.question = generate_question(self.grade);
+                self.question = generate_number_target_question(self.grade, "Break");
                 self.refresh_blocks();
             }
         }
@@ -466,7 +470,7 @@ impl PlasmaBreaker {
         }
         // If every block is dead (all wrong cleared) respawn the grid.
         if self.blocks.iter().all(|b| !b.alive && b.flash_until == 0.0) {
-            self.question = generate_question(self.grade);
+            self.question = generate_number_target_question(self.grade, "Break");
             self.refresh_blocks();
         }
     }
@@ -878,16 +882,6 @@ fn home_rect() -> Rect {
     Rect::new(HOME_X, HOME_Y, HOME_W, HOME_H)
 }
 
-fn filled_pill(x: f32, y: f32, w: f32, h: f32, radius: f32, color: Color) {
-    let r = radius.min(w / 2.0).min(h / 2.0);
-    draw_rectangle(x + r, y, w - r * 2.0, h, color);
-    draw_rectangle(x, y + r, w, h - r * 2.0, color);
-    draw_circle(x + r, y + r, r, color);
-    draw_circle(x + w - r, y + r, r, color);
-    draw_circle(x + r, y + h - r, r, color);
-    draw_circle(x + w - r, y + h - r, r, color);
-}
-
 fn fit_text(text: &str, desired: u16, max_w: f32, min_size: u16) -> u16 {
     let mut size = desired;
     while size > min_size && measure_text(text, None, size, 1.0).width > max_w {
@@ -929,6 +923,14 @@ mod tests {
         let n = g.blocks.iter().filter(|b| b.is_correct).count();
         assert_eq!(n, 1);
         assert_eq!(g.blocks.len(), BLOCK_COUNT);
+    }
+
+    #[test]
+    fn young_grades_get_no_negative_blocks() {
+        for _ in 0..50 {
+            let g = PlasmaBreaker::new(Grade::Preschool);
+            assert!(g.blocks.iter().all(|b| b.value >= 0));
+        }
     }
 
     #[test]
