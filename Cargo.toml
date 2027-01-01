@@ -5,6 +5,11 @@ edition = "2021"
 description = "An educational arcade collection with K-5 math and reading games"
 license = "MIT"
 authors = ["brokencompute"]
+readme = "README.md"
+repository = "https://github.com/nontechit/StarCrusher"
+homepage = "https://www.boohw.com/"
+rust-version = "1.95"
+publish = false
 
 [dependencies]
 macroquad = "0.4"

@@ -38,8 +38,11 @@ jobs:
           cargo install cargo-audit --locked
           cargo audit --ignore RUSTSEC-2025-0035
 
+      - name: Run tests
+        run: cargo test --locked
+
       - name: Build WASM
-        run: cargo build --target wasm32-unknown-unknown --release
+        run: cargo build --locked --target wasm32-unknown-unknown --release
 
       - name: Copy static site files
         run: |

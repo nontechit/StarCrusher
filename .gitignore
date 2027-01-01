@@ -1,21 +1,28 @@
+# Cargo build output
 /target/
+*.pdb
+
+# Local WASM preview artifacts (written by build-wasm.ps1 / build-wasm.sh).
+# CI builds the deployed copy fresh on every push, so these are not tracked.
+/star-crusher.wasm
+/star-crusher.wasm.buildinfo.json
+/dist/
+
+# Local audit screenshots and review notes
 /pictures/
-/.opencode/
-/.cursor/
-/.claude/
+/*_audit/
 /docs/templates/
 /docs/screenshot-change-review.md
 /scripts/compare-audit-screenshots.ps1
-/rebase-log.txt
-/opencode.json
-*.pdb
-
-# Local audit screenshot directories
-/*_audit/
-
-# Dev tooling (local-only)
-/.codex/
 /trigger-audit.ps1
 
+# Editor and AI-assistant tooling (local only)
+/.opencode/
+/.cursor/
+/.claude/
+/.codex/
+/opencode.json
+
 # Temp / scratch files
+/rebase-log.txt
 /autonomous-explorer.py
