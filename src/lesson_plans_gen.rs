@@ -21,10 +21,24 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Count each crossing! Say the number out loud.",
         success: "Great counting! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "count", part_of_speech: "verb", definition: "Say numbers in order while pointing to or moving objects one at a time" },
-            VocabEntry { term: "tens", part_of_speech: "noun", definition: "Groups of 10; 20 is two tens, 30 is three tens" },
+            VocabEntry {
+                term: "count",
+                part_of_speech: "verb",
+                definition:
+                    "Say numbers in order while pointing to or moving objects one at a time",
+            },
+            VocabEntry {
+                term: "tens",
+                part_of_speech: "noun",
+                definition: "Groups of 10; 20 is two tens, 30 is three tens",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Counting, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Counting,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "K-MATH-02",
@@ -35,11 +49,28 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Count each crossing! Say the number out loud.",
         success: "Great counting! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "numeral", part_of_speech: "noun", definition: "The symbol or digit we use to write a number (1, 2, 3)" },
-            VocabEntry { term: "zero", part_of_speech: "noun", definition: "The number that means none or empty" },
-            VocabEntry { term: "quantity", part_of_speech: "noun", definition: "How many objects there are" },
+            VocabEntry {
+                term: "numeral",
+                part_of_speech: "noun",
+                definition: "The symbol or digit we use to write a number (1, 2, 3)",
+            },
+            VocabEntry {
+                term: "zero",
+                part_of_speech: "noun",
+                definition: "The number that means none or empty",
+            },
+            VocabEntry {
+                term: "quantity",
+                part_of_speech: "noun",
+                definition: "How many objects there are",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Counting, goal_hops: 5, start_count: 5, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Counting,
+            goal_hops: 5,
+            start_count: 5,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "K-MATH-03",
@@ -50,11 +81,28 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Count by 2s! Each crossing adds 2.",
         success: "You counted by 2s all the way to 10!",
         vocabulary: &[
-            VocabEntry { term: "addition", part_of_speech: "noun", definition: "Putting two or more groups together" },
-            VocabEntry { term: "plus", part_of_speech: "noun", definition: "A word that means put together; symbol is +" },
-            VocabEntry { term: "equals", part_of_speech: "noun", definition: "Means the same as; symbol is =" },
+            VocabEntry {
+                term: "addition",
+                part_of_speech: "noun",
+                definition: "Putting two or more groups together",
+            },
+            VocabEntry {
+                term: "plus",
+                part_of_speech: "noun",
+                definition: "A word that means put together; symbol is +",
+            },
+            VocabEntry {
+                term: "equals",
+                part_of_speech: "noun",
+                definition: "Means the same as; symbol is =",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::SkipCount, goal_hops: 5, start_count: 0, step: 2 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::SkipCount,
+            goal_hops: 5,
+            start_count: 0,
+            step: 2,
+        }),
     },
     LessonPlan {
         id: "K-MATH-04",
@@ -65,11 +113,28 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Which side has MORE? Which has FEWER?",
         success: "Great comparing! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "subtraction", part_of_speech: "noun", definition: "Taking away or removing objects from a group" },
-            VocabEntry { term: "minus", part_of_speech: "noun", definition: "Taking away; symbol is -" },
-            VocabEntry { term: "left", part_of_speech: "noun", definition: "What remains after taking away" },
+            VocabEntry {
+                term: "subtraction",
+                part_of_speech: "noun",
+                definition: "Taking away or removing objects from a group",
+            },
+            VocabEntry {
+                term: "minus",
+                part_of_speech: "noun",
+                definition: "Taking away; symbol is -",
+            },
+            VocabEntry {
+                term: "left",
+                part_of_speech: "noun",
+                definition: "What remains after taking away",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::QuantComp, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::QuantComp,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "K-MATH-05",
@@ -80,14 +145,43 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Group them! What do they have in common?",
         success: "Perfect sorting! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "shape", part_of_speech: "noun", definition: "The outline or form of an object" },
-            VocabEntry { term: "circle", part_of_speech: "noun", definition: "A round shape with no corners" },
-            VocabEntry { term: "square", part_of_speech: "noun", definition: "A shape with 4 equal sides and 4 corners" },
-            VocabEntry { term: "triangle", part_of_speech: "noun", definition: "A shape with 3 sides and 3 corners" },
-            VocabEntry { term: "rectangle", part_of_speech: "noun", definition: "A shape with 4 sides and 4 corners (longer than it is wide)" },
-            VocabEntry { term: "oval", part_of_speech: "noun", definition: "A round, stretched circle shape" },
+            VocabEntry {
+                term: "shape",
+                part_of_speech: "noun",
+                definition: "The outline or form of an object",
+            },
+            VocabEntry {
+                term: "circle",
+                part_of_speech: "noun",
+                definition: "A round shape with no corners",
+            },
+            VocabEntry {
+                term: "square",
+                part_of_speech: "noun",
+                definition: "A shape with 4 equal sides and 4 corners",
+            },
+            VocabEntry {
+                term: "triangle",
+                part_of_speech: "noun",
+                definition: "A shape with 3 sides and 3 corners",
+            },
+            VocabEntry {
+                term: "rectangle",
+                part_of_speech: "noun",
+                definition: "A shape with 4 sides and 4 corners (longer than it is wide)",
+            },
+            VocabEntry {
+                term: "oval",
+                part_of_speech: "noun",
+                definition: "A round, stretched circle shape",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Sorting, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Sorting,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "K-MATH-06",
@@ -98,12 +192,33 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Watch the shapes as you hop across!",
         success: "Great shape spotting! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "side", part_of_speech: "noun", definition: "A straight line that forms part of a shape" },
-            VocabEntry { term: "corner", part_of_speech: "noun", definition: "The point where two sides of a shape meet (also called vertex)" },
-            VocabEntry { term: "straight", part_of_speech: "noun", definition: "Not curved" },
-            VocabEntry { term: "curved", part_of_speech: "noun", definition: "Rounded or bending shape" },
+            VocabEntry {
+                term: "side",
+                part_of_speech: "noun",
+                definition: "A straight line that forms part of a shape",
+            },
+            VocabEntry {
+                term: "corner",
+                part_of_speech: "noun",
+                definition: "The point where two sides of a shape meet (also called vertex)",
+            },
+            VocabEntry {
+                term: "straight",
+                part_of_speech: "noun",
+                definition: "Not curved",
+            },
+            VocabEntry {
+                term: "curved",
+                part_of_speech: "noun",
+                definition: "Rounded or bending shape",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Shapes, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Shapes,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "K-MATH-07",
@@ -114,12 +229,34 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Watch the shapes as you hop across!",
         success: "Great shape spotting! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "cube", part_of_speech: "noun", definition: "A solid shape with 6 square faces" },
-            VocabEntry { term: "sphere", part_of_speech: "noun", definition: "A round solid shape (like a ball)" },
-            VocabEntry { term: "cylinder", part_of_speech: "noun", definition: "A solid shape with a round top and bottom and a curved side (like a can)" },
-            VocabEntry { term: "cone", part_of_speech: "noun", definition: "A solid shape that comes to a point (like an ice cream cone)" },
+            VocabEntry {
+                term: "cube",
+                part_of_speech: "noun",
+                definition: "A solid shape with 6 square faces",
+            },
+            VocabEntry {
+                term: "sphere",
+                part_of_speech: "noun",
+                definition: "A round solid shape (like a ball)",
+            },
+            VocabEntry {
+                term: "cylinder",
+                part_of_speech: "noun",
+                definition:
+                    "A solid shape with a round top and bottom and a curved side (like a can)",
+            },
+            VocabEntry {
+                term: "cone",
+                part_of_speech: "noun",
+                definition: "A solid shape that comes to a point (like an ice cream cone)",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Shapes, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Shapes,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "K-MATH-08",
@@ -130,14 +267,43 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Compare them: which is BIG, which is small?",
         success: "Great comparing! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "length", part_of_speech: "noun", definition: "How long something is from one end to the other" },
-            VocabEntry { term: "height", part_of_speech: "noun", definition: "How tall something is from bottom to top" },
-            VocabEntry { term: "longer", part_of_speech: "noun", definition: "Greater in length than something else" },
-            VocabEntry { term: "shorter", part_of_speech: "noun", definition: "Lesser in length than something else" },
-            VocabEntry { term: "taller", part_of_speech: "noun", definition: "Greater in height than something else" },
-            VocabEntry { term: "measure", part_of_speech: "verb", definition: "To find out how long or tall something is" },
+            VocabEntry {
+                term: "length",
+                part_of_speech: "noun",
+                definition: "How long something is from one end to the other",
+            },
+            VocabEntry {
+                term: "height",
+                part_of_speech: "noun",
+                definition: "How tall something is from bottom to top",
+            },
+            VocabEntry {
+                term: "longer",
+                part_of_speech: "noun",
+                definition: "Greater in length than something else",
+            },
+            VocabEntry {
+                term: "shorter",
+                part_of_speech: "noun",
+                definition: "Lesser in length than something else",
+            },
+            VocabEntry {
+                term: "taller",
+                part_of_speech: "noun",
+                definition: "Greater in height than something else",
+            },
+            VocabEntry {
+                term: "measure",
+                part_of_speech: "verb",
+                definition: "To find out how long or tall something is",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::SizeComp, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::SizeComp,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "K-MATH-09",
@@ -148,14 +314,43 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Count each crossing! Say the number out loud.",
         success: "Great counting! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "above", part_of_speech: "noun", definition: "Higher up than something; over" },
-            VocabEntry { term: "below", part_of_speech: "noun", definition: "Lower down than something; under" },
-            VocabEntry { term: "beside", part_of_speech: "noun", definition: "Next to something; at the side of" },
-            VocabEntry { term: "inside", part_of_speech: "noun", definition: "Within or in the interior of something" },
-            VocabEntry { term: "outside", part_of_speech: "noun", definition: "Not inside; on the outer part" },
-            VocabEntry { term: "behind", part_of_speech: "noun", definition: "At the back of something" },
+            VocabEntry {
+                term: "above",
+                part_of_speech: "noun",
+                definition: "Higher up than something; over",
+            },
+            VocabEntry {
+                term: "below",
+                part_of_speech: "noun",
+                definition: "Lower down than something; under",
+            },
+            VocabEntry {
+                term: "beside",
+                part_of_speech: "noun",
+                definition: "Next to something; at the side of",
+            },
+            VocabEntry {
+                term: "inside",
+                part_of_speech: "noun",
+                definition: "Within or in the interior of something",
+            },
+            VocabEntry {
+                term: "outside",
+                part_of_speech: "noun",
+                definition: "Not inside; on the outer part",
+            },
+            VocabEntry {
+                term: "behind",
+                part_of_speech: "noun",
+                definition: "At the back of something",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Counting, goal_hops: 5, start_count: 10, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Counting,
+            goal_hops: 5,
+            start_count: 10,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "K-MATH-10",
@@ -166,13 +361,38 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Group them! What do they have in common?",
         success: "Perfect sorting! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "sort", part_of_speech: "verb", definition: "To organize things into groups based on a trait" },
-            VocabEntry { term: "category", part_of_speech: "noun", definition: "A group of items that are alike in some way" },
-            VocabEntry { term: "graph", part_of_speech: "noun", definition: "A way to show and compare information" },
-            VocabEntry { term: "data", part_of_speech: "noun", definition: "Information or facts that are collected" },
-            VocabEntry { term: "tally", part_of_speech: "adverb", definition: "A mark used to keep count" },
+            VocabEntry {
+                term: "sort",
+                part_of_speech: "verb",
+                definition: "To organize things into groups based on a trait",
+            },
+            VocabEntry {
+                term: "category",
+                part_of_speech: "noun",
+                definition: "A group of items that are alike in some way",
+            },
+            VocabEntry {
+                term: "graph",
+                part_of_speech: "noun",
+                definition: "A way to show and compare information",
+            },
+            VocabEntry {
+                term: "data",
+                part_of_speech: "noun",
+                definition: "Information or facts that are collected",
+            },
+            VocabEntry {
+                term: "tally",
+                part_of_speech: "adverb",
+                definition: "A mark used to keep count",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Sorting, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Sorting,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "K-MATH-11",
@@ -183,14 +403,44 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Spot the repeating pattern in the lanes!",
         success: "You spotted the patterns! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "day", part_of_speech: "noun", definition: "A 24-hour period from midnight to midnight" },
-            VocabEntry { term: "week", part_of_speech: "noun", definition: "Seven days: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday" },
-            VocabEntry { term: "season", part_of_speech: "noun", definition: "A time of year: spring, summer, fall, winter" },
-            VocabEntry { term: "morning", part_of_speech: "noun", definition: "The early part of the day before noon" },
-            VocabEntry { term: "afternoon", part_of_speech: "noun", definition: "The middle part of the day after lunch" },
-            VocabEntry { term: "evening", part_of_speech: "noun", definition: "The late part of the day before bedtime" },
+            VocabEntry {
+                term: "day",
+                part_of_speech: "noun",
+                definition: "A 24-hour period from midnight to midnight",
+            },
+            VocabEntry {
+                term: "week",
+                part_of_speech: "noun",
+                definition:
+                    "Seven days: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday",
+            },
+            VocabEntry {
+                term: "season",
+                part_of_speech: "noun",
+                definition: "A time of year: spring, summer, fall, winter",
+            },
+            VocabEntry {
+                term: "morning",
+                part_of_speech: "noun",
+                definition: "The early part of the day before noon",
+            },
+            VocabEntry {
+                term: "afternoon",
+                part_of_speech: "noun",
+                definition: "The middle part of the day after lunch",
+            },
+            VocabEntry {
+                term: "evening",
+                part_of_speech: "noun",
+                definition: "The late part of the day before bedtime",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Patterns, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Patterns,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "K-MATH-12",
@@ -201,14 +451,43 @@ pub const K_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Count by tenths! Each crossing adds 0.2.",
         success: "You counted by decimals up to 1.0!",
         vocabulary: &[
-            VocabEntry { term: "coin", part_of_speech: "noun", definition: "A piece of money made of metal" },
-            VocabEntry { term: "penny", part_of_speech: "noun", definition: "A coin worth 1 cent" },
-            VocabEntry { term: "nickel", part_of_speech: "noun", definition: "A coin worth 5 cents" },
-            VocabEntry { term: "dime", part_of_speech: "noun", definition: "A coin worth 10 cents" },
-            VocabEntry { term: "quarter", part_of_speech: "noun", definition: "A coin worth 25 cents" },
-            VocabEntry { term: "worth", part_of_speech: "noun", definition: "The value of something" },
+            VocabEntry {
+                term: "coin",
+                part_of_speech: "noun",
+                definition: "A piece of money made of metal",
+            },
+            VocabEntry {
+                term: "penny",
+                part_of_speech: "noun",
+                definition: "A coin worth 1 cent",
+            },
+            VocabEntry {
+                term: "nickel",
+                part_of_speech: "noun",
+                definition: "A coin worth 5 cents",
+            },
+            VocabEntry {
+                term: "dime",
+                part_of_speech: "noun",
+                definition: "A coin worth 10 cents",
+            },
+            VocabEntry {
+                term: "quarter",
+                part_of_speech: "noun",
+                definition: "A coin worth 25 cents",
+            },
+            VocabEntry {
+                term: "worth",
+                part_of_speech: "noun",
+                definition: "The value of something",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Decimals, goal_hops: 5, start_count: 0, step: 2 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Decimals,
+            goal_hops: 5,
+            start_count: 0,
+            step: 2,
+        }),
     },
 ];
 
@@ -486,10 +765,23 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Count by 2s! Each crossing adds 2.",
         success: "You counted by 2s all the way to 10!",
         vocabulary: &[
-            VocabEntry { term: "addition", part_of_speech: "noun", definition: "Putting two or more groups together" },
-            VocabEntry { term: "sum", part_of_speech: "noun", definition: "The answer to an addition problem" },
+            VocabEntry {
+                term: "addition",
+                part_of_speech: "noun",
+                definition: "Putting two or more groups together",
+            },
+            VocabEntry {
+                term: "sum",
+                part_of_speech: "noun",
+                definition: "The answer to an addition problem",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::SkipCount, goal_hops: 5, start_count: 0, step: 2 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::SkipCount,
+            goal_hops: 5,
+            start_count: 0,
+            step: 2,
+        }),
     },
     LessonPlan {
         id: "1MATH-02",
@@ -500,10 +792,23 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Count by 2s! Each crossing adds 2.",
         success: "You counted by 2s all the way to 10!",
         vocabulary: &[
-            VocabEntry { term: "subtraction", part_of_speech: "noun", definition: "Taking away or finding the difference between two groups" },
-            VocabEntry { term: "difference", part_of_speech: "noun", definition: "The answer to a subtraction problem" },
+            VocabEntry {
+                term: "subtraction",
+                part_of_speech: "noun",
+                definition: "Taking away or finding the difference between two groups",
+            },
+            VocabEntry {
+                term: "difference",
+                part_of_speech: "noun",
+                definition: "The answer to a subtraction problem",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::SkipCount, goal_hops: 5, start_count: 0, step: 2 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::SkipCount,
+            goal_hops: 5,
+            start_count: 0,
+            step: 2,
+        }),
     },
     LessonPlan {
         id: "1MATH-03",
@@ -514,10 +819,23 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Count by 10s! Each crossing adds 10.",
         success: "You counted by 10s all the way to 50!",
         vocabulary: &[
-            VocabEntry { term: "ten", part_of_speech: "noun", definition: "A group of 10 ones put together" },
-            VocabEntry { term: "one", part_of_speech: "noun", definition: "A single unit" },
+            VocabEntry {
+                term: "ten",
+                part_of_speech: "noun",
+                definition: "A group of 10 ones put together",
+            },
+            VocabEntry {
+                term: "one",
+                part_of_speech: "noun",
+                definition: "A single unit",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::SkipCount, goal_hops: 5, start_count: 0, step: 10 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::SkipCount,
+            goal_hops: 5,
+            start_count: 0,
+            step: 10,
+        }),
     },
     LessonPlan {
         id: "1MATH-04",
@@ -527,10 +845,17 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
         concept: "CCSS 1.MD.1: Order three objects…",
         instruction: "Compare them: which is BIG, which is small?",
         success: "Great comparing! Lesson complete!",
-        vocabulary: &[
-            VocabEntry { term: "length", part_of_speech: "noun", definition: "How long something is from one end to the other" },
-        ],
-        math: Some(MathLessonData { concept: MathConcept::SizeComp, goal_hops: 5, start_count: 0, step: 1 }),
+        vocabulary: &[VocabEntry {
+            term: "length",
+            part_of_speech: "noun",
+            definition: "How long something is from one end to the other",
+        }],
+        math: Some(MathLessonData {
+            concept: MathConcept::SizeComp,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "1MATH-05",
@@ -541,7 +866,12 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Count each crossing! Say the number out loud.",
         success: "Great counting! Lesson complete!",
         vocabulary: &[],
-        math: Some(MathLessonData { concept: MathConcept::Counting, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Counting,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "1MATH-06",
@@ -551,10 +881,17 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
         concept: "CCSS 1.G.A.1: Distinguish betwee…",
         instruction: "Watch the shapes as you hop across!",
         success: "Great shape spotting! Lesson complete!",
-        vocabulary: &[
-            VocabEntry { term: "face", part_of_speech: "noun", definition: "A flat side of a 3D shape" },
-        ],
-        math: Some(MathLessonData { concept: MathConcept::Shapes, goal_hops: 5, start_count: 0, step: 1 }),
+        vocabulary: &[VocabEntry {
+            term: "face",
+            part_of_speech: "noun",
+            definition: "A flat side of a 3D shape",
+        }],
+        math: Some(MathLessonData {
+            concept: MathConcept::Shapes,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "1MATH-07",
@@ -565,7 +902,12 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Count by 2s! Each crossing adds 2.",
         success: "You counted by 2s all the way to 10!",
         vocabulary: &[],
-        math: Some(MathLessonData { concept: MathConcept::SkipCount, goal_hops: 5, start_count: 0, step: 2 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::SkipCount,
+            goal_hops: 5,
+            start_count: 0,
+            step: 2,
+        }),
     },
     LessonPlan {
         id: "1MATH-08",
@@ -575,10 +917,17 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
         concept: "CCSS 1.NBT.C.4: Add within 100,…",
         instruction: "Count by 2s! Each crossing adds 2.",
         success: "You counted by 2s all the way to 10!",
-        vocabulary: &[
-            VocabEntry { term: "pattern", part_of_speech: "noun", definition: "A sequence that repeats in the same way" },
-        ],
-        math: Some(MathLessonData { concept: MathConcept::SkipCount, goal_hops: 5, start_count: 0, step: 2 }),
+        vocabulary: &[VocabEntry {
+            term: "pattern",
+            part_of_speech: "noun",
+            definition: "A sequence that repeats in the same way",
+        }],
+        math: Some(MathLessonData {
+            concept: MathConcept::SkipCount,
+            goal_hops: 5,
+            start_count: 0,
+            step: 2,
+        }),
     },
     LessonPlan {
         id: "1MATH-09",
@@ -589,13 +938,38 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Count by tenths! Each crossing adds 0.2.",
         success: "You counted by decimals up to 1.0!",
         vocabulary: &[
-            VocabEntry { term: "cent", part_of_speech: "noun", definition: "One hundredth of a dollar; the smallest unit of money" },
-            VocabEntry { term: "penny", part_of_speech: "noun", definition: "A coin worth 1 cent" },
-            VocabEntry { term: "nickel", part_of_speech: "noun", definition: "A coin worth 5 cents" },
-            VocabEntry { term: "dime", part_of_speech: "noun", definition: "A coin worth 10 cents" },
-            VocabEntry { term: "quarter", part_of_speech: "noun", definition: "A coin worth 25 cents" },
+            VocabEntry {
+                term: "cent",
+                part_of_speech: "noun",
+                definition: "One hundredth of a dollar; the smallest unit of money",
+            },
+            VocabEntry {
+                term: "penny",
+                part_of_speech: "noun",
+                definition: "A coin worth 1 cent",
+            },
+            VocabEntry {
+                term: "nickel",
+                part_of_speech: "noun",
+                definition: "A coin worth 5 cents",
+            },
+            VocabEntry {
+                term: "dime",
+                part_of_speech: "noun",
+                definition: "A coin worth 10 cents",
+            },
+            VocabEntry {
+                term: "quarter",
+                part_of_speech: "noun",
+                definition: "A coin worth 25 cents",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Decimals, goal_hops: 5, start_count: 0, step: 2 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Decimals,
+            goal_hops: 5,
+            start_count: 0,
+            step: 2,
+        }),
     },
     LessonPlan {
         id: "1MATH-10",
@@ -605,10 +979,17 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
         concept: "CCSS 1.MD.C.4: Use addition and…",
         instruction: "Group them! What do they have in common?",
         success: "Perfect sorting! Lesson complete!",
-        vocabulary: &[
-            VocabEntry { term: "graph", part_of_speech: "noun", definition: "A picture that shows information using bars, pictures, or lines" },
-        ],
-        math: Some(MathLessonData { concept: MathConcept::Sorting, goal_hops: 5, start_count: 0, step: 1 }),
+        vocabulary: &[VocabEntry {
+            term: "graph",
+            part_of_speech: "noun",
+            definition: "A picture that shows information using bars, pictures, or lines",
+        }],
+        math: Some(MathLessonData {
+            concept: MathConcept::Sorting,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "1MATH-11",
@@ -619,11 +1000,28 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Each crossing fills 1/5 of the fraction bar!",
         success: "5/5 = one whole! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "fraction", part_of_speech: "noun", definition: "A part of a whole" },
-            VocabEntry { term: "half", part_of_speech: "noun", definition: "One of two equal parts" },
-            VocabEntry { term: "third", part_of_speech: "noun", definition: "One of three equal parts" },
+            VocabEntry {
+                term: "fraction",
+                part_of_speech: "noun",
+                definition: "A part of a whole",
+            },
+            VocabEntry {
+                term: "half",
+                part_of_speech: "noun",
+                definition: "One of two equal parts",
+            },
+            VocabEntry {
+                term: "third",
+                part_of_speech: "noun",
+                definition: "One of three equal parts",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Fractions, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Fractions,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "1MATH-12",
@@ -634,7 +1032,12 @@ pub const G1_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Group them! What do they have in common?",
         success: "Perfect sorting! Lesson complete!",
         vocabulary: &[],
-        math: Some(MathLessonData { concept: MathConcept::Sorting, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Sorting,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
 ];
 
@@ -856,11 +1259,28 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Count by 2s! Each crossing adds 2.",
         success: "You counted by 2s all the way to 10!",
         vocabulary: &[
-            VocabEntry { term: "fluent", part_of_speech: "adjective", definition: "Quick and accurate, without needing objects or drawings" },
-            VocabEntry { term: "strategy", part_of_speech: "noun", definition: "A method or plan for solving a problem" },
-            VocabEntry { term: "doubles", part_of_speech: "noun", definition: "Adding a number to itself (e.g., 5 + 5 = 10)" },
+            VocabEntry {
+                term: "fluent",
+                part_of_speech: "adjective",
+                definition: "Quick and accurate, without needing objects or drawings",
+            },
+            VocabEntry {
+                term: "strategy",
+                part_of_speech: "noun",
+                definition: "A method or plan for solving a problem",
+            },
+            VocabEntry {
+                term: "doubles",
+                part_of_speech: "noun",
+                definition: "Adding a number to itself (e.g., 5 + 5 = 10)",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::SkipCount, goal_hops: 5, start_count: 0, step: 2 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::SkipCount,
+            goal_hops: 5,
+            start_count: 0,
+            step: 2,
+        }),
     },
     LessonPlan {
         id: "2MATH-02",
@@ -871,10 +1291,23 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Count by 2s! Each crossing adds 2.",
         success: "You counted by 2s all the way to 10!",
         vocabulary: &[
-            VocabEntry { term: "fluent", part_of_speech: "adjective", definition: "Quick and accurate without manipulatives" },
-            VocabEntry { term: "inverse", part_of_speech: "noun", definition: "The opposite operation (subtraction is the inverse of addition)" },
+            VocabEntry {
+                term: "fluent",
+                part_of_speech: "adjective",
+                definition: "Quick and accurate without manipulatives",
+            },
+            VocabEntry {
+                term: "inverse",
+                part_of_speech: "noun",
+                definition: "The opposite operation (subtraction is the inverse of addition)",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::SkipCount, goal_hops: 5, start_count: 0, step: 2 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::SkipCount,
+            goal_hops: 5,
+            start_count: 0,
+            step: 2,
+        }),
     },
     LessonPlan {
         id: "2MATH-03",
@@ -884,10 +1317,17 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
         concept: "CCSS 2.NBT.A.1: Understand place…",
         instruction: "Count by 10s! Each crossing adds 10.",
         success: "You counted by 10s all the way to 50!",
-        vocabulary: &[
-            VocabEntry { term: "decompose", part_of_speech: "verb", definition: "To break apart a number" },
-        ],
-        math: Some(MathLessonData { concept: MathConcept::SkipCount, goal_hops: 5, start_count: 0, step: 10 }),
+        vocabulary: &[VocabEntry {
+            term: "decompose",
+            part_of_speech: "verb",
+            definition: "To break apart a number",
+        }],
+        math: Some(MathLessonData {
+            concept: MathConcept::SkipCount,
+            goal_hops: 5,
+            start_count: 0,
+            step: 10,
+        }),
     },
     LessonPlan {
         id: "2MATH-04",
@@ -897,10 +1337,17 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
         concept: "CCSS 2.NBT.B.5: Fluently add and…",
         instruction: "Count by 10s! Each crossing adds 10.",
         success: "You counted by 10s all the way to 50!",
-        vocabulary: &[
-            VocabEntry { term: "regroup", part_of_speech: "noun", definition: "Exchanging ones for tens or tens for ones" },
-        ],
-        math: Some(MathLessonData { concept: MathConcept::SkipCount, goal_hops: 5, start_count: 0, step: 10 }),
+        vocabulary: &[VocabEntry {
+            term: "regroup",
+            part_of_speech: "noun",
+            definition: "Exchanging ones for tens or tens for ones",
+        }],
+        math: Some(MathLessonData {
+            concept: MathConcept::SkipCount,
+            goal_hops: 5,
+            start_count: 0,
+            step: 10,
+        }),
     },
     LessonPlan {
         id: "2MATH-05",
@@ -911,11 +1358,28 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Count by 3s! Each crossing adds 3.",
         success: "You counted by 3s all the way to 15!",
         vocabulary: &[
-            VocabEntry { term: "array", part_of_speech: "noun", definition: "Objects arranged in rows and columns" },
-            VocabEntry { term: "row", part_of_speech: "noun", definition: "Objects arranged horizontally (side to side)" },
-            VocabEntry { term: "column", part_of_speech: "noun", definition: "Objects arranged vertically (up and down)" },
+            VocabEntry {
+                term: "array",
+                part_of_speech: "noun",
+                definition: "Objects arranged in rows and columns",
+            },
+            VocabEntry {
+                term: "row",
+                part_of_speech: "noun",
+                definition: "Objects arranged horizontally (side to side)",
+            },
+            VocabEntry {
+                term: "column",
+                part_of_speech: "noun",
+                definition: "Objects arranged vertically (up and down)",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::SkipCount, goal_hops: 5, start_count: 0, step: 3 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::SkipCount,
+            goal_hops: 5,
+            start_count: 0,
+            step: 3,
+        }),
     },
     LessonPlan {
         id: "2MATH-06",
@@ -926,13 +1390,38 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Which side has MORE? Which has FEWER?",
         success: "Great comparing! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "measure", part_of_speech: "verb", definition: "To find the length, height, or distance of something" },
-            VocabEntry { term: "estimate", part_of_speech: "verb", definition: "To make an educated guess about a measurement" },
-            VocabEntry { term: "unit", part_of_speech: "noun", definition: "A standard amount used for measuring" },
-            VocabEntry { term: "inch", part_of_speech: "noun", definition: "A standard unit of length" },
-            VocabEntry { term: "centimeter", part_of_speech: "noun", definition: "A metric unit of length" },
+            VocabEntry {
+                term: "measure",
+                part_of_speech: "verb",
+                definition: "To find the length, height, or distance of something",
+            },
+            VocabEntry {
+                term: "estimate",
+                part_of_speech: "verb",
+                definition: "To make an educated guess about a measurement",
+            },
+            VocabEntry {
+                term: "unit",
+                part_of_speech: "noun",
+                definition: "A standard amount used for measuring",
+            },
+            VocabEntry {
+                term: "inch",
+                part_of_speech: "noun",
+                definition: "A standard unit of length",
+            },
+            VocabEntry {
+                term: "centimeter",
+                part_of_speech: "noun",
+                definition: "A metric unit of length",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::QuantComp, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::QuantComp,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "2MATH-07",
@@ -943,12 +1432,33 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Compare them: which is BIG, which is small?",
         success: "Great comparing! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "weight", part_of_speech: "noun", definition: "How heavy something is" },
-            VocabEntry { term: "capacity", part_of_speech: "noun", definition: "How much a container can hold" },
-            VocabEntry { term: "heavier", part_of_speech: "noun", definition: "Weighs more" },
-            VocabEntry { term: "lighter", part_of_speech: "noun", definition: "Weighs less" },
+            VocabEntry {
+                term: "weight",
+                part_of_speech: "noun",
+                definition: "How heavy something is",
+            },
+            VocabEntry {
+                term: "capacity",
+                part_of_speech: "noun",
+                definition: "How much a container can hold",
+            },
+            VocabEntry {
+                term: "heavier",
+                part_of_speech: "noun",
+                definition: "Weighs more",
+            },
+            VocabEntry {
+                term: "lighter",
+                part_of_speech: "noun",
+                definition: "Weighs less",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::SizeComp, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::SizeComp,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "2MATH-08",
@@ -958,10 +1468,17 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
         concept: "CCSS 2.MD.C.7: Tell and write ti…",
         instruction: "Count each crossing! Say the number out loud.",
         success: "Great counting! Lesson complete!",
-        vocabulary: &[
-            VocabEntry { term: "hour", part_of_speech: "noun", definition: "60 minutes; the long hand points to 12" },
-        ],
-        math: Some(MathLessonData { concept: MathConcept::Counting, goal_hops: 5, start_count: 0, step: 1 }),
+        vocabulary: &[VocabEntry {
+            term: "hour",
+            part_of_speech: "noun",
+            definition: "60 minutes; the long hand points to 12",
+        }],
+        math: Some(MathLessonData {
+            concept: MathConcept::Counting,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "2MATH-09",
@@ -972,12 +1489,33 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Count by tenths! Each crossing adds 0.2.",
         success: "You counted by decimals up to 1.0!",
         vocabulary: &[
-            VocabEntry { term: "penny", part_of_speech: "noun", definition: "1 cent" },
-            VocabEntry { term: "nickel", part_of_speech: "noun", definition: "5 cents" },
-            VocabEntry { term: "dime", part_of_speech: "noun", definition: "10 cents" },
-            VocabEntry { term: "quarter", part_of_speech: "noun", definition: "25 cents" },
+            VocabEntry {
+                term: "penny",
+                part_of_speech: "noun",
+                definition: "1 cent",
+            },
+            VocabEntry {
+                term: "nickel",
+                part_of_speech: "noun",
+                definition: "5 cents",
+            },
+            VocabEntry {
+                term: "dime",
+                part_of_speech: "noun",
+                definition: "10 cents",
+            },
+            VocabEntry {
+                term: "quarter",
+                part_of_speech: "noun",
+                definition: "25 cents",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Decimals, goal_hops: 5, start_count: 0, step: 2 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Decimals,
+            goal_hops: 5,
+            start_count: 0,
+            step: 2,
+        }),
     },
     LessonPlan {
         id: "2MATH-10",
@@ -988,11 +1526,28 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Watch the shapes as you hop across!",
         success: "Great shape spotting! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "attribute", part_of_speech: "noun", definition: "A feature of a shape" },
-            VocabEntry { term: "polygon", part_of_speech: "noun", definition: "Closed shape with straight sides" },
-            VocabEntry { term: "vertices", part_of_speech: "noun", definition: "Corners" },
+            VocabEntry {
+                term: "attribute",
+                part_of_speech: "noun",
+                definition: "A feature of a shape",
+            },
+            VocabEntry {
+                term: "polygon",
+                part_of_speech: "noun",
+                definition: "Closed shape with straight sides",
+            },
+            VocabEntry {
+                term: "vertices",
+                part_of_speech: "noun",
+                definition: "Corners",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Shapes, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Shapes,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "2MATH-11",
@@ -1003,10 +1558,23 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Compare them: which is BIG, which is small?",
         success: "Great comparing! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "perimeter", part_of_speech: "noun", definition: "Distance around a shape" },
-            VocabEntry { term: "area", part_of_speech: "noun", definition: "Space inside a shape" },
+            VocabEntry {
+                term: "perimeter",
+                part_of_speech: "noun",
+                definition: "Distance around a shape",
+            },
+            VocabEntry {
+                term: "area",
+                part_of_speech: "noun",
+                definition: "Space inside a shape",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::SizeComp, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::SizeComp,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "2MATH-12",
@@ -1016,10 +1584,17 @@ pub const G2_MATH_LESSONS: &[LessonPlan] = &[
         concept: "CCSS 2.OA.A.1: Solve word proble…",
         instruction: "Count each crossing! Say the number out loud.",
         success: "Great counting! Lesson complete!",
-        vocabulary: &[
-            VocabEntry { term: "operation", part_of_speech: "noun", definition: "Addition, subtraction, etc." },
-        ],
-        math: Some(MathLessonData { concept: MathConcept::Counting, goal_hops: 5, start_count: 5, step: 1 }),
+        vocabulary: &[VocabEntry {
+            term: "operation",
+            part_of_speech: "noun",
+            definition: "Addition, subtraction, etc.",
+        }],
+        math: Some(MathLessonData {
+            concept: MathConcept::Counting,
+            goal_hops: 5,
+            start_count: 5,
+            step: 1,
+        }),
     },
 ];
 
@@ -1662,10 +2237,23 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Count by 10s! Each crossing adds 10.",
         success: "You counted by 10s all the way to 50!",
         vocabulary: &[
-            VocabEntry { term: "algorithm", part_of_speech: "noun", definition: "A step-by-step procedure for solving a problem" },
-            VocabEntry { term: "regrouping", part_of_speech: "noun", definition: "Carrying over from one place value to the next" },
+            VocabEntry {
+                term: "algorithm",
+                part_of_speech: "noun",
+                definition: "A step-by-step procedure for solving a problem",
+            },
+            VocabEntry {
+                term: "regrouping",
+                part_of_speech: "noun",
+                definition: "Carrying over from one place value to the next",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::SkipCount, goal_hops: 5, start_count: 0, step: 10 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::SkipCount,
+            goal_hops: 5,
+            start_count: 0,
+            step: 10,
+        }),
     },
     LessonPlan {
         id: "4MATH-02",
@@ -1676,12 +2264,33 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Count by 4s! Each crossing adds 4.",
         success: "You counted by 4s all the way to 20!",
         vocabulary: &[
-            VocabEntry { term: "dividend", part_of_speech: "noun", definition: "The number being divided" },
-            VocabEntry { term: "divisor", part_of_speech: "noun", definition: "The number you divide by" },
-            VocabEntry { term: "quotient", part_of_speech: "noun", definition: "The answer to division" },
-            VocabEntry { term: "remainder", part_of_speech: "noun", definition: "What is left over after division" },
+            VocabEntry {
+                term: "dividend",
+                part_of_speech: "noun",
+                definition: "The number being divided",
+            },
+            VocabEntry {
+                term: "divisor",
+                part_of_speech: "noun",
+                definition: "The number you divide by",
+            },
+            VocabEntry {
+                term: "quotient",
+                part_of_speech: "noun",
+                definition: "The answer to division",
+            },
+            VocabEntry {
+                term: "remainder",
+                part_of_speech: "noun",
+                definition: "What is left over after division",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::SkipCount, goal_hops: 5, start_count: 0, step: 4 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::SkipCount,
+            goal_hops: 5,
+            start_count: 0,
+            step: 4,
+        }),
     },
     LessonPlan {
         id: "4MATH-03",
@@ -1692,10 +2301,23 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Each crossing fills 1/5 of the fraction bar!",
         success: "5/5 = one whole! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "denominator", part_of_speech: "noun", definition: "The number of equal parts" },
-            VocabEntry { term: "numerator", part_of_speech: "noun", definition: "The number of parts being considered" },
+            VocabEntry {
+                term: "denominator",
+                part_of_speech: "noun",
+                definition: "The number of equal parts",
+            },
+            VocabEntry {
+                term: "numerator",
+                part_of_speech: "noun",
+                definition: "The number of parts being considered",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Fractions, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Fractions,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "4MATH-04",
@@ -1706,11 +2328,28 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Each crossing fills 1/5 of the fraction bar!",
         success: "5/5 = one whole! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "decimal", part_of_speech: "noun", definition: "A number written with a decimal point" },
-            VocabEntry { term: "tenths", part_of_speech: "noun", definition: "One part of 10 equal parts" },
-            VocabEntry { term: "hundredths", part_of_speech: "noun", definition: "One part of 100 equal parts" },
+            VocabEntry {
+                term: "decimal",
+                part_of_speech: "noun",
+                definition: "A number written with a decimal point",
+            },
+            VocabEntry {
+                term: "tenths",
+                part_of_speech: "noun",
+                definition: "One part of 10 equal parts",
+            },
+            VocabEntry {
+                term: "hundredths",
+                part_of_speech: "noun",
+                definition: "One part of 100 equal parts",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Fractions, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Fractions,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "4MATH-05",
@@ -1721,12 +2360,33 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Which side has MORE? Which has FEWER?",
         success: "Great comparing! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "inch", part_of_speech: "noun", definition: "A unit of length in customary system" },
-            VocabEntry { term: "foot", part_of_speech: "noun", definition: "A unit equal to 12 inches" },
-            VocabEntry { term: "meter", part_of_speech: "noun", definition: "A unit of length in metric system" },
-            VocabEntry { term: "centimeter", part_of_speech: "noun", definition: "A unit equal to 1/100 of a meter" },
+            VocabEntry {
+                term: "inch",
+                part_of_speech: "noun",
+                definition: "A unit of length in customary system",
+            },
+            VocabEntry {
+                term: "foot",
+                part_of_speech: "noun",
+                definition: "A unit equal to 12 inches",
+            },
+            VocabEntry {
+                term: "meter",
+                part_of_speech: "noun",
+                definition: "A unit of length in metric system",
+            },
+            VocabEntry {
+                term: "centimeter",
+                part_of_speech: "noun",
+                definition: "A unit equal to 1/100 of a meter",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::QuantComp, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::QuantComp,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "4MATH-06",
@@ -1737,10 +2397,23 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Group them! What do they have in common?",
         success: "Perfect sorting! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "angle", part_of_speech: "noun", definition: "Two rays that share an endpoint" },
-            VocabEntry { term: "vertex", part_of_speech: "noun", definition: "The point where two rays meet" },
+            VocabEntry {
+                term: "angle",
+                part_of_speech: "noun",
+                definition: "Two rays that share an endpoint",
+            },
+            VocabEntry {
+                term: "vertex",
+                part_of_speech: "noun",
+                definition: "The point where two rays meet",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Sorting, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Sorting,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "4MATH-07",
@@ -1751,10 +2424,23 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Watch the shapes as you hop across!",
         success: "Great shape spotting! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "area", part_of_speech: "noun", definition: "The amount of space inside a shape" },
-            VocabEntry { term: "perimeter", part_of_speech: "noun", definition: "The distance around a shape" },
+            VocabEntry {
+                term: "area",
+                part_of_speech: "noun",
+                definition: "The amount of space inside a shape",
+            },
+            VocabEntry {
+                term: "perimeter",
+                part_of_speech: "noun",
+                definition: "The distance around a shape",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Shapes, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Shapes,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "4MATH-08",
@@ -1765,11 +2451,28 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Group them! What do they have in common?",
         success: "Perfect sorting! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "scale", part_of_speech: "noun", definition: "The pattern of numbers on a graph" },
-            VocabEntry { term: "axis", part_of_speech: "noun", definition: "The line on a graph (x and y)" },
-            VocabEntry { term: "data", part_of_speech: "noun", definition: "Information or facts collected" },
+            VocabEntry {
+                term: "scale",
+                part_of_speech: "noun",
+                definition: "The pattern of numbers on a graph",
+            },
+            VocabEntry {
+                term: "axis",
+                part_of_speech: "noun",
+                definition: "The line on a graph (x and y)",
+            },
+            VocabEntry {
+                term: "data",
+                part_of_speech: "noun",
+                definition: "Information or facts collected",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Sorting, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Sorting,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "4MATH-09",
@@ -1780,10 +2483,23 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Count by 3s! Each crossing adds 3.",
         success: "You counted by 3s all the way to 15!",
         vocabulary: &[
-            VocabEntry { term: "factor", part_of_speech: "noun", definition: "A number that divides evenly into another number" },
-            VocabEntry { term: "multiple", part_of_speech: "noun", definition: "A number that results from multiplying" },
+            VocabEntry {
+                term: "factor",
+                part_of_speech: "noun",
+                definition: "A number that divides evenly into another number",
+            },
+            VocabEntry {
+                term: "multiple",
+                part_of_speech: "noun",
+                definition: "A number that results from multiplying",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::SkipCount, goal_hops: 5, start_count: 0, step: 3 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::SkipCount,
+            goal_hops: 5,
+            start_count: 0,
+            step: 3,
+        }),
     },
     LessonPlan {
         id: "4MATH-10",
@@ -1794,7 +2510,12 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Count each crossing! Say the number out loud.",
         success: "Great counting! Lesson complete!",
         vocabulary: &[],
-        math: Some(MathLessonData { concept: MathConcept::Counting, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Counting,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "4MATH-11",
@@ -1805,12 +2526,33 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Group them! What do they have in common?",
         success: "Perfect sorting! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "polygon", part_of_speech: "noun", definition: "A closed 2D shape with straight sides" },
-            VocabEntry { term: "face", part_of_speech: "noun", definition: "A flat side of a 3D shape" },
-            VocabEntry { term: "edge", part_of_speech: "noun", definition: "A line where two faces meet" },
-            VocabEntry { term: "vertex", part_of_speech: "noun", definition: "A point where edges meet" },
+            VocabEntry {
+                term: "polygon",
+                part_of_speech: "noun",
+                definition: "A closed 2D shape with straight sides",
+            },
+            VocabEntry {
+                term: "face",
+                part_of_speech: "noun",
+                definition: "A flat side of a 3D shape",
+            },
+            VocabEntry {
+                term: "edge",
+                part_of_speech: "noun",
+                definition: "A line where two faces meet",
+            },
+            VocabEntry {
+                term: "vertex",
+                part_of_speech: "noun",
+                definition: "A point where edges meet",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Sorting, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Sorting,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "4MATH-12",
@@ -1821,7 +2563,12 @@ pub const G4_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Each crossing fills 1/5 of the fraction bar!",
         success: "5/5 = one whole! Lesson complete!",
         vocabulary: &[],
-        math: Some(MathLessonData { concept: MathConcept::Fractions, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Fractions,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
 ];
 
@@ -1835,11 +2582,31 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on clues in the text and prior knowledge" },
-            VocabEntry { term: "theme", part_of_speech: "noun", definition: "The big idea or message of a story" },
-            VocabEntry { term: "motivation", part_of_speech: "noun", definition: "The reason a character acts a certain way" },
-            VocabEntry { term: "claim", part_of_speech: "noun", definition: "A statement that explains what you think or believe about a text" },
-            VocabEntry { term: "context", part_of_speech: "noun", definition: "The words, events, or facts around an idea that help explain it" },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on clues in the text and prior knowledge",
+            },
+            VocabEntry {
+                term: "theme",
+                part_of_speech: "noun",
+                definition: "The big idea or message of a story",
+            },
+            VocabEntry {
+                term: "motivation",
+                part_of_speech: "noun",
+                definition: "The reason a character acts a certain way",
+            },
+            VocabEntry {
+                term: "claim",
+                part_of_speech: "noun",
+                definition: "A statement that explains what you think or believe about a text",
+            },
+            VocabEntry {
+                term: "context",
+                part_of_speech: "noun",
+                definition: "The words, events, or facts around an idea that help explain it",
+            },
         ],
         math: None,
     },
@@ -1852,12 +2619,36 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "dialogue", part_of_speech: "noun", definition: "Words characters speak (in quotation marks)" },
-            VocabEntry { term: "plot", part_of_speech: "noun", definition: "Sequence of events in a story" },
-            VocabEntry { term: "setting", part_of_speech: "noun", definition: "Time and place where story happens" },
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on evidence and reasoning" },
-            VocabEntry { term: "claim", part_of_speech: "noun", definition: "A statement that explains what you think or believe about a text" },
-            VocabEntry { term: "context", part_of_speech: "noun", definition: "The words, events, or facts around an idea that help explain it" },
+            VocabEntry {
+                term: "dialogue",
+                part_of_speech: "noun",
+                definition: "Words characters speak (in quotation marks)",
+            },
+            VocabEntry {
+                term: "plot",
+                part_of_speech: "noun",
+                definition: "Sequence of events in a story",
+            },
+            VocabEntry {
+                term: "setting",
+                part_of_speech: "noun",
+                definition: "Time and place where story happens",
+            },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on evidence and reasoning",
+            },
+            VocabEntry {
+                term: "claim",
+                part_of_speech: "noun",
+                definition: "A statement that explains what you think or believe about a text",
+            },
+            VocabEntry {
+                term: "context",
+                part_of_speech: "noun",
+                definition: "The words, events, or facts around an idea that help explain it",
+            },
         ],
         math: None,
     },
@@ -1870,10 +2661,26 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "evidence", part_of_speech: "noun", definition: "Facts or examples that support an idea" },
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on evidence and reasoning" },
-            VocabEntry { term: "claim", part_of_speech: "noun", definition: "A statement that explains what you think or believe about a text" },
-            VocabEntry { term: "context", part_of_speech: "noun", definition: "The words, events, or facts around an idea that help explain it" },
+            VocabEntry {
+                term: "evidence",
+                part_of_speech: "noun",
+                definition: "Facts or examples that support an idea",
+            },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on evidence and reasoning",
+            },
+            VocabEntry {
+                term: "claim",
+                part_of_speech: "noun",
+                definition: "A statement that explains what you think or believe about a text",
+            },
+            VocabEntry {
+                term: "context",
+                part_of_speech: "noun",
+                definition: "The words, events, or facts around an idea that help explain it",
+            },
         ],
         math: None,
     },
@@ -1886,12 +2693,36 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "opinion", part_of_speech: "noun", definition: "What someone believes or thinks" },
-            VocabEntry { term: "reason", part_of_speech: "noun", definition: "Why someone believes something" },
-            VocabEntry { term: "evidence", part_of_speech: "noun", definition: "Facts that support a reason" },
-            VocabEntry { term: "persuasive", part_of_speech: "noun", definition: "Trying to convince someone" },
-            VocabEntry { term: "argument", part_of_speech: "noun", definition: "Reasons and evidence supporting a viewpoint" },
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on evidence and reasoning" },
+            VocabEntry {
+                term: "opinion",
+                part_of_speech: "noun",
+                definition: "What someone believes or thinks",
+            },
+            VocabEntry {
+                term: "reason",
+                part_of_speech: "noun",
+                definition: "Why someone believes something",
+            },
+            VocabEntry {
+                term: "evidence",
+                part_of_speech: "noun",
+                definition: "Facts that support a reason",
+            },
+            VocabEntry {
+                term: "persuasive",
+                part_of_speech: "noun",
+                definition: "Trying to convince someone",
+            },
+            VocabEntry {
+                term: "argument",
+                part_of_speech: "noun",
+                definition: "Reasons and evidence supporting a viewpoint",
+            },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on evidence and reasoning",
+            },
         ],
         math: None,
     },
@@ -1904,9 +2735,21 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on evidence and reasoning" },
-            VocabEntry { term: "claim", part_of_speech: "noun", definition: "A statement that explains what you think or believe about a text" },
-            VocabEntry { term: "context", part_of_speech: "noun", definition: "The words, events, or facts around an idea that help explain it" },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on evidence and reasoning",
+            },
+            VocabEntry {
+                term: "claim",
+                part_of_speech: "noun",
+                definition: "A statement that explains what you think or believe about a text",
+            },
+            VocabEntry {
+                term: "context",
+                part_of_speech: "noun",
+                definition: "The words, events, or facts around an idea that help explain it",
+            },
         ],
         math: None,
     },
@@ -1919,12 +2762,36 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "syllable", part_of_speech: "noun", definition: "Unit of pronunciation with one vowel sound" },
-            VocabEntry { term: "prefix", part_of_speech: "noun", definition: "Syllables added to beginning of word" },
-            VocabEntry { term: "suffix", part_of_speech: "noun", definition: "Syllables added to end of word" },
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on evidence and reasoning" },
-            VocabEntry { term: "claim", part_of_speech: "noun", definition: "A statement that explains what you think or believe about a text" },
-            VocabEntry { term: "context", part_of_speech: "noun", definition: "The words, events, or facts around an idea that help explain it" },
+            VocabEntry {
+                term: "syllable",
+                part_of_speech: "noun",
+                definition: "Unit of pronunciation with one vowel sound",
+            },
+            VocabEntry {
+                term: "prefix",
+                part_of_speech: "noun",
+                definition: "Syllables added to beginning of word",
+            },
+            VocabEntry {
+                term: "suffix",
+                part_of_speech: "noun",
+                definition: "Syllables added to end of word",
+            },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on evidence and reasoning",
+            },
+            VocabEntry {
+                term: "claim",
+                part_of_speech: "noun",
+                definition: "A statement that explains what you think or believe about a text",
+            },
+            VocabEntry {
+                term: "context",
+                part_of_speech: "noun",
+                definition: "The words, events, or facts around an idea that help explain it",
+            },
         ],
         math: None,
     },
@@ -1937,12 +2804,36 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "affix", part_of_speech: "noun", definition: "Prefix or suffix" },
-            VocabEntry { term: "prefix", part_of_speech: "noun", definition: "Word part added to beginning" },
-            VocabEntry { term: "suffix", part_of_speech: "noun", definition: "Word part added to end" },
-            VocabEntry { term: "morpheme", part_of_speech: "noun", definition: "Smallest unit of meaning" },
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on evidence and reasoning" },
-            VocabEntry { term: "claim", part_of_speech: "noun", definition: "A statement that explains what you think or believe about a text" },
+            VocabEntry {
+                term: "affix",
+                part_of_speech: "noun",
+                definition: "Prefix or suffix",
+            },
+            VocabEntry {
+                term: "prefix",
+                part_of_speech: "noun",
+                definition: "Word part added to beginning",
+            },
+            VocabEntry {
+                term: "suffix",
+                part_of_speech: "noun",
+                definition: "Word part added to end",
+            },
+            VocabEntry {
+                term: "morpheme",
+                part_of_speech: "noun",
+                definition: "Smallest unit of meaning",
+            },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on evidence and reasoning",
+            },
+            VocabEntry {
+                term: "claim",
+                part_of_speech: "noun",
+                definition: "A statement that explains what you think or believe about a text",
+            },
         ],
         math: None,
     },
@@ -1955,12 +2846,36 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "fluency", part_of_speech: "noun", definition: "Smooth, quick reading" },
-            VocabEntry { term: "prosody", part_of_speech: "noun", definition: "Expression, intonation, stress, and pacing" },
-            VocabEntry { term: "phrasing", part_of_speech: "noun", definition: "Grouping words for meaning" },
-            VocabEntry { term: "inflection", part_of_speech: "noun", definition: "Change in tone of voice" },
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on evidence and reasoning" },
-            VocabEntry { term: "claim", part_of_speech: "noun", definition: "A statement that explains what you think or believe about a text" },
+            VocabEntry {
+                term: "fluency",
+                part_of_speech: "noun",
+                definition: "Smooth, quick reading",
+            },
+            VocabEntry {
+                term: "prosody",
+                part_of_speech: "noun",
+                definition: "Expression, intonation, stress, and pacing",
+            },
+            VocabEntry {
+                term: "phrasing",
+                part_of_speech: "noun",
+                definition: "Grouping words for meaning",
+            },
+            VocabEntry {
+                term: "inflection",
+                part_of_speech: "noun",
+                definition: "Change in tone of voice",
+            },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on evidence and reasoning",
+            },
+            VocabEntry {
+                term: "claim",
+                part_of_speech: "noun",
+                definition: "A statement that explains what you think or believe about a text",
+            },
         ],
         math: None,
     },
@@ -1973,12 +2888,36 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "source", part_of_speech: "noun", definition: "Origin of information" },
-            VocabEntry { term: "reliable", part_of_speech: "noun", definition: "Trustworthy, accurate" },
-            VocabEntry { term: "bias", part_of_speech: "noun", definition: "Favoring one side unfairly" },
-            VocabEntry { term: "media", part_of_speech: "noun", definition: "Any way information is communicated" },
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on evidence and reasoning" },
-            VocabEntry { term: "claim", part_of_speech: "noun", definition: "A statement that explains what you think or believe about a text" },
+            VocabEntry {
+                term: "source",
+                part_of_speech: "noun",
+                definition: "Origin of information",
+            },
+            VocabEntry {
+                term: "reliable",
+                part_of_speech: "noun",
+                definition: "Trustworthy, accurate",
+            },
+            VocabEntry {
+                term: "bias",
+                part_of_speech: "noun",
+                definition: "Favoring one side unfairly",
+            },
+            VocabEntry {
+                term: "media",
+                part_of_speech: "noun",
+                definition: "Any way information is communicated",
+            },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on evidence and reasoning",
+            },
+            VocabEntry {
+                term: "claim",
+                part_of_speech: "noun",
+                definition: "A statement that explains what you think or believe about a text",
+            },
         ],
         math: None,
     },
@@ -1991,12 +2930,36 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "presentation", part_of_speech: "noun", definition: "Sharing organized information with audience" },
-            VocabEntry { term: "volume", part_of_speech: "noun", definition: "Loudness of voice" },
-            VocabEntry { term: "pacing", part_of_speech: "noun", definition: "Speed of speaking" },
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on evidence and reasoning" },
-            VocabEntry { term: "claim", part_of_speech: "noun", definition: "A statement that explains what you think or believe about a text" },
-            VocabEntry { term: "context", part_of_speech: "noun", definition: "The words, events, or facts around an idea that help explain it" },
+            VocabEntry {
+                term: "presentation",
+                part_of_speech: "noun",
+                definition: "Sharing organized information with audience",
+            },
+            VocabEntry {
+                term: "volume",
+                part_of_speech: "noun",
+                definition: "Loudness of voice",
+            },
+            VocabEntry {
+                term: "pacing",
+                part_of_speech: "noun",
+                definition: "Speed of speaking",
+            },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on evidence and reasoning",
+            },
+            VocabEntry {
+                term: "claim",
+                part_of_speech: "noun",
+                definition: "A statement that explains what you think or believe about a text",
+            },
+            VocabEntry {
+                term: "context",
+                part_of_speech: "noun",
+                definition: "The words, events, or facts around an idea that help explain it",
+            },
         ],
         math: None,
     },
@@ -2009,12 +2972,36 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "source", part_of_speech: "noun", definition: "Origin of information" },
-            VocabEntry { term: "reliable", part_of_speech: "noun", definition: "Trustworthy, accurate" },
-            VocabEntry { term: "relevant", part_of_speech: "noun", definition: "Related to topic being researched" },
-            VocabEntry { term: "citation", part_of_speech: "noun", definition: "Credit given to source" },
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on evidence and reasoning" },
-            VocabEntry { term: "claim", part_of_speech: "noun", definition: "A statement that explains what you think or believe about a text" },
+            VocabEntry {
+                term: "source",
+                part_of_speech: "noun",
+                definition: "Origin of information",
+            },
+            VocabEntry {
+                term: "reliable",
+                part_of_speech: "noun",
+                definition: "Trustworthy, accurate",
+            },
+            VocabEntry {
+                term: "relevant",
+                part_of_speech: "noun",
+                definition: "Related to topic being researched",
+            },
+            VocabEntry {
+                term: "citation",
+                part_of_speech: "noun",
+                definition: "Credit given to source",
+            },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on evidence and reasoning",
+            },
+            VocabEntry {
+                term: "claim",
+                part_of_speech: "noun",
+                definition: "A statement that explains what you think or believe about a text",
+            },
         ],
         math: None,
     },
@@ -2027,11 +3014,31 @@ pub const G4_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "role", part_of_speech: "noun", definition: "Job person does in literature circle" },
-            VocabEntry { term: "theme", part_of_speech: "noun", definition: "Big idea or message of story" },
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on evidence and reasoning" },
-            VocabEntry { term: "claim", part_of_speech: "noun", definition: "A statement that explains what you think or believe about a text" },
-            VocabEntry { term: "context", part_of_speech: "noun", definition: "The words, events, or facts around an idea that help explain it" },
+            VocabEntry {
+                term: "role",
+                part_of_speech: "noun",
+                definition: "Job person does in literature circle",
+            },
+            VocabEntry {
+                term: "theme",
+                part_of_speech: "noun",
+                definition: "Big idea or message of story",
+            },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on evidence and reasoning",
+            },
+            VocabEntry {
+                term: "claim",
+                part_of_speech: "noun",
+                definition: "A statement that explains what you think or believe about a text",
+            },
+            VocabEntry {
+                term: "context",
+                part_of_speech: "noun",
+                definition: "The words, events, or facts around an idea that help explain it",
+            },
         ],
         math: None,
     },
@@ -2047,12 +3054,33 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Count by 3s! Each crossing adds 3.",
         success: "You counted by 3s all the way to 15!",
         vocabulary: &[
-            VocabEntry { term: "factors", part_of_speech: "noun", definition: "Numbers being multiplied" },
-            VocabEntry { term: "product", part_of_speech: "noun", definition: "Result of multiplication" },
-            VocabEntry { term: "algorithm", part_of_speech: "noun", definition: "Step-by-step procedure" },
-            VocabEntry { term: "fluent", part_of_speech: "adjective", definition: "Quick and accurate" },
+            VocabEntry {
+                term: "factors",
+                part_of_speech: "noun",
+                definition: "Numbers being multiplied",
+            },
+            VocabEntry {
+                term: "product",
+                part_of_speech: "noun",
+                definition: "Result of multiplication",
+            },
+            VocabEntry {
+                term: "algorithm",
+                part_of_speech: "noun",
+                definition: "Step-by-step procedure",
+            },
+            VocabEntry {
+                term: "fluent",
+                part_of_speech: "adjective",
+                definition: "Quick and accurate",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::SkipCount, goal_hops: 5, start_count: 0, step: 3 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::SkipCount,
+            goal_hops: 5,
+            start_count: 0,
+            step: 3,
+        }),
     },
     LessonPlan {
         id: "5MATH-02",
@@ -2063,13 +3091,38 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Count by 4s! Each crossing adds 4.",
         success: "You counted by 4s all the way to 20!",
         vocabulary: &[
-            VocabEntry { term: "dividend", part_of_speech: "noun", definition: "Number being divided" },
-            VocabEntry { term: "divisor", part_of_speech: "noun", definition: "Number we divide by" },
-            VocabEntry { term: "quotient", part_of_speech: "noun", definition: "Answer to division problem" },
-            VocabEntry { term: "remainder", part_of_speech: "noun", definition: "Amount left after division" },
-            VocabEntry { term: "interpret", part_of_speech: "noun", definition: "Explain what something means" },
+            VocabEntry {
+                term: "dividend",
+                part_of_speech: "noun",
+                definition: "Number being divided",
+            },
+            VocabEntry {
+                term: "divisor",
+                part_of_speech: "noun",
+                definition: "Number we divide by",
+            },
+            VocabEntry {
+                term: "quotient",
+                part_of_speech: "noun",
+                definition: "Answer to division problem",
+            },
+            VocabEntry {
+                term: "remainder",
+                part_of_speech: "noun",
+                definition: "Amount left after division",
+            },
+            VocabEntry {
+                term: "interpret",
+                part_of_speech: "noun",
+                definition: "Explain what something means",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::SkipCount, goal_hops: 5, start_count: 0, step: 4 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::SkipCount,
+            goal_hops: 5,
+            start_count: 0,
+            step: 4,
+        }),
     },
     LessonPlan {
         id: "5MATH-03",
@@ -2079,10 +3132,17 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
         concept: "CCSS 5.NF.A.1: Add and subtract…",
         instruction: "Each crossing fills 1/5 of the fraction bar!",
         success: "5/5 = one whole! Lesson complete!",
-        vocabulary: &[
-            VocabEntry { term: "simplify", part_of_speech: "noun", definition: "Reduce fraction to lowest terms" },
-        ],
-        math: Some(MathLessonData { concept: MathConcept::Fractions, goal_hops: 5, start_count: 0, step: 1 }),
+        vocabulary: &[VocabEntry {
+            term: "simplify",
+            part_of_speech: "noun",
+            definition: "Reduce fraction to lowest terms",
+        }],
+        math: Some(MathLessonData {
+            concept: MathConcept::Fractions,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "5MATH-04",
@@ -2093,12 +3153,33 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Count by tenths! Each crossing adds 0.2.",
         success: "You counted by decimals up to 1.0!",
         vocabulary: &[
-            VocabEntry { term: "decimal", part_of_speech: "noun", definition: "Number with decimal point (0.5, 2.35)" },
-            VocabEntry { term: "tenths", part_of_speech: "noun", definition: "First place after decimal point (0.1)" },
-            VocabEntry { term: "hundredths", part_of_speech: "noun", definition: "Second place after decimal point (0.01)" },
-            VocabEntry { term: "thousandths", part_of_speech: "noun", definition: "Third place after decimal point (0.001)" },
+            VocabEntry {
+                term: "decimal",
+                part_of_speech: "noun",
+                definition: "Number with decimal point (0.5, 2.35)",
+            },
+            VocabEntry {
+                term: "tenths",
+                part_of_speech: "noun",
+                definition: "First place after decimal point (0.1)",
+            },
+            VocabEntry {
+                term: "hundredths",
+                part_of_speech: "noun",
+                definition: "Second place after decimal point (0.01)",
+            },
+            VocabEntry {
+                term: "thousandths",
+                part_of_speech: "noun",
+                definition: "Third place after decimal point (0.001)",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Decimals, goal_hops: 5, start_count: 0, step: 2 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Decimals,
+            goal_hops: 5,
+            start_count: 0,
+            step: 2,
+        }),
     },
     LessonPlan {
         id: "5MATH-05",
@@ -2109,10 +3190,23 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Compare them: which is BIG, which is small?",
         success: "Great comparing! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "convert", part_of_speech: "noun", definition: "Change from one unit to another" },
-            VocabEntry { term: "equivalence", part_of_speech: "noun", definition: "Equal value in different units" },
+            VocabEntry {
+                term: "convert",
+                part_of_speech: "noun",
+                definition: "Change from one unit to another",
+            },
+            VocabEntry {
+                term: "equivalence",
+                part_of_speech: "noun",
+                definition: "Equal value in different units",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::SizeComp, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::SizeComp,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "5MATH-06",
@@ -2122,10 +3216,17 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
         concept: "CCSS 5.MD.C.3: Understand volume…",
         instruction: "Watch the shapes as you hop across!",
         success: "Great shape spotting! Lesson complete!",
-        vocabulary: &[
-            VocabEntry { term: "volume", part_of_speech: "noun", definition: "Amount of space inside a 3D shape" },
-        ],
-        math: Some(MathLessonData { concept: MathConcept::Shapes, goal_hops: 5, start_count: 0, step: 1 }),
+        vocabulary: &[VocabEntry {
+            term: "volume",
+            part_of_speech: "noun",
+            definition: "Amount of space inside a 3D shape",
+        }],
+        math: Some(MathLessonData {
+            concept: MathConcept::Shapes,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "5MATH-07",
@@ -2135,10 +3236,17 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
         concept: "CCSS 5.G.A.1: Use a pair of perp…",
         instruction: "Group them! What do they have in common?",
         success: "Perfect sorting! Lesson complete!",
-        vocabulary: &[
-            VocabEntry { term: "origin", part_of_speech: "noun", definition: "Point (0, 0) where axes intersect" },
-        ],
-        math: Some(MathLessonData { concept: MathConcept::Sorting, goal_hops: 5, start_count: 0, step: 1 }),
+        vocabulary: &[VocabEntry {
+            term: "origin",
+            part_of_speech: "noun",
+            definition: "Point (0, 0) where axes intersect",
+        }],
+        math: Some(MathLessonData {
+            concept: MathConcept::Sorting,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "5MATH-08",
@@ -2149,12 +3257,33 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Group them! What do they have in common?",
         success: "Perfect sorting! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "data", part_of_speech: "noun", definition: "Information collected through observation or measurement" },
-            VocabEntry { term: "scale", part_of_speech: "noun", definition: "Numbers on axes showing values" },
-            VocabEntry { term: "interval", part_of_speech: "noun", definition: "Space between numbers on scale" },
-            VocabEntry { term: "mode", part_of_speech: "noun", definition: "Most frequent data value" },
+            VocabEntry {
+                term: "data",
+                part_of_speech: "noun",
+                definition: "Information collected through observation or measurement",
+            },
+            VocabEntry {
+                term: "scale",
+                part_of_speech: "noun",
+                definition: "Numbers on axes showing values",
+            },
+            VocabEntry {
+                term: "interval",
+                part_of_speech: "noun",
+                definition: "Space between numbers on scale",
+            },
+            VocabEntry {
+                term: "mode",
+                part_of_speech: "noun",
+                definition: "Most frequent data value",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Sorting, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Sorting,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "5MATH-09",
@@ -2165,13 +3294,38 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Spot the repeating pattern in the lanes!",
         success: "You spotted the patterns! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "pattern", part_of_speech: "noun", definition: "Sequence that follows a rule" },
-            VocabEntry { term: "rule", part_of_speech: "noun", definition: "Description of how pattern grows" },
-            VocabEntry { term: "variable", part_of_speech: "noun", definition: "Letter representing unknown number" },
-            VocabEntry { term: "expression", part_of_speech: "noun", definition: "Mathematical phrase using numbers and operations" },
-            VocabEntry { term: "evaluate", part_of_speech: "noun", definition: "Find the value of expression" },
+            VocabEntry {
+                term: "pattern",
+                part_of_speech: "noun",
+                definition: "Sequence that follows a rule",
+            },
+            VocabEntry {
+                term: "rule",
+                part_of_speech: "noun",
+                definition: "Description of how pattern grows",
+            },
+            VocabEntry {
+                term: "variable",
+                part_of_speech: "noun",
+                definition: "Letter representing unknown number",
+            },
+            VocabEntry {
+                term: "expression",
+                part_of_speech: "noun",
+                definition: "Mathematical phrase using numbers and operations",
+            },
+            VocabEntry {
+                term: "evaluate",
+                part_of_speech: "noun",
+                definition: "Find the value of expression",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Patterns, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Patterns,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "5MATH-10",
@@ -2181,10 +3335,17 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
         concept: "CCSS 5.OA.A.1: Use operations an…",
         instruction: "Count by 3s! Each crossing adds 3.",
         success: "You counted by 3s all the way to 15!",
-        vocabulary: &[
-            VocabEntry { term: "operation", part_of_speech: "noun", definition: "Addition, subtraction, multiplication, division" },
-        ],
-        math: Some(MathLessonData { concept: MathConcept::SkipCount, goal_hops: 5, start_count: 0, step: 3 }),
+        vocabulary: &[VocabEntry {
+            term: "operation",
+            part_of_speech: "noun",
+            definition: "Addition, subtraction, multiplication, division",
+        }],
+        math: Some(MathLessonData {
+            concept: MathConcept::SkipCount,
+            goal_hops: 5,
+            start_count: 0,
+            step: 3,
+        }),
     },
     LessonPlan {
         id: "5MATH-11",
@@ -2195,10 +3356,23 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Group them! What do they have in common?",
         success: "Perfect sorting! Lesson complete!",
         vocabulary: &[
-            VocabEntry { term: "attribute", part_of_speech: "noun", definition: "Quality or characteristic of shape" },
-            VocabEntry { term: "symmetry", part_of_speech: "noun", definition: "One half matches the other when folded" },
+            VocabEntry {
+                term: "attribute",
+                part_of_speech: "noun",
+                definition: "Quality or characteristic of shape",
+            },
+            VocabEntry {
+                term: "symmetry",
+                part_of_speech: "noun",
+                definition: "One half matches the other when folded",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::Sorting, goal_hops: 5, start_count: 0, step: 1 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::Sorting,
+            goal_hops: 5,
+            start_count: 0,
+            step: 1,
+        }),
     },
     LessonPlan {
         id: "5MATH-12",
@@ -2209,11 +3383,28 @@ pub const G5_MATH_LESSONS: &[LessonPlan] = &[
         instruction: "Count by 3s! Each crossing adds 3.",
         success: "You counted by 3s all the way to 15!",
         vocabulary: &[
-            VocabEntry { term: "strategy", part_of_speech: "noun", definition: "Plan for solving problem" },
-            VocabEntry { term: "justify", part_of_speech: "noun", definition: "Explain why solution is correct" },
-            VocabEntry { term: "context", part_of_speech: "noun", definition: "Real-world situation in problem" },
+            VocabEntry {
+                term: "strategy",
+                part_of_speech: "noun",
+                definition: "Plan for solving problem",
+            },
+            VocabEntry {
+                term: "justify",
+                part_of_speech: "noun",
+                definition: "Explain why solution is correct",
+            },
+            VocabEntry {
+                term: "context",
+                part_of_speech: "noun",
+                definition: "Real-world situation in problem",
+            },
         ],
-        math: Some(MathLessonData { concept: MathConcept::SkipCount, goal_hops: 5, start_count: 0, step: 3 }),
+        math: Some(MathLessonData {
+            concept: MathConcept::SkipCount,
+            goal_hops: 5,
+            start_count: 0,
+            step: 3,
+        }),
     },
 ];
 
@@ -2227,11 +3418,31 @@ pub const G5_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "metaphor", part_of_speech: "adjective", definition: "Describing something as if it were something else" },
-            VocabEntry { term: "symbolism", part_of_speech: "noun", definition: "When something represents a bigger idea" },
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on evidence and reasoning" },
-            VocabEntry { term: "claim", part_of_speech: "noun", definition: "A statement that explains what you think or believe about a text" },
-            VocabEntry { term: "context", part_of_speech: "noun", definition: "The words, events, or facts around an idea that help explain it" },
+            VocabEntry {
+                term: "metaphor",
+                part_of_speech: "adjective",
+                definition: "Describing something as if it were something else",
+            },
+            VocabEntry {
+                term: "symbolism",
+                part_of_speech: "noun",
+                definition: "When something represents a bigger idea",
+            },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on evidence and reasoning",
+            },
+            VocabEntry {
+                term: "claim",
+                part_of_speech: "noun",
+                definition: "A statement that explains what you think or believe about a text",
+            },
+            VocabEntry {
+                term: "context",
+                part_of_speech: "noun",
+                definition: "The words, events, or facts around an idea that help explain it",
+            },
         ],
         math: None,
     },
@@ -2244,11 +3455,31 @@ pub const G5_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "root", part_of_speech: "noun", definition: "Core part of word carrying main meaning" },
-            VocabEntry { term: "morphology", part_of_speech: "noun", definition: "Study of word structure and formation" },
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on evidence and reasoning" },
-            VocabEntry { term: "claim", part_of_speech: "noun", definition: "A statement that explains what you think or believe about a text" },
-            VocabEntry { term: "context", part_of_speech: "noun", definition: "The words, events, or facts around an idea that help explain it" },
+            VocabEntry {
+                term: "root",
+                part_of_speech: "noun",
+                definition: "Core part of word carrying main meaning",
+            },
+            VocabEntry {
+                term: "morphology",
+                part_of_speech: "noun",
+                definition: "Study of word structure and formation",
+            },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on evidence and reasoning",
+            },
+            VocabEntry {
+                term: "claim",
+                part_of_speech: "noun",
+                definition: "A statement that explains what you think or believe about a text",
+            },
+            VocabEntry {
+                term: "context",
+                part_of_speech: "noun",
+                definition: "The words, events, or facts around an idea that help explain it",
+            },
         ],
         math: None,
     },
@@ -2261,12 +3492,36 @@ pub const G5_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "plot", part_of_speech: "noun", definition: "Sequence of events in story" },
-            VocabEntry { term: "subplot", part_of_speech: "noun", definition: "Secondary story within main plot" },
-            VocabEntry { term: "climax", part_of_speech: "noun", definition: "Most exciting or important moment in story" },
-            VocabEntry { term: "resolution", part_of_speech: "noun", definition: "How story's problems are solved" },
-            VocabEntry { term: "conflict", part_of_speech: "noun", definition: "Problem or challenge character faces" },
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on evidence and reasoning" },
+            VocabEntry {
+                term: "plot",
+                part_of_speech: "noun",
+                definition: "Sequence of events in story",
+            },
+            VocabEntry {
+                term: "subplot",
+                part_of_speech: "noun",
+                definition: "Secondary story within main plot",
+            },
+            VocabEntry {
+                term: "climax",
+                part_of_speech: "noun",
+                definition: "Most exciting or important moment in story",
+            },
+            VocabEntry {
+                term: "resolution",
+                part_of_speech: "noun",
+                definition: "How story's problems are solved",
+            },
+            VocabEntry {
+                term: "conflict",
+                part_of_speech: "noun",
+                definition: "Problem or challenge character faces",
+            },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on evidence and reasoning",
+            },
         ],
         math: None,
     },
@@ -2279,12 +3534,36 @@ pub const G5_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "informative", part_of_speech: "noun", definition: "Writing that explains or teaches" },
-            VocabEntry { term: "category", part_of_speech: "noun", definition: "Group of related ideas or facts" },
-            VocabEntry { term: "evidence", part_of_speech: "noun", definition: "Facts, examples, or details supporting ideas" },
-            VocabEntry { term: "transition", part_of_speech: "noun", definition: "Words connecting ideas (furthermore, in addition)" },
-            VocabEntry { term: "synthesis", part_of_speech: "noun", definition: "Combining information from multiple sources" },
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on evidence and reasoning" },
+            VocabEntry {
+                term: "informative",
+                part_of_speech: "noun",
+                definition: "Writing that explains or teaches",
+            },
+            VocabEntry {
+                term: "category",
+                part_of_speech: "noun",
+                definition: "Group of related ideas or facts",
+            },
+            VocabEntry {
+                term: "evidence",
+                part_of_speech: "noun",
+                definition: "Facts, examples, or details supporting ideas",
+            },
+            VocabEntry {
+                term: "transition",
+                part_of_speech: "noun",
+                definition: "Words connecting ideas (furthermore, in addition)",
+            },
+            VocabEntry {
+                term: "synthesis",
+                part_of_speech: "noun",
+                definition: "Combining information from multiple sources",
+            },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on evidence and reasoning",
+            },
         ],
         math: None,
     },
@@ -2297,12 +3576,36 @@ pub const G5_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "claim", part_of_speech: "noun", definition: "Statement of opinion or position" },
-            VocabEntry { term: "evidence", part_of_speech: "noun", definition: "Facts and examples supporting claim" },
-            VocabEntry { term: "persuasive", part_of_speech: "noun", definition: "Intended to convince or influence" },
-            VocabEntry { term: "logical", part_of_speech: "noun", definition: "Based on reason and evidence" },
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on evidence and reasoning" },
-            VocabEntry { term: "context", part_of_speech: "noun", definition: "The words, events, or facts around an idea that help explain it" },
+            VocabEntry {
+                term: "claim",
+                part_of_speech: "noun",
+                definition: "Statement of opinion or position",
+            },
+            VocabEntry {
+                term: "evidence",
+                part_of_speech: "noun",
+                definition: "Facts and examples supporting claim",
+            },
+            VocabEntry {
+                term: "persuasive",
+                part_of_speech: "noun",
+                definition: "Intended to convince or influence",
+            },
+            VocabEntry {
+                term: "logical",
+                part_of_speech: "noun",
+                definition: "Based on reason and evidence",
+            },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on evidence and reasoning",
+            },
+            VocabEntry {
+                term: "context",
+                part_of_speech: "noun",
+                definition: "The words, events, or facts around an idea that help explain it",
+            },
         ],
         math: None,
     },
@@ -2315,10 +3618,26 @@ pub const G5_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "varied", part_of_speech: "noun", definition: "Different or diverse" },
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on evidence and reasoning" },
-            VocabEntry { term: "claim", part_of_speech: "noun", definition: "A statement that explains what you think or believe about a text" },
-            VocabEntry { term: "context", part_of_speech: "noun", definition: "The words, events, or facts around an idea that help explain it" },
+            VocabEntry {
+                term: "varied",
+                part_of_speech: "noun",
+                definition: "Different or diverse",
+            },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on evidence and reasoning",
+            },
+            VocabEntry {
+                term: "claim",
+                part_of_speech: "noun",
+                definition: "A statement that explains what you think or believe about a text",
+            },
+            VocabEntry {
+                term: "context",
+                part_of_speech: "noun",
+                definition: "The words, events, or facts around an idea that help explain it",
+            },
         ],
         math: None,
     },
@@ -2331,12 +3650,36 @@ pub const G5_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "fluency", part_of_speech: "noun", definition: "Smooth, quick, expressive reading" },
-            VocabEntry { term: "prosody", part_of_speech: "noun", definition: "Expression, intonation, pacing in reading" },
-            VocabEntry { term: "pacing", part_of_speech: "noun", definition: "Speed at which text is read" },
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on evidence and reasoning" },
-            VocabEntry { term: "claim", part_of_speech: "noun", definition: "A statement that explains what you think or believe about a text" },
-            VocabEntry { term: "context", part_of_speech: "noun", definition: "The words, events, or facts around an idea that help explain it" },
+            VocabEntry {
+                term: "fluency",
+                part_of_speech: "noun",
+                definition: "Smooth, quick, expressive reading",
+            },
+            VocabEntry {
+                term: "prosody",
+                part_of_speech: "noun",
+                definition: "Expression, intonation, pacing in reading",
+            },
+            VocabEntry {
+                term: "pacing",
+                part_of_speech: "noun",
+                definition: "Speed at which text is read",
+            },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on evidence and reasoning",
+            },
+            VocabEntry {
+                term: "claim",
+                part_of_speech: "noun",
+                definition: "A statement that explains what you think or believe about a text",
+            },
+            VocabEntry {
+                term: "context",
+                part_of_speech: "noun",
+                definition: "The words, events, or facts around an idea that help explain it",
+            },
         ],
         math: None,
     },
@@ -2349,12 +3692,36 @@ pub const G5_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "synonym", part_of_speech: "noun", definition: "Word with same or similar meaning" },
-            VocabEntry { term: "antonym", part_of_speech: "noun", definition: "Word with opposite meaning" },
-            VocabEntry { term: "nuance", part_of_speech: "noun", definition: "Subtle difference in meaning" },
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on evidence and reasoning" },
-            VocabEntry { term: "claim", part_of_speech: "noun", definition: "A statement that explains what you think or believe about a text" },
-            VocabEntry { term: "context", part_of_speech: "noun", definition: "The words, events, or facts around an idea that help explain it" },
+            VocabEntry {
+                term: "synonym",
+                part_of_speech: "noun",
+                definition: "Word with same or similar meaning",
+            },
+            VocabEntry {
+                term: "antonym",
+                part_of_speech: "noun",
+                definition: "Word with opposite meaning",
+            },
+            VocabEntry {
+                term: "nuance",
+                part_of_speech: "noun",
+                definition: "Subtle difference in meaning",
+            },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on evidence and reasoning",
+            },
+            VocabEntry {
+                term: "claim",
+                part_of_speech: "noun",
+                definition: "A statement that explains what you think or believe about a text",
+            },
+            VocabEntry {
+                term: "context",
+                part_of_speech: "noun",
+                definition: "The words, events, or facts around an idea that help explain it",
+            },
         ],
         math: None,
     },
@@ -2367,12 +3734,36 @@ pub const G5_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "evidence", part_of_speech: "noun", definition: "Facts and examples supporting ideas" },
-            VocabEntry { term: "relevant", part_of_speech: "noun", definition: "Related to topic being discussed" },
-            VocabEntry { term: "clarify", part_of_speech: "noun", definition: "Make clear or easier to understand" },
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on evidence and reasoning" },
-            VocabEntry { term: "claim", part_of_speech: "noun", definition: "A statement that explains what you think or believe about a text" },
-            VocabEntry { term: "context", part_of_speech: "noun", definition: "The words, events, or facts around an idea that help explain it" },
+            VocabEntry {
+                term: "evidence",
+                part_of_speech: "noun",
+                definition: "Facts and examples supporting ideas",
+            },
+            VocabEntry {
+                term: "relevant",
+                part_of_speech: "noun",
+                definition: "Related to topic being discussed",
+            },
+            VocabEntry {
+                term: "clarify",
+                part_of_speech: "noun",
+                definition: "Make clear or easier to understand",
+            },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on evidence and reasoning",
+            },
+            VocabEntry {
+                term: "claim",
+                part_of_speech: "noun",
+                definition: "A statement that explains what you think or believe about a text",
+            },
+            VocabEntry {
+                term: "context",
+                part_of_speech: "noun",
+                definition: "The words, events, or facts around an idea that help explain it",
+            },
         ],
         math: None,
     },
@@ -2385,12 +3776,36 @@ pub const G5_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "research", part_of_speech: "adjective", definition: "Careful inquiry using multiple sources" },
-            VocabEntry { term: "synthesize", part_of_speech: "noun", definition: "Combine information from multiple sources" },
-            VocabEntry { term: "citation", part_of_speech: "noun", definition: "Credit given to source" },
-            VocabEntry { term: "credible", part_of_speech: "noun", definition: "Trustworthy and reliable" },
-            VocabEntry { term: "bias", part_of_speech: "noun", definition: "Favoring one perspective unfairly" },
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on evidence and reasoning" },
+            VocabEntry {
+                term: "research",
+                part_of_speech: "adjective",
+                definition: "Careful inquiry using multiple sources",
+            },
+            VocabEntry {
+                term: "synthesize",
+                part_of_speech: "noun",
+                definition: "Combine information from multiple sources",
+            },
+            VocabEntry {
+                term: "citation",
+                part_of_speech: "noun",
+                definition: "Credit given to source",
+            },
+            VocabEntry {
+                term: "credible",
+                part_of_speech: "noun",
+                definition: "Trustworthy and reliable",
+            },
+            VocabEntry {
+                term: "bias",
+                part_of_speech: "noun",
+                definition: "Favoring one perspective unfairly",
+            },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on evidence and reasoning",
+            },
         ],
         math: None,
     },
@@ -2403,12 +3818,36 @@ pub const G5_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "theme", part_of_speech: "noun", definition: "Central message or idea of work" },
-            VocabEntry { term: "craft", part_of_speech: "noun", definition: "Author's techniques and choices" },
-            VocabEntry { term: "structure", part_of_speech: "noun", definition: "How story is organized and presented" },
-            VocabEntry { term: "symbolism", part_of_speech: "noun", definition: "When something represents bigger idea" },
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on evidence and reasoning" },
-            VocabEntry { term: "claim", part_of_speech: "noun", definition: "A statement that explains what you think or believe about a text" },
+            VocabEntry {
+                term: "theme",
+                part_of_speech: "noun",
+                definition: "Central message or idea of work",
+            },
+            VocabEntry {
+                term: "craft",
+                part_of_speech: "noun",
+                definition: "Author's techniques and choices",
+            },
+            VocabEntry {
+                term: "structure",
+                part_of_speech: "noun",
+                definition: "How story is organized and presented",
+            },
+            VocabEntry {
+                term: "symbolism",
+                part_of_speech: "noun",
+                definition: "When something represents bigger idea",
+            },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on evidence and reasoning",
+            },
+            VocabEntry {
+                term: "claim",
+                part_of_speech: "noun",
+                definition: "A statement that explains what you think or believe about a text",
+            },
         ],
         math: None,
     },
@@ -2421,13 +3860,32 @@ pub const G5_LIT_LESSONS: &[LessonPlan] = &[
         instruction: "Spell the word from the lesson.",
         success: "Great spelling!",
         vocabulary: &[
-            VocabEntry { term: "perspective", part_of_speech: "noun", definition: "Individual viewpoint or opinion" },
-            VocabEntry { term: "reflection", part_of_speech: "noun", definition: "Thinking deeply about reading and learning" },
-            VocabEntry { term: "inference", part_of_speech: "noun", definition: "A conclusion based on evidence and reasoning" },
-            VocabEntry { term: "claim", part_of_speech: "noun", definition: "A statement that explains what you think or believe about a text" },
-            VocabEntry { term: "context", part_of_speech: "noun", definition: "The words, events, or facts around an idea that help explain it" },
+            VocabEntry {
+                term: "perspective",
+                part_of_speech: "noun",
+                definition: "Individual viewpoint or opinion",
+            },
+            VocabEntry {
+                term: "reflection",
+                part_of_speech: "noun",
+                definition: "Thinking deeply about reading and learning",
+            },
+            VocabEntry {
+                term: "inference",
+                part_of_speech: "noun",
+                definition: "A conclusion based on evidence and reasoning",
+            },
+            VocabEntry {
+                term: "claim",
+                part_of_speech: "noun",
+                definition: "A statement that explains what you think or believe about a text",
+            },
+            VocabEntry {
+                term: "context",
+                part_of_speech: "noun",
+                definition: "The words, events, or facts around an idea that help explain it",
+            },
         ],
         math: None,
     },
 ];
-

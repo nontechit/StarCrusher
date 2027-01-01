@@ -42,13 +42,13 @@ impl Grade {
     /// Index position (0 = Preschool, 6 = Fifth).
     pub fn index(&self) -> usize {
         match self {
-            Grade::Preschool    => 0,
+            Grade::Preschool => 0,
             Grade::Kindergarten => 1,
-            Grade::FirstGrade   => 2,
-            Grade::SecondGrade  => 3,
-            Grade::ThirdGrade   => 4,
-            Grade::FourthGrade  => 5,
-            Grade::FifthGrade   => 6,
+            Grade::FirstGrade => 2,
+            Grade::SecondGrade => 3,
+            Grade::ThirdGrade => 4,
+            Grade::FourthGrade => 5,
+            Grade::FifthGrade => 6,
         }
     }
 

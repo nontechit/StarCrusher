@@ -19,6 +19,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
 
 const CORPUS = process.argv[2] || "D:\\lesson-plans";
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "src", "lesson_plans_gen.rs");
@@ -375,3 +376,9 @@ use crate::levels::Grade;
 
 fs.writeFileSync(OUT, header + body, "utf8");
 console.log(`wrote ${OUT}`);
+
+// Keep the generated file rustfmt-clean so `cargo fmt --check` passes in CI.
+const fmt = spawnSync("rustfmt", ["--edition", "2021", OUT], { stdio: "inherit" });
+if (fmt.status !== 0) {
+  console.warn("rustfmt was not run on the generated file; run `cargo fmt` before committing.");
+}

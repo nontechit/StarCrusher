@@ -52,11 +52,11 @@ pub enum AcademySubject {
 /// compatible — new variants must use new discriminants.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AcademyGame {
-    MeteorCatch   = 0,
-    NumberRain    = 1,
+    MeteorCatch = 0,
+    NumberRain = 1,
     PlasmaBreaker = 2,
-    FrogLane      = 3,
-    ReadingSnake  = 4,
+    FrogLane = 3,
+    ReadingSnake = 4,
 }
 
 impl AcademyGame {
@@ -76,31 +76,30 @@ impl AcademyGame {
 
     pub fn subject(self) -> AcademySubject {
         match self {
-            Self::MeteorCatch
-            | Self::NumberRain
-            | Self::PlasmaBreaker
-            | Self::FrogLane => AcademySubject::Math,
+            Self::MeteorCatch | Self::NumberRain | Self::PlasmaBreaker | Self::FrogLane => {
+                AcademySubject::Math
+            }
             Self::ReadingSnake => AcademySubject::Reading,
         }
     }
 
     pub fn display_name(self) -> &'static str {
         match self {
-            Self::MeteorCatch   => "Meteor Catch",
-            Self::NumberRain    => "Number Rain",
+            Self::MeteorCatch => "Meteor Catch",
+            Self::NumberRain => "Number Rain",
             Self::PlasmaBreaker => "Plasma Breaker",
-            Self::FrogLane      => "Frog Lane",
-            Self::ReadingSnake  => "Reading Snake",
+            Self::FrogLane => "Frog Lane",
+            Self::ReadingSnake => "Reading Snake",
         }
     }
 
     pub fn tagline(self) -> &'static str {
         match self {
-            Self::MeteorCatch   => "Shield the right answer",
-            Self::NumberRain    => "Tap before it lands",
+            Self::MeteorCatch => "Shield the right answer",
+            Self::NumberRain => "Tap before it lands",
             Self::PlasmaBreaker => "Break the right blocks",
-            Self::FrogLane      => "Hop, count, and dodge!",
-            Self::ReadingSnake  => "Spell the lesson word",
+            Self::FrogLane => "Hop, count, and dodge!",
+            Self::ReadingSnake => "Spell the lesson word",
         }
     }
 }

@@ -8,8 +8,8 @@ mod levels;
 mod math_pong;
 mod meteor_catch;
 mod number_rain;
-mod plasma_breaker;
 mod overlay;
+mod plasma_breaker;
 mod platform;
 mod player;
 mod progress;
@@ -25,14 +25,14 @@ use enemy::{question_uses_visual_count, EnemyGrid, Explosion};
 use frog_lane::{FrogLane, FrogLaneAction};
 use hub::HubAction;
 use levels::Grade;
-use progress::{AcademyGame, PlayerProgress};
 use macroquad::prelude::*;
 use math_pong::{MathPong, MathPongAction};
 use meteor_catch::{MeteorCatch, MeteorCatchAction};
 use number_rain::{NumberRain, NumberRainAction};
-use plasma_breaker::{PlasmaBreaker, PlasmaAction};
+use plasma_breaker::{PlasmaAction, PlasmaBreaker};
 use platform::{ActivePlatformBridge, GameEvent, GameOverReason, LifeLossReason, PlatformBridge};
 use player::{Bullet, EnemyBullet, Player};
+use progress::{AcademyGame, PlayerProgress};
 use question::{generate_question, Question};
 use reading_snake::{custom_words_from_input, ReadingSnake, ReadingSnakeAction};
 use route::StartupRoute;
@@ -214,7 +214,13 @@ impl Game {
                     };
                     #[cfg(not(target_arch = "wasm32"))]
                     let default_mode = GameMode::Title;
-                    (default_mode, TitleMenuPage::Main, false, AdventureStep::MathInvaders1, 0)
+                    (
+                        default_mode,
+                        TitleMenuPage::Main,
+                        false,
+                        AdventureStep::MathInvaders1,
+                        0,
+                    )
                 }
             };
 
@@ -317,10 +323,10 @@ impl Game {
             GameMode::StarAcademyHub => self.update_hub(),
             GameMode::StarAcademyGradePicker => self.update_grade_picker(),
             GameMode::GradeUpCeremony => self.update_grade_up_ceremony(),
-            GameMode::MeteorCatch    => self.update_meteor_catch(),
-            GameMode::NumberRain     => self.update_number_rain(),
-            GameMode::PlasmaBreaker  => self.update_plasma_breaker(),
-            GameMode::FrogLane       => self.update_frog_lane(),
+            GameMode::MeteorCatch => self.update_meteor_catch(),
+            GameMode::NumberRain => self.update_number_rain(),
+            GameMode::PlasmaBreaker => self.update_plasma_breaker(),
+            GameMode::FrogLane => self.update_frog_lane(),
             GameMode::Title => {
                 let menu_len = TitleMenuOption::menu_len(self.title_menu_page);
                 // On portrait mobile the HTML overlay buttons dispatch keyboard
@@ -1137,10 +1143,10 @@ impl Game {
                 hub::draw(&self.progress);
                 hub::draw_grade_ceremony(self.progress.grade());
             }
-            GameMode::MeteorCatch   => self.meteor_catch.draw(),
-            GameMode::NumberRain    => self.number_rain.draw(),
+            GameMode::MeteorCatch => self.meteor_catch.draw(),
+            GameMode::NumberRain => self.number_rain.draw(),
             GameMode::PlasmaBreaker => self.plasma_breaker.draw(),
-            GameMode::FrogLane      => self.frog_lane.draw(),
+            GameMode::FrogLane => self.frog_lane.draw(),
             GameMode::Title => ui::draw_title_screen(
                 self.title_menu_page == TitleMenuPage::MiniGames,
                 self.title_selection,

@@ -53,42 +53,62 @@ const HOME_W: f32 = 110.0;
 const HOME_H: f32 = 56.0;
 
 // Colors — GW blue & gold palette (see theme.rs).
-const C_BG_TOP: Color    = theme::BG_TOP;
-const C_BG_BOT: Color    = theme::BG_BOTTOM;
+const C_BG_TOP: Color = theme::BG_TOP;
+const C_BG_BOT: Color = theme::BG_BOTTOM;
 const C_HEADER_BG: Color = theme::PANEL;
-const C_LABEL: Color     = theme::LABEL;
-const C_QUESTION: Color  = theme::QUESTION;
-const C_HOME_BG: Color   = theme::BUTTON;
-const C_METEOR: Color    = theme::ROYAL;
+const C_LABEL: Color = theme::LABEL;
+const C_QUESTION: Color = theme::QUESTION;
+const C_HOME_BG: Color = theme::BUTTON;
+const C_METEOR: Color = theme::ROYAL;
 const C_METEOR_GLOW: Color = theme::ROYAL_GLOW;
 const C_SHIELD_GLOW: Color = theme::GOLD_GLOW;
-const C_OK: Color        = theme::CORRECT;
-const C_BAD: Color       = theme::WRONG;
+const C_OK: Color = theme::CORRECT;
+const C_BAD: Color = theme::WRONG;
 
 // Special bonus meteor — bright gold, visually distinct from royal-blue meteors.
-const C_SPECIAL: Color      = Color { r: 1.0, g: 0.88, b: 0.38, a: 1.0 };
-const C_SPECIAL_GLOW: Color = Color { r: 1.0, g: 0.92, b: 0.55, a: 0.55 };
+const C_SPECIAL: Color = Color {
+    r: 1.0,
+    g: 0.88,
+    b: 0.38,
+    a: 1.0,
+};
+const C_SPECIAL_GLOW: Color = Color {
+    r: 1.0,
+    g: 0.92,
+    b: 0.55,
+    a: 0.55,
+};
 // Bonus level (coin collection).
-const C_COIN: Color      = Color { r: 1.0, g: 0.82, b: 0.22, a: 1.0 };
-const C_COIN_GLOW: Color = Color { r: 1.0, g: 0.88, b: 0.40, a: 0.40 };
+const C_COIN: Color = Color {
+    r: 1.0,
+    g: 0.82,
+    b: 0.22,
+    a: 1.0,
+};
+const C_COIN_GLOW: Color = Color {
+    r: 1.0,
+    g: 0.88,
+    b: 0.40,
+    a: 0.40,
+};
 
 // Bonus level tunables.
-const BONUS_DURATION: f64 = 16.0;     // seconds of coin collecting
+const BONUS_DURATION: f64 = 16.0; // seconds of coin collecting
 const COIN_R: f32 = 26.0;
-const COIN_SPAWN_GAP: f32 = 0.42;     // seconds between coin spawns
-const COIN_BASE_SPEED: f32 = 3.0;     // px/frame
+const COIN_SPAWN_GAP: f32 = 0.42; // seconds between coin spawns
+const COIN_BASE_SPEED: f32 = 3.0; // px/frame
 
 /// Per-grade falling-meteor count range for a wave (1 correct + distractors).
 /// Harder grades get more simultaneous drops.
 fn wave_size_range(grade: Grade) -> (usize, usize) {
     match grade {
-        Grade::Preschool    => (3, 4),
+        Grade::Preschool => (3, 4),
         Grade::Kindergarten => (3, 5),
-        Grade::FirstGrade   => (4, 5),
-        Grade::SecondGrade  => (4, 6),
-        Grade::ThirdGrade   => (5, 6),
-        Grade::FourthGrade  => (5, 7),
-        Grade::FifthGrade   => (6, 8),
+        Grade::FirstGrade => (4, 5),
+        Grade::SecondGrade => (4, 6),
+        Grade::ThirdGrade => (5, 6),
+        Grade::FourthGrade => (5, 7),
+        Grade::FifthGrade => (6, 8),
     }
 }
 
@@ -98,7 +118,9 @@ pub enum MeteorCatchAction {
     None,
     ExitToHub,
     /// Round complete — main loop should award stars and return to hub.
-    Completed { stars: u8 },
+    Completed {
+        stars: u8,
+    },
 }
 
 // ── Meteor data ───────────────────────────────────────────────────────────────
@@ -255,9 +277,10 @@ impl MeteorCatch {
         let max_x = SW - METEOR_R - 30.0;
         for _ in 0..8 {
             let x = random::f32_range(min_x, max_x);
-            let collides = self.meteors.iter().any(|m| {
-                m.y < METEOR_R * 3.0 && (m.x - x).abs() < METEOR_R * 2.2
-            });
+            let collides = self
+                .meteors
+                .iter()
+                .any(|m| m.y < METEOR_R * 3.0 && (m.x - x).abs() < METEOR_R * 2.2);
             if !collides {
                 return x;
             }
@@ -370,9 +393,7 @@ impl MeteorCatch {
             // within shield horizontal span.
             let m_bottom = m.y + METEOR_R;
             if m_bottom >= shield_top && m.y <= SHIELD_Y + SHIELD_H {
-                if m.x >= shield_left - METEOR_R * 0.6
-                    && m.x <= shield_right + METEOR_R * 0.6
-                {
+                if m.x >= shield_left - METEOR_R * 0.6 && m.x <= shield_right + METEOR_R * 0.6 {
                     m.state = MeteorState::Hit;
                     m.flash_until = get_time() + 0.25;
                     continue;
@@ -412,17 +433,17 @@ impl MeteorCatch {
             }
             // Tally the outcome and drop the meteor.
             match (m.state, m.is_correct) {
-                (MeteorState::Hit, true)            => correct_caught += 1,
-                (MeteorState::Hit, false)           => life_losses += 1,
-                (MeteorState::Missed, true)         => life_losses += 1,
-                (MeteorState::Missed, false)        => {} // harmless miss
-                (MeteorState::Falling, _)           => unreachable!(),
+                (MeteorState::Hit, true) => correct_caught += 1,
+                (MeteorState::Hit, false) => life_losses += 1,
+                (MeteorState::Missed, true) => life_losses += 1,
+                (MeteorState::Missed, false) => {} // harmless miss
+                (MeteorState::Falling, _) => unreachable!(),
             }
             false
         });
 
         self.correct_count = self.correct_count.saturating_add(correct_caught);
-        self.wrong_count   = self.wrong_count.saturating_add(life_losses);
+        self.wrong_count = self.wrong_count.saturating_add(life_losses);
 
         if catch_special {
             self.enter_bonus();
@@ -458,7 +479,9 @@ impl MeteorCatch {
         let tap = screen::primary_tap_position().is_some();
         let key = is_key_pressed(KeyCode::Enter) || is_key_pressed(KeyCode::Space);
         if tap || key {
-            return MeteorCatchAction::Completed { stars: self.compute_stars() };
+            return MeteorCatchAction::Completed {
+                stars: self.compute_stars(),
+            };
         }
         MeteorCatchAction::None
     }
@@ -569,7 +592,17 @@ impl MeteorCatch {
         for i in 0..70 {
             let x = ((i * 73 + 19) % SW as i32) as f32;
             let y = ((i * 41 + 37) % (SH as i32 - 40)) as f32;
-            draw_circle(x, y, 1.4, Color { r: 1.0, g: 1.0, b: 1.0, a: 0.45 });
+            draw_circle(
+                x,
+                y,
+                1.4,
+                Color {
+                    r: 1.0,
+                    g: 1.0,
+                    b: 1.0,
+                    a: 0.45,
+                },
+            );
         }
     }
 
@@ -585,7 +618,11 @@ impl MeteorCatch {
             q,
             CX - m.width / 2.0,
             166.0,
-            TextParams { font_size: qs, color: C_QUESTION, ..Default::default() },
+            TextParams {
+                font_size: qs,
+                color: C_QUESTION,
+                ..Default::default()
+            },
         );
 
         // Score (top-right)
@@ -595,7 +632,11 @@ impl MeteorCatch {
             &score_label,
             SW - 30.0 - sm.width,
             72.0,
-            TextParams { font_size: 28, color: C_LABEL, ..Default::default() },
+            TextParams {
+                font_size: 28,
+                color: C_LABEL,
+                ..Default::default()
+            },
         );
     }
 
@@ -606,19 +647,48 @@ impl MeteorCatch {
             let pulse = 0.5 + 0.5 * (get_time() as f32 * 6.0).sin();
             draw_circle(m.x, m.y, METEOR_R + 10.0 + pulse * 7.0, C_SPECIAL_GLOW);
             draw_circle(m.x, m.y, METEOR_R, C_SPECIAL);
-            draw_circle_lines(m.x, m.y, METEOR_R, 3.5, Color { r: 1.0, g: 1.0, b: 0.85, a: 0.95 });
+            draw_circle_lines(
+                m.x,
+                m.y,
+                METEOR_R,
+                3.5,
+                Color {
+                    r: 1.0,
+                    g: 1.0,
+                    b: 0.85,
+                    a: 0.95,
+                },
+            );
             // Bright center shine for a "treasure" sparkle.
-            draw_circle(m.x - METEOR_R * 0.22, m.y - METEOR_R * 0.22, METEOR_R * 0.30,
-                Color { r: 1.0, g: 1.0, b: 0.95, a: 0.7 });
+            draw_circle(
+                m.x - METEOR_R * 0.22,
+                m.y - METEOR_R * 0.22,
+                METEOR_R * 0.30,
+                Color {
+                    r: 1.0,
+                    g: 1.0,
+                    b: 0.95,
+                    a: 0.7,
+                },
+            );
             draw_circle(m.x, m.y, METEOR_R * 0.16, WHITE);
             return;
         }
 
         let (fill, glow, ring) = match m.state {
             MeteorState::Hit if m.is_correct => (C_OK, Color { a: 0.35, ..C_OK }, WHITE),
-            MeteorState::Hit                 => (C_BAD, Color { a: 0.35, ..C_BAD }, WHITE),
+            MeteorState::Hit => (C_BAD, Color { a: 0.35, ..C_BAD }, WHITE),
             MeteorState::Missed if m.is_correct => (C_BAD, Color { a: 0.30, ..C_BAD }, C_BAD),
-            _ => (C_METEOR, C_METEOR_GLOW, Color { r: 1.0, g: 0.85, b: 0.6, a: 0.8 }),
+            _ => (
+                C_METEOR,
+                C_METEOR_GLOW,
+                Color {
+                    r: 1.0,
+                    g: 0.85,
+                    b: 0.6,
+                    a: 0.8,
+                },
+            ),
         };
 
         // Glow
@@ -638,7 +708,11 @@ impl MeteorCatch {
             &text,
             m.x - tm.width / 2.0,
             m.y + tm.offset_y / 2.0,
-            TextParams { font_size: size, color: WHITE, ..Default::default() },
+            TextParams {
+                font_size: size,
+                color: WHITE,
+                ..Default::default()
+            },
         );
     }
 
@@ -648,11 +722,30 @@ impl MeteorCatch {
         let accent = theme::GOLD;
 
         // Glow halo
-        filled_pill(x - 4.0, y - 4.0, SHIELD_W + 8.0, SHIELD_H + 8.0, (SHIELD_H + 8.0) / 2.0, C_SHIELD_GLOW);
+        filled_pill(
+            x - 4.0,
+            y - 4.0,
+            SHIELD_W + 8.0,
+            SHIELD_H + 8.0,
+            (SHIELD_H + 8.0) / 2.0,
+            C_SHIELD_GLOW,
+        );
         // Body
         filled_pill(x, y, SHIELD_W, SHIELD_H, SHIELD_H / 2.0, accent);
         // Highlight stripe
-        filled_pill(x + 8.0, y + 4.0, SHIELD_W - 16.0, 6.0, 3.0, Color { r: 1.0, g: 1.0, b: 1.0, a: 0.35 });
+        filled_pill(
+            x + 8.0,
+            y + 4.0,
+            SHIELD_W - 16.0,
+            6.0,
+            3.0,
+            Color {
+                r: 1.0,
+                g: 1.0,
+                b: 1.0,
+                a: 0.35,
+            },
+        );
 
         // Hint label below shield on first round, before any catches
         if self.correct_count == 0 && self.wrong_count == 0 && self.meteors.is_empty() {
@@ -662,7 +755,11 @@ impl MeteorCatch {
                 hint,
                 CX - m.width / 2.0,
                 SHIELD_Y + 50.0,
-                TextParams { font_size: 22, color: C_LABEL, ..Default::default() },
+                TextParams {
+                    font_size: 22,
+                    color: C_LABEL,
+                    ..Default::default()
+                },
             );
         }
     }
@@ -677,7 +774,11 @@ impl MeteorCatch {
             title,
             CX - tm.width / 2.0,
             150.0,
-            TextParams { font_size: 42, color: C_SPECIAL, ..Default::default() },
+            TextParams {
+                font_size: 42,
+                color: C_SPECIAL,
+                ..Default::default()
+            },
         );
         self.draw_wrapped(self.bonus_riddle, 192.0, 24, SW - 80.0, C_QUESTION);
 
@@ -685,14 +786,34 @@ impl MeteorCatch {
         for c in &self.bonus_coins {
             draw_circle(c.x, c.y, COIN_R + 6.0, C_COIN_GLOW);
             draw_circle(c.x, c.y, COIN_R, C_COIN);
-            draw_circle_lines(c.x, c.y, COIN_R, 2.5, Color { r: 1.0, g: 0.70, b: 0.20, a: 0.9 });
+            draw_circle_lines(
+                c.x,
+                c.y,
+                COIN_R,
+                2.5,
+                Color {
+                    r: 1.0,
+                    g: 0.70,
+                    b: 0.20,
+                    a: 0.9,
+                },
+            );
             let g = "$";
             let gm = measure_text(g, None, 28, 1.0);
             draw_text_ex(
                 g,
                 c.x - gm.width / 2.0,
                 c.y + gm.offset_y / 2.0,
-                TextParams { font_size: 28, color: Color { r: 0.45, g: 0.30, b: 0.0, a: 1.0 }, ..Default::default() },
+                TextParams {
+                    font_size: 28,
+                    color: Color {
+                        r: 0.45,
+                        g: 0.30,
+                        b: 0.0,
+                        a: 1.0,
+                    },
+                    ..Default::default()
+                },
             );
         }
 
@@ -702,7 +823,11 @@ impl MeteorCatch {
             &label,
             30.0,
             SH - 64.0,
-            TextParams { font_size: 34, color: C_COIN, ..Default::default() },
+            TextParams {
+                font_size: 34,
+                color: C_COIN,
+                ..Default::default()
+            },
         );
 
         // Countdown bar
@@ -719,7 +844,11 @@ impl MeteorCatch {
         let mut lines: Vec<String> = Vec::new();
         let mut cur = String::new();
         for word in text.split(' ') {
-            let trial = if cur.is_empty() { word.to_string() } else { format!("{} {}", cur, word) };
+            let trial = if cur.is_empty() {
+                word.to_string()
+            } else {
+                format!("{} {}", cur, word)
+            };
             if !cur.is_empty() && measure_text(&trial, None, size, 1.0).width > max_w {
                 lines.push(std::mem::take(&mut cur));
                 cur = word.to_string();
@@ -737,7 +866,11 @@ impl MeteorCatch {
                 line,
                 CX - m.width / 2.0,
                 top_y + i as f32 * line_h,
-                TextParams { font_size: size, color, ..Default::default() },
+                TextParams {
+                    font_size: size,
+                    color,
+                    ..Default::default()
+                },
             );
         }
     }
@@ -751,13 +884,28 @@ impl MeteorCatch {
             label,
             r.x + (r.w - m.width) / 2.0,
             r.y + r.h * 0.66,
-            TextParams { font_size: 22, color: WHITE, ..Default::default() },
+            TextParams {
+                font_size: 22,
+                color: WHITE,
+                ..Default::default()
+            },
         );
     }
 
     fn draw_end_screen(&self) {
         // Dim
-        draw_rectangle(0.0, 0.0, SW, SH, Color { r: 0.0, g: 0.0, b: 0.0, a: 0.78 });
+        draw_rectangle(
+            0.0,
+            0.0,
+            SW,
+            SH,
+            Color {
+                r: 0.0,
+                g: 0.0,
+                b: 0.0,
+                a: 0.78,
+            },
+        );
 
         let won = self.correct_count >= WIN_CORRECT;
         let title = if won { "WAVE COMPLETE!" } else { "GAME OVER" };
@@ -767,7 +915,11 @@ impl MeteorCatch {
             title,
             CX - tm.width / 2.0,
             SH * 0.38,
-            TextParams { font_size: 56, color: title_color, ..Default::default() },
+            TextParams {
+                font_size: 56,
+                color: title_color,
+                ..Default::default()
+            },
         );
 
         // Star reward row
@@ -780,13 +932,33 @@ impl MeteorCatch {
         for i in 0..3u8 {
             let cx = start_x + i as f32 * (r * 2.0 + gap);
             let color = if i < stars {
-                Color { r: 1.0, g: 0.85, b: 0.1, a: 1.0 }
+                Color {
+                    r: 1.0,
+                    g: 0.85,
+                    b: 0.1,
+                    a: 1.0,
+                }
             } else {
-                Color { r: 0.25, g: 0.25, b: 0.40, a: 1.0 }
+                Color {
+                    r: 0.25,
+                    g: 0.25,
+                    b: 0.40,
+                    a: 1.0,
+                }
             };
             draw_circle(cx, y, r, color);
             if i < stars {
-                draw_circle(cx - 8.0, y - 8.0, 10.0, Color { r: 1.0, g: 1.0, b: 0.9, a: 0.45 });
+                draw_circle(
+                    cx - 8.0,
+                    y - 8.0,
+                    10.0,
+                    Color {
+                        r: 1.0,
+                        g: 1.0,
+                        b: 0.9,
+                        a: 0.45,
+                    },
+                );
             }
         }
 
@@ -797,7 +969,11 @@ impl MeteorCatch {
             &summary,
             CX - sm.width / 2.0,
             SH * 0.62,
-            TextParams { font_size: 30, color: C_LABEL, ..Default::default() },
+            TextParams {
+                font_size: 30,
+                color: C_LABEL,
+                ..Default::default()
+            },
         );
 
         // Tap to continue (after debounce)
@@ -808,7 +984,11 @@ impl MeteorCatch {
                 prompt,
                 CX - pm.width / 2.0,
                 SH * 0.72,
-                TextParams { font_size: 26, color: WHITE, ..Default::default() },
+                TextParams {
+                    font_size: 26,
+                    color: WHITE,
+                    ..Default::default()
+                },
             );
         }
     }
@@ -824,9 +1004,9 @@ fn filled_pill(x: f32, y: f32, w: f32, h: f32, radius: f32, color: Color) {
     let r = radius.min(w / 2.0).min(h / 2.0);
     draw_rectangle(x + r, y, w - r * 2.0, h, color);
     draw_rectangle(x, y + r, w, h - r * 2.0, color);
-    draw_circle(x + r,     y + r,     r, color);
-    draw_circle(x + w - r, y + r,     r, color);
-    draw_circle(x + r,     y + h - r, r, color);
+    draw_circle(x + r, y + r, r, color);
+    draw_circle(x + w - r, y + r, r, color);
+    draw_circle(x + r, y + h - r, r, color);
     draw_circle(x + w - r, y + h - r, r, color);
 }
 
@@ -854,7 +1034,11 @@ mod tests {
             g.compute_stars()
         }
         assert_eq!(with(WIN_CORRECT, 0), 3, "won with no losses = 3 stars");
-        assert_eq!(with(WIN_CORRECT, 2), 3, "won regardless of losses = 3 stars");
+        assert_eq!(
+            with(WIN_CORRECT, 2),
+            3,
+            "won regardless of losses = 3 stars"
+        );
         assert_eq!(with(4, MAX_LIVES), 2, "lost with 4 correct = 2 stars");
         assert_eq!(with(3, MAX_LIVES), 2, "lost with 3 correct = 2 stars");
         assert_eq!(with(2, MAX_LIVES), 1, "lost with 2 correct = 1 star");
@@ -877,7 +1061,9 @@ mod tests {
         assert!(
             g.spawn_queue.len() >= min_n && g.spawn_queue.len() <= max_n,
             "wave size {} out of range {}..={}",
-            g.spawn_queue.len(), min_n, max_n
+            g.spawn_queue.len(),
+            min_n,
+            max_n
         );
         let correct_count = g.spawn_queue.iter().filter(|(_, c)| *c).count();
         assert_eq!(correct_count, 1, "exactly one correct meteor per wave");

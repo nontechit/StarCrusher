@@ -15,9 +15,7 @@
 // On the hub: main.rs awards stars (0-3) on `Completed`, persists to
 // PlayerProgress, and routes back to the hub.
 
-use crate::lesson_plans::{
-    self, LessonPlan, MathConcept, MathLessonData,
-};
+use crate::lesson_plans::{self, LessonPlan, MathConcept, MathLessonData};
 use crate::levels::Grade;
 use crate::random;
 use crate::screen;
@@ -28,7 +26,7 @@ use std::f32::consts::{PI, TAU};
 const SW: f32 = 720.0;
 const SH: f32 = 1280.0;
 const HEADER_H: f32 = 240.0;
-const LANES: i32 = 7;            // lane 0 = goal, 6 = start
+const LANES: i32 = 7; // lane 0 = goal, 6 = start
 const LANE_H: f32 = 120.0;
 const LANE_TOP: f32 = HEADER_H;
 const FOOTER_TOP: f32 = LANE_TOP + LANE_H * LANES as f32; // 1080
@@ -67,29 +65,51 @@ pub enum FrogLaneAction {
 
 // ── Phase ────────────────────────────────────────────────────────────────────
 #[derive(Clone, Copy, PartialEq, Eq)]
-enum Phase { Select, Playing, Won, Lost }
+enum Phase {
+    Select,
+    Playing,
+    Won,
+    Lost,
+}
 
 // ── Game types ───────────────────────────────────────────────────────────────
 #[derive(Clone)]
 struct Hazard {
-    x: f32, y: f32, w: f32, speed: f32,
-    kind: u8,        // 0 = road vehicle, 1 = river log
+    x: f32,
+    y: f32,
+    w: f32,
+    speed: f32,
+    kind: u8, // 0 = road vehicle, 1 = river log
     lane: i32,
     size_big: bool,
     pat_idx: u8,
 }
 
-struct HopLabel { text: String, x: f32, y: f32, ttl: f32 }
-
-#[derive(Clone)]
-struct Particle {
-    x: f32, y: f32, vx: f32, vy: f32,
-    ttl: f32, ttl_max: f32,
-    color: Color, size: f32,
+struct HopLabel {
+    text: String,
+    x: f32,
+    y: f32,
+    ttl: f32,
 }
 
 #[derive(Clone)]
-struct GrassTuft { x: f32, y: f32, h: f32 }
+struct Particle {
+    x: f32,
+    y: f32,
+    vx: f32,
+    vy: f32,
+    ttl: f32,
+    ttl_max: f32,
+    color: Color,
+    size: f32,
+}
+
+#[derive(Clone)]
+struct GrassTuft {
+    x: f32,
+    y: f32,
+    h: f32,
+}
 
 // ── Game struct ──────────────────────────────────────────────────────────────
 pub struct FrogLane {
@@ -100,7 +120,8 @@ pub struct FrogLane {
     grade: Grade,
 
     // Frog state
-    px: f32, py: f32,
+    px: f32,
+    py: f32,
     lane: i32,
     frog_squash: f32,
     frog_face_dir: f32,
@@ -208,7 +229,13 @@ impl FrogLane {
         // grades) ramps up with grade; river logs stay generous at every grade so
         // crossing the water remains fair.
         let g = self.grade.index();
-        let road_count: u8 = if g <= 1 { 2 } else if g <= 3 { 3 } else { 4 };
+        let road_count: u8 = if g <= 1 {
+            2
+        } else if g <= 3 {
+            3
+        } else {
+            4
+        };
         let river_count: u8 = 3;
 
         // Only spawn in danger lanes (1..LANES-1) — never goal (0) or start (6).
@@ -240,17 +267,29 @@ impl FrogLane {
                 // clear big-vs-small contrast for the lesson.
                 let w = match math.concept {
                     MathConcept::SizeComp | MathConcept::Sorting => {
-                        if size_big { 150.0 } else { 60.0 }
+                        if size_big {
+                            150.0
+                        } else {
+                            60.0
+                        }
                     }
                     _ => {
-                        if is_river { 240.0 } else { 100.0 } // wide pre-K logs
+                        if is_river {
+                            240.0
+                        } else {
+                            100.0
+                        } // wide pre-K logs
                     }
                 };
 
                 // Uniform speed — every hazard in a lane moves together.
                 let speed = base_speed * direction;
 
-                let pat_idx = if is_river { pat_counter % 3 } else { pat_counter % 2 };
+                let pat_idx = if is_river {
+                    pat_counter % 3
+                } else {
+                    pat_counter % 2
+                };
                 pat_counter = pat_counter.wrapping_add(1);
 
                 let jitter_offset = if jitter > 0.0 {
@@ -262,18 +301,26 @@ impl FrogLane {
 
                 self.hazards.push(Hazard {
                     x: base_x,
-                    y, w, speed,
+                    y,
+                    w,
+                    speed,
                     kind: if is_river { 1 } else { 0 },
-                    lane, size_big, pat_idx,
+                    lane,
+                    size_big,
+                    pat_idx,
                 });
             }
         }
     }
 
     fn try_hop(&mut self, dl: i32) {
-        if self.hop_cd > 0.0 { return; }
+        if self.hop_cd > 0.0 {
+            return;
+        }
         let nl = (self.lane + dl).clamp(0, LANES - 1);
-        if nl == self.lane { return; }
+        if nl == self.lane {
+            return;
+        }
         self.lane = nl;
         self.py = Self::lane_y(nl);
         self.hop_cd = 0.20;
@@ -286,7 +333,8 @@ impl FrogLane {
                 y: self.py + 16.0,
                 vx: random::f32_range(-40.0, 40.0),
                 vy: random::f32_range(-60.0, -15.0),
-                ttl: 0.5, ttl_max: 0.5,
+                ttl: 0.5,
+                ttl_max: 0.5,
                 color: Color::from_rgba(200, 200, 180, 180),
                 size: random::f32_range(2.0, 4.0),
             });
@@ -310,10 +358,12 @@ impl FrogLane {
             let a = random::f32_range(0.0, TAU);
             let sp = random::f32_range(90.0, 240.0);
             self.particles.push(Particle {
-                x: self.px, y: self.py,
+                x: self.px,
+                y: self.py,
                 vx: a.cos() * sp,
                 vy: a.sin() * sp - 50.0,
-                ttl: 1.0, ttl_max: 1.0,
+                ttl: 1.0,
+                ttl_max: 1.0,
                 color: Color::from_rgba(
                     random::i32_inclusive(220, 255) as u8,
                     random::i32_inclusive(180, 240) as u8,
@@ -337,10 +387,12 @@ impl FrogLane {
                 let a = random::f32_range(0.0, TAU);
                 let sp = random::f32_range(120.0, 380.0);
                 self.particles.push(Particle {
-                    x: SW * 0.5, y: SH * 0.5,
+                    x: SW * 0.5,
+                    y: SH * 0.5,
                     vx: a.cos() * sp,
                     vy: a.sin() * sp - 40.0,
-                    ttl: 1.8, ttl_max: 1.8,
+                    ttl: 1.8,
+                    ttl_max: 1.8,
                     color: Color::from_rgba(
                         random::i32_inclusive(150, 255) as u8,
                         random::i32_inclusive(150, 255) as u8,
@@ -354,15 +406,19 @@ impl FrogLane {
     }
 
     fn die(&mut self) {
-        if self.invincible_for > 0.0 { return; }
+        if self.invincible_for > 0.0 {
+            return;
+        }
         for _ in 0..28 {
             let a = random::f32_range(0.0, TAU);
             let sp = random::f32_range(70.0, 240.0);
             self.particles.push(Particle {
-                x: self.px, y: self.py,
+                x: self.px,
+                y: self.py,
                 vx: a.cos() * sp,
                 vy: a.sin() * sp,
-                ttl: 1.0, ttl_max: 1.0,
+                ttl: 1.0,
+                ttl_max: 1.0,
                 color: Color::from_rgba(
                     random::i32_inclusive(180, 240) as u8,
                     random::i32_inclusive(40, 90) as u8,
@@ -389,17 +445,31 @@ impl FrogLane {
 
     fn academy_stars(&self) -> u8 {
         let goal = self.current_math().goal_hops;
-        if goal == 0 { return 0; }
+        if goal == 0 {
+            return 0;
+        }
         // Win → 3 stars (perfect), unless lives lost
         if self.phase == Phase::Won {
-            if self.lives == self.max_lives { return 3; }
-            if self.lives >= 1 { return 2; }
+            if self.lives == self.max_lives {
+                return 3;
+            }
+            if self.lives >= 1 {
+                return 2;
+            }
             return 1;
         }
         // Lost (out of lives)
-        if self.hops_done == 0 { return 0; }
+        if self.hops_done == 0 {
+            return 0;
+        }
         let frac = self.hops_done as f32 / goal as f32;
-        if frac >= 0.66 { 2 } else if frac >= 0.33 { 1 } else { 0 }
+        if frac >= 0.66 {
+            2
+        } else if frac >= 0.33 {
+            1
+        } else {
+            0
+        }
     }
 
     // ── Update ────────────────────────────────────────────────────────────────
@@ -441,11 +511,15 @@ impl FrogLane {
     }
 
     fn update_select(&mut self) -> FrogLaneAction {
-        if is_key_pressed(KeyCode::Up) && self.cursor > 0 { self.cursor -= 1; }
+        if is_key_pressed(KeyCode::Up) && self.cursor > 0 {
+            self.cursor -= 1;
+        }
         if is_key_pressed(KeyCode::Down) && self.cursor + 1 < self.lessons.len() {
             self.cursor += 1;
         }
-        if is_key_pressed(KeyCode::Left) && self.cursor >= 6 { self.cursor -= 6; }
+        if is_key_pressed(KeyCode::Left) && self.cursor >= 6 {
+            self.cursor -= 6;
+        }
         if is_key_pressed(KeyCode::Right) && self.cursor + 6 < self.lessons.len() {
             self.cursor += 6;
         }
@@ -486,8 +560,12 @@ impl FrogLane {
         self.invincible_for = (self.invincible_for - dt).max(0.0);
 
         // Keyboard
-        if is_key_pressed(KeyCode::W) || is_key_pressed(KeyCode::Up) { self.try_hop(-1); }
-        if is_key_pressed(KeyCode::S) || is_key_pressed(KeyCode::Down) { self.try_hop(1); }
+        if is_key_pressed(KeyCode::W) || is_key_pressed(KeyCode::Up) {
+            self.try_hop(-1);
+        }
+        if is_key_pressed(KeyCode::S) || is_key_pressed(KeyCode::Down) {
+            self.try_hop(1);
+        }
         if is_key_pressed(KeyCode::A) || is_key_pressed(KeyCode::Left) {
             self.px -= 50.0;
             self.frog_face_dir = -1.0;
@@ -504,11 +582,19 @@ impl FrogLane {
                 let dx = p.x - self.px;
                 let dy = p.y - self.py;
                 if dy.abs() > dx.abs() {
-                    if dy < -18.0 { self.try_hop(-1); }
-                    else if dy > 18.0 { self.try_hop(1); }
+                    if dy < -18.0 {
+                        self.try_hop(-1);
+                    } else if dy > 18.0 {
+                        self.try_hop(1);
+                    }
                 } else if dx.abs() > 16.0 {
-                    if dx < 0.0 { self.px -= 56.0; self.frog_face_dir = -1.0; }
-                    else { self.px += 56.0; self.frog_face_dir = 1.0; }
+                    if dx < 0.0 {
+                        self.px -= 56.0;
+                        self.frog_face_dir = -1.0;
+                    } else {
+                        self.px += 56.0;
+                        self.frog_face_dir = 1.0;
+                    }
                 }
             }
         }
@@ -516,8 +602,12 @@ impl FrogLane {
         // Move hazards
         for h in self.hazards.iter_mut() {
             h.x += h.speed * dt;
-            if h.x > SW + h.w { h.x = -h.w; }
-            if h.x < -h.w { h.x = SW + h.w; }
+            if h.x > SW + h.w {
+                h.x = -h.w;
+            }
+            if h.x < -h.w {
+                h.x = SW + h.w;
+            }
         }
 
         // Collision
@@ -526,7 +616,11 @@ impl FrogLane {
         if self.lane >= 2 && self.lane <= 4 {
             // River — must be on a log (8px forgiveness)
             let mut on_any = false;
-            for h in self.hazards.iter().filter(|h| h.kind == 1 && (h.y - fy).abs() < 1.0) {
+            for h in self
+                .hazards
+                .iter()
+                .filter(|h| h.kind == 1 && (h.y - fy).abs() < 1.0)
+            {
                 if self.px >= h.x - 10.0 && self.px <= h.x + h.w + 10.0 {
                     self.px += h.speed * dt;
                     self.on_log = Some(h.speed);
@@ -535,14 +629,22 @@ impl FrogLane {
             }
             if !on_any {
                 self.die();
-                if self.phase != Phase::Playing { return FrogLaneAction::None; }
+                if self.phase != Phase::Playing {
+                    return FrogLaneAction::None;
+                }
             }
         } else if self.lane != 0 && self.lane != LANES - 1 {
             // Road — avoid vehicles (hitbox 6px shrunk on each side)
-            for h in self.hazards.iter().filter(|h| h.kind == 0 && (h.y - fy).abs() < 1.0) {
+            for h in self
+                .hazards
+                .iter()
+                .filter(|h| h.kind == 0 && (h.y - fy).abs() < 1.0)
+            {
                 if self.px >= h.x + 6.0 && self.px <= h.x + h.w - 6.0 {
                     self.die();
-                    if self.phase != Phase::Playing { return FrogLaneAction::None; }
+                    if self.phase != Phase::Playing {
+                        return FrogLaneAction::None;
+                    }
                     break;
                 }
             }
@@ -578,8 +680,14 @@ impl FrogLane {
         match self.phase {
             Phase::Select => self.draw_select(),
             Phase::Playing => self.draw_playing(),
-            Phase::Won => { self.draw_playing(); self.draw_result_overlay(true); }
-            Phase::Lost => { self.draw_playing(); self.draw_result_overlay(false); }
+            Phase::Won => {
+                self.draw_playing();
+                self.draw_result_overlay(true);
+            }
+            Phase::Lost => {
+                self.draw_playing();
+                self.draw_result_overlay(false);
+            }
         }
         self.draw_particles();
         draw_home_button();
@@ -596,7 +704,12 @@ impl FrogLane {
 
     fn draw_select(&self) {
         // Title
-        draw_centered_text("PICK A LESSON", 92.0, 40, Color::from_rgba(255, 220, 80, 255));
+        draw_centered_text(
+            "PICK A LESSON",
+            92.0,
+            40,
+            Color::from_rgba(255, 220, 80, 255),
+        );
         let grade_str = format!("{}  ·  Pre-K Mathematics", self.grade.display_name());
         draw_centered_text(&grade_str, 130.0, 22, Color::from_rgba(160, 200, 170, 255));
 
@@ -611,21 +724,35 @@ impl FrogLane {
             };
             filled_pill(rect.x, rect.y, rect.w, rect.h, 14.0, bg);
             if selected {
-                draw_pill_outline(rect.x, rect.y, rect.w, rect.h, 14.0,
-                    Color::from_rgba(110, 230, 150, 230), 3.0);
+                draw_pill_outline(
+                    rect.x,
+                    rect.y,
+                    rect.w,
+                    rect.h,
+                    14.0,
+                    Color::from_rgba(110, 230, 150, 230),
+                    3.0,
+                );
             }
             // Icon
             draw_lesson_icon(
                 rect.x + 30.0,
                 rect.y + rect.h * 0.5,
-                lesson.math.map(|m| m.concept).unwrap_or(MathConcept::Counting),
+                lesson
+                    .math
+                    .map(|m| m.concept)
+                    .unwrap_or(MathConcept::Counting),
             );
             // ID + title
             draw_text_ex(
                 lesson.id,
                 rect.x + 60.0,
                 rect.y + 30.0,
-                TextParams { font_size: 18, color: Color::from_rgba(120, 220, 160, 255), ..Default::default() },
+                TextParams {
+                    font_size: 18,
+                    color: Color::from_rgba(120, 220, 160, 255),
+                    ..Default::default()
+                },
             );
             let title_color = if selected {
                 Color::from_rgba(230, 255, 220, 255)
@@ -636,13 +763,21 @@ impl FrogLane {
                 lesson.title,
                 rect.x + 60.0,
                 rect.y + 56.0,
-                TextParams { font_size: 19, color: title_color, ..Default::default() },
+                TextParams {
+                    font_size: 19,
+                    color: title_color,
+                    ..Default::default()
+                },
             );
             draw_text_ex(
                 lesson.concept,
                 rect.x + 14.0,
                 rect.y + rect.h - 14.0,
-                TextParams { font_size: 14, color: Color::from_rgba(130, 160, 140, 255), ..Default::default() },
+                TextParams {
+                    font_size: 14,
+                    color: Color::from_rgba(130, 160, 140, 255),
+                    ..Default::default()
+                },
             );
         }
 
@@ -650,18 +785,43 @@ impl FrogLane {
         let sel = self.lessons[self.cursor];
         let info_y = SH - 200.0;
         draw_rectangle(0.0, info_y, SW, 200.0, Color::from_rgba(15, 35, 25, 235));
-        draw_line(0.0, info_y, SW, info_y, 1.0, Color::from_rgba(60, 120, 80, 200));
-        draw_text_ex(
-            sel.id, 20.0, info_y + 30.0,
-            TextParams { font_size: 18, color: Color::from_rgba(120, 220, 160, 255), ..Default::default() },
+        draw_line(
+            0.0,
+            info_y,
+            SW,
+            info_y,
+            1.0,
+            Color::from_rgba(60, 120, 80, 200),
         );
         draw_text_ex(
-            sel.title, 80.0, info_y + 30.0,
-            TextParams { font_size: 20, color: Color::from_rgba(220, 255, 230, 255), ..Default::default() },
+            sel.id,
+            20.0,
+            info_y + 30.0,
+            TextParams {
+                font_size: 18,
+                color: Color::from_rgba(120, 220, 160, 255),
+                ..Default::default()
+            },
         );
         draw_text_ex(
-            sel.instruction, 20.0, info_y + 58.0,
-            TextParams { font_size: 16, color: Color::from_rgba(200, 220, 200, 255), ..Default::default() },
+            sel.title,
+            80.0,
+            info_y + 30.0,
+            TextParams {
+                font_size: 20,
+                color: Color::from_rgba(220, 255, 230, 255),
+                ..Default::default()
+            },
+        );
+        draw_text_ex(
+            sel.instruction,
+            20.0,
+            info_y + 58.0,
+            TextParams {
+                font_size: 16,
+                color: Color::from_rgba(200, 220, 200, 255),
+                ..Default::default()
+            },
         );
         let goal_text = format!(
             "Goal: {} crossings   ·   {} hearts",
@@ -669,15 +829,28 @@ impl FrogLane {
             STARTING_LIVES,
         );
         draw_text_ex(
-            &goal_text, 20.0, info_y + 82.0,
-            TextParams { font_size: 14, color: Color::from_rgba(180, 160, 80, 220), ..Default::default() },
+            &goal_text,
+            20.0,
+            info_y + 82.0,
+            TextParams {
+                font_size: 14,
+                color: Color::from_rgba(180, 160, 80, 220),
+                ..Default::default()
+            },
         );
 
         // PLAY button (pulsing)
         let pulse = ((self.time * 3.0).sin() * 0.15 + 0.85) as f32;
         let play_color = Color::new(0.20, 0.85 * pulse, 0.40, 1.0);
         let r = select_play_rect();
-        filled_pill(r.x, r.y, r.w, r.h, r.h * 0.5, Color::from_rgba(20, 80, 40, 240));
+        filled_pill(
+            r.x,
+            r.y,
+            r.w,
+            r.h,
+            r.h * 0.5,
+            Color::from_rgba(20, 80, 40, 240),
+        );
         draw_pill_outline(r.x, r.y, r.w, r.h, r.h * 0.5, play_color, 3.0);
         let label = "PLAY ▶";
         let tm = measure_text(label, None, 32, 1.0);
@@ -685,7 +858,11 @@ impl FrogLane {
             label,
             r.x + (r.w - tm.width) * 0.5,
             r.y + r.h * 0.66,
-            TextParams { font_size: 32, color: WHITE, ..Default::default() },
+            TextParams {
+                font_size: 32,
+                color: WHITE,
+                ..Default::default()
+            },
         );
     }
 
@@ -712,12 +889,24 @@ impl FrogLane {
             let lname = lane_label(lane, &lesson);
             if !lname.is_empty() {
                 draw_text_ex(
-                    lname, 8.0, cy + 6.0,
-                    TextParams { font_size: 14, color: Color::from_rgba(15, 25, 20, 220), ..Default::default() },
+                    lname,
+                    8.0,
+                    cy + 6.0,
+                    TextParams {
+                        font_size: 14,
+                        color: Color::from_rgba(15, 25, 20, 220),
+                        ..Default::default()
+                    },
                 );
                 draw_text_ex(
-                    lname, 6.0, cy + 4.0,
-                    TextParams { font_size: 14, color: Color::from_rgba(240, 240, 240, 230), ..Default::default() },
+                    lname,
+                    6.0,
+                    cy + 4.0,
+                    TextParams {
+                        font_size: 14,
+                        color: Color::from_rgba(240, 240, 240, 230),
+                        ..Default::default()
+                    },
                 );
             }
 
@@ -742,8 +931,14 @@ impl FrogLane {
             let col = hazard_color(h, &lesson);
             let lbl = hazard_label(h, &lesson);
             if h.kind == 1 {
-                draw_log(h.x, h.y - 20.0, h.w, 40.0, col,
-                    math.concept == MathConcept::Shapes && lesson.id == "PK-MATH-06");
+                draw_log(
+                    h.x,
+                    h.y - 20.0,
+                    h.w,
+                    40.0,
+                    col,
+                    math.concept == MathConcept::Shapes && lesson.id == "PK-MATH-06",
+                );
             } else {
                 draw_car(h.x, h.y - 20.0, h.w, 40.0, col, h.speed > 0.0);
             }
@@ -751,26 +946,53 @@ impl FrogLane {
                 let fsz = if h.w >= 120.0 { 18 } else { 14 };
                 let tx = (h.x + 8.0).min(h.x + h.w - 38.0);
                 draw_text_ex(
-                    lbl, tx + 1.5, h.y + 7.0,
-                    TextParams { font_size: fsz, color: Color::from_rgba(20, 20, 20, 220), ..Default::default() },
+                    lbl,
+                    tx + 1.5,
+                    h.y + 7.0,
+                    TextParams {
+                        font_size: fsz,
+                        color: Color::from_rgba(20, 20, 20, 220),
+                        ..Default::default()
+                    },
                 );
                 draw_text_ex(
-                    lbl, tx, h.y + 5.5,
-                    TextParams { font_size: fsz, color: Color::from_rgba(255, 255, 255, 240), ..Default::default() },
+                    lbl,
+                    tx,
+                    h.y + 5.5,
+                    TextParams {
+                        font_size: fsz,
+                        color: Color::from_rgba(255, 255, 255, 240),
+                        ..Default::default()
+                    },
                 );
             }
         }
 
         // ── Frog ──────────────────────────────────────────────────────────────
-        draw_frog(self.px, self.py, self.frog_squash, self.frog_face_dir, self.time, self.invincible_for);
+        draw_frog(
+            self.px,
+            self.py,
+            self.frog_squash,
+            self.frog_face_dir,
+            self.time,
+            self.invincible_for,
+        );
         if math.concept == MathConcept::Shapes {
-            let shp = if lesson.id == "PK-MATH-05" { "CIRCLE" } else { "OVAL" };
+            let shp = if lesson.id == "PK-MATH-05" {
+                "CIRCLE"
+            } else {
+                "OVAL"
+            };
             let tw = measure_text(shp, None, 16, 1.0).width;
             draw_text_ex(
                 shp,
                 self.px - tw * 0.5,
                 self.py - 32.0,
-                TextParams { font_size: 16, color: Color::from_rgba(80, 255, 160, 240), ..Default::default() },
+                TextParams {
+                    font_size: 16,
+                    color: Color::from_rgba(80, 255, 160, 240),
+                    ..Default::default()
+                },
             );
         }
 
@@ -783,13 +1005,23 @@ impl FrogLane {
             let tw = measure_text(&text, None, fsz, 1.0).width;
             draw_text_ex(
                 &text,
-                lbl.x - tw * 0.5 + 2.0, lbl.y + 2.0,
-                TextParams { font_size: fsz, color: Color::new(0.0, 0.0, 0.0, alpha * 0.6), ..Default::default() },
+                lbl.x - tw * 0.5 + 2.0,
+                lbl.y + 2.0,
+                TextParams {
+                    font_size: fsz,
+                    color: Color::new(0.0, 0.0, 0.0, alpha * 0.6),
+                    ..Default::default()
+                },
             );
             draw_text_ex(
                 &text,
-                lbl.x - tw * 0.5, lbl.y,
-                TextParams { font_size: fsz, color: Color::new(1.0, 0.88, 0.15, alpha), ..Default::default() },
+                lbl.x - tw * 0.5,
+                lbl.y,
+                TextParams {
+                    font_size: fsz,
+                    color: Color::new(1.0, 0.88, 0.15, alpha),
+                    ..Default::default()
+                },
             );
         }
 
@@ -800,20 +1032,42 @@ impl FrogLane {
     fn draw_header(&self, lesson: &LessonPlan, math: &MathLessonData) {
         // Backdrop
         draw_rectangle(0.0, 0.0, SW, HEADER_H, Color::from_rgba(10, 18, 28, 240));
-        draw_line(0.0, HEADER_H, SW, HEADER_H, 2.0, Color::from_rgba(60, 110, 80, 220));
+        draw_line(
+            0.0,
+            HEADER_H,
+            SW,
+            HEADER_H,
+            2.0,
+            Color::from_rgba(60, 110, 80, 220),
+        );
 
         // Lesson title row
         let id_title = format!("{}: {}", lesson.id, lesson.title);
         draw_centered_text(&id_title, 100.0, 22, Color::from_rgba(120, 220, 160, 255));
-        draw_centered_text(lesson.concept, 124.0, 15, Color::from_rgba(140, 175, 150, 255));
-        draw_centered_text(lesson.instruction, 150.0, 15, Color::from_rgba(180, 210, 195, 255));
+        draw_centered_text(
+            lesson.concept,
+            124.0,
+            15,
+            Color::from_rgba(140, 175, 150, 255),
+        );
+        draw_centered_text(
+            lesson.instruction,
+            150.0,
+            15,
+            Color::from_rgba(180, 210, 195, 255),
+        );
 
         // Hop counter centered
         let goal_total_dots = math.start_count + math.goal_hops;
-        let dot_r = if goal_total_dots <= 5 { 12.0 }
-            else if goal_total_dots <= 10 { 10.0 }
-            else if goal_total_dots <= 15 { 8.5 }
-            else { 7.5 };
+        let dot_r = if goal_total_dots <= 5 {
+            12.0
+        } else if goal_total_dots <= 10 {
+            10.0
+        } else if goal_total_dots <= 15 {
+            8.5
+        } else {
+            7.5
+        };
         let dot_gap = (dot_r * 2.0_f32 + 6.0_f32).max(18.0_f32);
         let row_w = goal_total_dots as f32 * dot_gap;
         let dot_y = 200.0;
@@ -830,7 +1084,13 @@ impl FrogLane {
             };
             draw_circle(dot_x, dot_y, dot_r, c);
             if active {
-                draw_circle_lines(dot_x, dot_y, dot_r, 1.5, Color::from_rgba(180, 255, 200, 255));
+                draw_circle_lines(
+                    dot_x,
+                    dot_y,
+                    dot_r,
+                    1.5,
+                    Color::from_rgba(180, 255, 200, 255),
+                );
             }
             let sequence_mode = matches!(
                 math.concept,
@@ -850,7 +1110,11 @@ impl FrogLane {
                     &label,
                     dot_x - lm.width * 0.5,
                     dot_y + dot_r + 16.0,
-                    TextParams { font_size: 13, color: col, ..Default::default() },
+                    TextParams {
+                        font_size: 13,
+                        color: col,
+                        ..Default::default()
+                    },
                 );
             } else if active || in_pre {
                 let label = format!("{}", i + 1);
@@ -859,7 +1123,11 @@ impl FrogLane {
                     &label,
                     dot_x - lm.width * 0.5,
                     dot_y + 4.0,
-                    TextParams { font_size: 12, color: Color::from_rgba(8, 20, 12, 240), ..Default::default() },
+                    TextParams {
+                        font_size: 12,
+                        color: Color::from_rgba(8, 20, 12, 240),
+                        ..Default::default()
+                    },
                 );
             }
             dot_x += dot_gap;
@@ -884,15 +1152,37 @@ impl FrogLane {
         if won {
             // Pulsing star
             let pulse = (self.time * 4.0).sin() * 0.18 + 1.0;
-            draw_star(cx, SH * 0.32, 100.0 * pulse, Color::from_rgba(255, 220, 80, 255));
-            draw_centered_text("YOU DID IT!", SH * 0.45, 58, Color::from_rgba(80, 255, 160, 255));
+            draw_star(
+                cx,
+                SH * 0.32,
+                100.0 * pulse,
+                Color::from_rgba(255, 220, 80, 255),
+            );
+            draw_centered_text(
+                "YOU DID IT!",
+                SH * 0.45,
+                58,
+                Color::from_rgba(80, 255, 160, 255),
+            );
             let lesson = self.lessons[self.lesson_idx];
-            draw_centered_text(lesson.success, SH * 0.52, 22, Color::from_rgba(210, 245, 210, 255));
+            draw_centered_text(
+                lesson.success,
+                SH * 0.52,
+                22,
+                Color::from_rgba(210, 245, 210, 255),
+            );
         } else {
-            draw_centered_text("OUT OF HEARTS", SH * 0.42, 48, Color::from_rgba(255, 110, 110, 255));
+            draw_centered_text(
+                "OUT OF HEARTS",
+                SH * 0.42,
+                48,
+                Color::from_rgba(255, 110, 110, 255),
+            );
             draw_centered_text(
                 &format!("You made {} crossings", self.hops_done),
-                SH * 0.48, 22, Color::from_rgba(230, 200, 200, 255),
+                SH * 0.48,
+                22,
+                Color::from_rgba(230, 200, 200, 255),
             );
         }
         // Star earnings preview
@@ -913,12 +1203,16 @@ impl FrogLane {
         }
         draw_centered_text(
             &format!("{} of 3 stars earned", stars),
-            SH * 0.66, 20, Color::from_rgba(220, 220, 200, 255),
+            SH * 0.66,
+            20,
+            Color::from_rgba(220, 220, 200, 255),
         );
 
         draw_centered_text(
             "Tap anywhere to return to the hub",
-            SH * 0.75, 18, Color::from_rgba(160, 180, 160, 255),
+            SH * 0.75,
+            18,
+            Color::from_rgba(160, 180, 160, 255),
         );
     }
 
@@ -951,7 +1245,10 @@ impl FrogLane {
     }
 
     fn draw_road(&self, top: f32, lesson: &LessonPlan) {
-        let kind = lesson.math.map(|m| m.concept).unwrap_or(MathConcept::Counting);
+        let kind = lesson
+            .math
+            .map(|m| m.concept)
+            .unwrap_or(MathConcept::Counting);
         if !matches!(kind, MathConcept::Colors) {
             let dash_col = Color::from_rgba(230, 220, 130, 220);
             let dash_w = 30.0;
@@ -970,7 +1267,9 @@ impl FrogLane {
 //  Layout helpers
 // ─────────────────────────────────────────────────────────────────────────────
 
-fn home_rect() -> Rect { Rect::new(HOME_X, HOME_Y, HOME_W, HOME_H) }
+fn home_rect() -> Rect {
+    Rect::new(HOME_X, HOME_Y, HOME_W, HOME_H)
+}
 
 fn lesson_tile_rect(i: usize) -> Rect {
     let col = (i / 6) as f32;
@@ -1001,13 +1300,19 @@ fn select_play_rect() -> Rect {
 // ─────────────────────────────────────────────────────────────────────────────
 
 fn draw_centered_text(text: &str, y: f32, size: u16, color: Color) {
-    if text.is_empty() { return; }
+    if text.is_empty() {
+        return;
+    }
     let m = measure_text(text, None, size, 1.0);
     draw_text_ex(
         text,
         SW * 0.5 - m.width * 0.5,
         y,
-        TextParams { font_size: size, color, ..Default::default() },
+        TextParams {
+            font_size: size,
+            color,
+            ..Default::default()
+        },
     );
 }
 
@@ -1026,17 +1331,34 @@ fn draw_pill_outline(x: f32, y: f32, w: f32, h: f32, _radius: f32, color: Color,
 }
 
 fn draw_home_button() {
-    filled_pill(HOME_X, HOME_Y, HOME_W, HOME_H, HOME_H * 0.5,
-        Color::from_rgba(35, 60, 80, 230));
-    draw_pill_outline(HOME_X, HOME_Y, HOME_W, HOME_H, HOME_H * 0.5,
-        Color::from_rgba(110, 200, 235, 220), 2.0);
+    filled_pill(
+        HOME_X,
+        HOME_Y,
+        HOME_W,
+        HOME_H,
+        HOME_H * 0.5,
+        Color::from_rgba(35, 60, 80, 230),
+    );
+    draw_pill_outline(
+        HOME_X,
+        HOME_Y,
+        HOME_W,
+        HOME_H,
+        HOME_H * 0.5,
+        Color::from_rgba(110, 200, 235, 220),
+        2.0,
+    );
     let label = "‹ HOME";
     let m = measure_text(label, None, 24, 1.0);
     draw_text_ex(
         label,
         HOME_X + (HOME_W - m.width) * 0.5,
         HOME_Y + HOME_H * 0.66,
-        TextParams { font_size: 24, color: WHITE, ..Default::default() },
+        TextParams {
+            font_size: 24,
+            color: WHITE,
+            ..Default::default()
+        },
     );
 }
 
@@ -1044,7 +1366,12 @@ fn draw_lesson_icon(cx: f32, cy: f32, kind: MathConcept) {
     match kind {
         MathConcept::Counting => {
             for i in 0..3u32 {
-                draw_circle(cx - 9.0 + i as f32 * 9.0, cy, 3.5, Color::from_rgba(120, 220, 160, 255));
+                draw_circle(
+                    cx - 9.0 + i as f32 * 9.0,
+                    cy,
+                    3.5,
+                    Color::from_rgba(120, 220, 160, 255),
+                );
             }
         }
         MathConcept::Shapes => {
@@ -1061,21 +1388,57 @@ fn draw_lesson_icon(cx: f32, cy: f32, kind: MathConcept) {
             draw_circle(cx, cy + 5.5, 5.5, Color::from_rgba(80, 200, 90, 255));
         }
         MathConcept::SizeComp => {
-            draw_rectangle(cx - 11.0, cy - 8.0, 12.0, 16.0, Color::from_rgba(240, 130, 30, 255));
-            draw_rectangle(cx + 3.0, cy - 3.0, 6.0, 6.0, Color::from_rgba(60, 170, 170, 255));
+            draw_rectangle(
+                cx - 11.0,
+                cy - 8.0,
+                12.0,
+                16.0,
+                Color::from_rgba(240, 130, 30, 255),
+            );
+            draw_rectangle(
+                cx + 3.0,
+                cy - 3.0,
+                6.0,
+                6.0,
+                Color::from_rgba(60, 170, 170, 255),
+            );
         }
         MathConcept::QuantComp => {
-            for i in 0..4 { draw_circle(cx - 12.0 + i as f32 * 4.5, cy, 2.0, Color::from_rgba(220, 220, 160, 255)); }
-            for i in 0..2 { draw_circle(cx + 4.0 + i as f32 * 4.5, cy + 4.5, 2.0, Color::from_rgba(220, 220, 160, 255)); }
+            for i in 0..4 {
+                draw_circle(
+                    cx - 12.0 + i as f32 * 4.5,
+                    cy,
+                    2.0,
+                    Color::from_rgba(220, 220, 160, 255),
+                );
+            }
+            for i in 0..2 {
+                draw_circle(
+                    cx + 4.0 + i as f32 * 4.5,
+                    cy + 4.5,
+                    2.0,
+                    Color::from_rgba(220, 220, 160, 255),
+                );
+            }
         }
         MathConcept::Patterns => {
             for i in 0..4 {
-                let c = if i % 2 == 0 { Color::from_rgba(220, 60, 60, 255) } else { Color::from_rgba(60, 110, 230, 255) };
+                let c = if i % 2 == 0 {
+                    Color::from_rgba(220, 60, 60, 255)
+                } else {
+                    Color::from_rgba(60, 110, 230, 255)
+                };
                 draw_rectangle(cx - 11.0 + i as f32 * 6.0, cy - 4.0, 5.0, 8.0, c);
             }
         }
         MathConcept::Sorting => {
-            draw_rectangle(cx - 11.0, cy - 6.0, 8.0, 12.0, Color::from_rgba(220, 60, 60, 255));
+            draw_rectangle(
+                cx - 11.0,
+                cy - 6.0,
+                8.0,
+                12.0,
+                Color::from_rgba(220, 60, 60, 255),
+            );
             draw_circle(cx + 6.0, cy, 5.5, Color::from_rgba(60, 110, 230, 255));
         }
         MathConcept::SkipCount => {
@@ -1099,20 +1462,35 @@ fn draw_lesson_icon(cx: f32, cy: f32, kind: MathConcept) {
                 };
                 draw_rectangle(cx - 12.0 + i as f32 * 6.0, cy - 4.0, 5.0, 8.0, c);
             }
-            draw_rectangle_lines(cx - 12.0, cy - 4.0, 23.0, 8.0, 1.5, Color::from_rgba(200, 230, 210, 255));
+            draw_rectangle_lines(
+                cx - 12.0,
+                cy - 4.0,
+                23.0,
+                8.0,
+                1.5,
+                Color::from_rgba(200, 230, 210, 255),
+            );
         }
         MathConcept::Decimals => {
             draw_text_ex(
                 "0.1",
-                cx - 11.0, cy + 5.0,
-                TextParams { font_size: 15, color: Color::from_rgba(120, 220, 160, 255), ..Default::default() },
+                cx - 11.0,
+                cy + 5.0,
+                TextParams {
+                    font_size: 15,
+                    color: Color::from_rgba(120, 220, 160, 255),
+                    ..Default::default()
+                },
             );
         }
     }
 }
 
 fn lane_bg_color(lane: i32, lesson: &LessonPlan) -> Color {
-    let concept = lesson.math.map(|m| m.concept).unwrap_or(MathConcept::Counting);
+    let concept = lesson
+        .math
+        .map(|m| m.concept)
+        .unwrap_or(MathConcept::Counting);
     let is_river = lane >= 2 && lane <= 4;
     let is_grass = lane == 0 || lane == LANES - 1;
     if matches!(concept, MathConcept::Colors) {
@@ -1147,15 +1525,36 @@ fn lane_bg_color(lane: i32, lesson: &LessonPlan) -> Color {
 }
 
 fn lane_label(lane: i32, lesson: &LessonPlan) -> &'static str {
-    let concept = lesson.math.map(|m| m.concept).unwrap_or(MathConcept::Counting);
+    let concept = lesson
+        .math
+        .map(|m| m.concept)
+        .unwrap_or(MathConcept::Counting);
     if matches!(concept, MathConcept::Colors) {
         if lesson.id == "PK-MATH-07" {
-            match lane { 0 => "YELLOW", 1 | 5 => "RED", 2 | 3 => "BLUE", 4 => "GREEN", _ => "GREEN" }
+            match lane {
+                0 => "YELLOW",
+                1 | 5 => "RED",
+                2 | 3 => "BLUE",
+                4 => "GREEN",
+                _ => "GREEN",
+            }
         } else {
-            match lane { 0 => "WHITE", 1 | 5 => "ORANGE", 2 | 4 => "PURPLE", 3 => "BROWN", _ => "BROWN" }
+            match lane {
+                0 => "WHITE",
+                1 | 5 => "ORANGE",
+                2 | 4 => "PURPLE",
+                3 => "BROWN",
+                _ => "BROWN",
+            }
         }
     } else {
-        match lane { 0 => "GOAL", 6 => "START", 1 | 5 => "ROAD", 2 | 3 | 4 => "RIVER", _ => "" }
+        match lane {
+            0 => "GOAL",
+            6 => "START",
+            1 | 5 => "ROAD",
+            2 | 3 | 4 => "RIVER",
+            _ => "",
+        }
     }
 }
 
@@ -1172,12 +1571,28 @@ fn draw_goal_beacon(cy: f32, lesson: &LessonPlan, time: f32) {
             Vec2::new(cx + 28.0, cy + 22.0),
             Color::from_rgba(255, 165, 30, 255),
         );
-        draw_text_ex("TRIANGLE", cx + 38.0, cy + 6.0,
-            TextParams { font_size: 16, color: Color::from_rgba(40, 30, 10, 255), ..Default::default() });
+        draw_text_ex(
+            "TRIANGLE",
+            cx + 38.0,
+            cy + 6.0,
+            TextParams {
+                font_size: 16,
+                color: Color::from_rgba(40, 30, 10, 255),
+                ..Default::default()
+            },
+        );
     } else if lesson.id == "PK-MATH-06" {
         draw_star(cx, cy, 36.0, Color::from_rgba(255, 165, 30, 255));
-        draw_text_ex("STAR", cx + 42.0, cy + 6.0,
-            TextParams { font_size: 16, color: Color::from_rgba(40, 30, 10, 255), ..Default::default() });
+        draw_text_ex(
+            "STAR",
+            cx + 42.0,
+            cy + 6.0,
+            TextParams {
+                font_size: 16,
+                color: Color::from_rgba(40, 30, 10, 255),
+                ..Default::default()
+            },
+        );
     } else {
         draw_circle(cx, cy, 22.0, Color::from_rgba(255, 165, 30, 255));
         let label = goal_target_label(lesson);
@@ -1186,7 +1601,11 @@ fn draw_goal_beacon(cy: f32, lesson: &LessonPlan, time: f32) {
             &label,
             cx - m.width * 0.5,
             cy + 6.0,
-            TextParams { font_size: 16, color: Color::from_rgba(40, 30, 10, 255), ..Default::default() },
+            TextParams {
+                font_size: 16,
+                color: Color::from_rgba(40, 30, 10, 255),
+                ..Default::default()
+            },
         );
     }
 }
@@ -1210,7 +1629,9 @@ fn hop_value_label(math: &MathLessonData, hops: u32) -> String {
 /// What the goal beacon reads: the sequence target for upper-grade modes
 /// ("30", "1.0", "5/5"), plain "GOAL" for the PreK modes.
 fn goal_target_label(lesson: &LessonPlan) -> String {
-    let Some(m) = lesson.math else { return "GOAL".to_string() };
+    let Some(m) = lesson.math else {
+        return "GOAL".to_string();
+    };
     match m.concept {
         MathConcept::SkipCount | MathConcept::Decimals | MathConcept::Fractions => {
             hop_value_label(&m, m.goal_hops)
@@ -1227,11 +1648,30 @@ fn draw_fraction_bar(hops: u32, goal: u32) {
     let by = FOOTER_TOP + 46.0;
     let bw = SW - 48.0;
     let bh = 46.0;
-    draw_rectangle(bx - 8.0, by - 30.0, bw + 16.0, bh + 64.0, Color::from_rgba(8, 16, 28, 220));
-    draw_rectangle_lines(bx - 8.0, by - 30.0, bw + 16.0, bh + 64.0, 1.5, Color::from_rgba(60, 100, 80, 200));
+    draw_rectangle(
+        bx - 8.0,
+        by - 30.0,
+        bw + 16.0,
+        bh + 64.0,
+        Color::from_rgba(8, 16, 28, 220),
+    );
+    draw_rectangle_lines(
+        bx - 8.0,
+        by - 30.0,
+        bw + 16.0,
+        bh + 64.0,
+        1.5,
+        Color::from_rgba(60, 100, 80, 200),
+    );
     draw_text_ex(
-        "Each crossing fills one part:", bx, by - 8.0,
-        TextParams { font_size: 17, color: Color::from_rgba(220, 235, 220, 255), ..Default::default() },
+        "Each crossing fills one part:",
+        bx,
+        by - 8.0,
+        TextParams {
+            font_size: 17,
+            color: Color::from_rgba(220, 235, 220, 255),
+            ..Default::default()
+        },
     );
     let seg_w = bw / goal as f32;
     let cell_label = format!("1/{}", goal);
@@ -1244,7 +1684,14 @@ fn draw_fraction_bar(hops: u32, goal: u32) {
             Color::from_rgba(35, 50, 45, 255)
         };
         draw_rectangle(x + 2.0, by, seg_w - 4.0, bh, fill);
-        draw_rectangle_lines(x + 2.0, by, seg_w - 4.0, bh, 2.0, Color::from_rgba(180, 220, 200, 230));
+        draw_rectangle_lines(
+            x + 2.0,
+            by,
+            seg_w - 4.0,
+            bh,
+            2.0,
+            Color::from_rgba(180, 220, 200, 230),
+        );
         let lm = measure_text(&cell_label, None, 15, 1.0);
         let lc = if filled {
             Color::from_rgba(8, 30, 18, 255)
@@ -1255,18 +1702,30 @@ fn draw_fraction_bar(hops: u32, goal: u32) {
             &cell_label,
             x + seg_w * 0.5 - lm.width * 0.5,
             by + bh * 0.5 + 5.0,
-            TextParams { font_size: 15, color: lc, ..Default::default() },
+            TextParams {
+                font_size: 15,
+                color: lc,
+                ..Default::default()
+            },
         );
     }
     draw_text_ex(
         &format!("{} / {} filled", hops.min(goal), goal),
-        bx, by + bh + 22.0,
-        TextParams { font_size: 16, color: Color::from_rgba(140, 255, 190, 255), ..Default::default() },
+        bx,
+        by + bh + 22.0,
+        TextParams {
+            font_size: 16,
+            color: Color::from_rgba(140, 255, 190, 255),
+            ..Default::default()
+        },
     );
 }
 
 fn hazard_color(h: &Hazard, lesson: &LessonPlan) -> Color {
-    let concept = lesson.math.map(|m| m.concept).unwrap_or(MathConcept::Counting);
+    let concept = lesson
+        .math
+        .map(|m| m.concept)
+        .unwrap_or(MathConcept::Counting);
     match concept {
         MathConcept::Colors => {
             if lesson.id == "PK-MATH-07" {
@@ -1287,8 +1746,11 @@ fn hazard_color(h: &Hazard, lesson: &LessonPlan) -> Color {
         }
         MathConcept::Patterns => {
             if h.kind == 0 {
-                if h.pat_idx % 2 == 0 { Color::from_rgba(220, 60, 60, 255) }
-                else { Color::from_rgba(60, 110, 230, 255) }
+                if h.pat_idx % 2 == 0 {
+                    Color::from_rgba(220, 60, 60, 255)
+                } else {
+                    Color::from_rgba(60, 110, 230, 255)
+                }
             } else if h.pat_idx % 3 != 2 {
                 Color::from_rgba(220, 60, 60, 255)
             } else {
@@ -1296,42 +1758,91 @@ fn hazard_color(h: &Hazard, lesson: &LessonPlan) -> Color {
             }
         }
         MathConcept::SizeComp => {
-            if h.size_big { Color::from_rgba(240, 130, 25, 255) }
-            else { Color::from_rgba(60, 175, 170, 255) }
+            if h.size_big {
+                Color::from_rgba(240, 130, 25, 255)
+            } else {
+                Color::from_rgba(60, 175, 170, 255)
+            }
         }
         MathConcept::Sorting => {
-            if h.size_big { Color::from_rgba(220, 60, 60, 255) }
-            else { Color::from_rgba(60, 110, 230, 255) }
+            if h.size_big {
+                Color::from_rgba(220, 60, 60, 255)
+            } else {
+                Color::from_rgba(60, 110, 230, 255)
+            }
         }
         _ => {
-            if h.kind == 1 { Color::from_rgba(140, 90, 55, 255) }
-            else { Color::from_rgba(210, 70, 70, 255) }
+            if h.kind == 1 {
+                Color::from_rgba(140, 90, 55, 255)
+            } else {
+                Color::from_rgba(210, 70, 70, 255)
+            }
         }
     }
 }
 
 fn hazard_label(h: &Hazard, lesson: &LessonPlan) -> &'static str {
-    let concept = lesson.math.map(|m| m.concept).unwrap_or(MathConcept::Counting);
+    let concept = lesson
+        .math
+        .map(|m| m.concept)
+        .unwrap_or(MathConcept::Counting);
     match concept {
         MathConcept::Shapes => {
             if lesson.id == "PK-MATH-05" {
-                if h.kind == 1 { "LOG" } else { "RECT" }
-            } else if h.kind == 1 { "OVAL" } else { "RECT" }
+                if h.kind == 1 {
+                    "LOG"
+                } else {
+                    "RECT"
+                }
+            } else if h.kind == 1 {
+                "OVAL"
+            } else {
+                "RECT"
+            }
         }
-        MathConcept::SizeComp => if h.size_big { "BIG" } else { "small" },
-        MathConcept::Sorting => if h.size_big { "BIG-RED" } else { "sm-BLU" },
+        MathConcept::SizeComp => {
+            if h.size_big {
+                "BIG"
+            } else {
+                "small"
+            }
+        }
+        MathConcept::Sorting => {
+            if h.size_big {
+                "BIG-RED"
+            } else {
+                "sm-BLU"
+            }
+        }
         MathConcept::Patterns => {
             if h.kind == 0 {
-                if h.pat_idx % 2 == 0 { "A" } else { "B" }
+                if h.pat_idx % 2 == 0 {
+                    "A"
+                } else {
+                    "B"
+                }
             } else {
-                match h.pat_idx % 3 { 0 | 1 => "A", _ => "B" }
+                match h.pat_idx % 3 {
+                    0 | 1 => "A",
+                    _ => "B",
+                }
             }
         }
         MathConcept::Colors => {
             if lesson.id == "PK-MATH-07" {
-                match h.lane { 1 | 5 => "RED", 2 | 3 => "BLUE", 4 => "GREEN", _ => "" }
+                match h.lane {
+                    1 | 5 => "RED",
+                    2 | 3 => "BLUE",
+                    4 => "GREEN",
+                    _ => "",
+                }
             } else {
-                match h.lane { 1 | 5 => "ORG", 2 | 4 => "PRP", 3 => "BRN", _ => "" }
+                match h.lane {
+                    1 | 5 => "ORG",
+                    2 | 4 => "PRP",
+                    3 => "BRN",
+                    _ => "",
+                }
             }
         }
         _ => "",
@@ -1342,14 +1853,37 @@ fn draw_quantity_comparison(hazards: &[Hazard]) {
     let half = SW * 0.5;
     for &lane in &[1i32, 5] {
         let ly = FrogLane::lane_y(lane);
-        let left = hazards.iter().filter(|h| h.lane == lane && h.x < half).count();
-        let right = hazards.iter().filter(|h| h.lane == lane && h.x >= half).count();
-        let rel = if left > right { "L=MORE" } else if right > left { "R=MORE" } else { "EQUAL" };
-        draw_rectangle(SW - 188.0, ly - 16.0, 180.0, 22.0, Color::from_rgba(0, 0, 0, 170));
+        let left = hazards
+            .iter()
+            .filter(|h| h.lane == lane && h.x < half)
+            .count();
+        let right = hazards
+            .iter()
+            .filter(|h| h.lane == lane && h.x >= half)
+            .count();
+        let rel = if left > right {
+            "L=MORE"
+        } else if right > left {
+            "R=MORE"
+        } else {
+            "EQUAL"
+        };
+        draw_rectangle(
+            SW - 188.0,
+            ly - 16.0,
+            180.0,
+            22.0,
+            Color::from_rgba(0, 0, 0, 170),
+        );
         draw_text_ex(
             &format!("L:{} R:{} {}", left, right, rel),
-            SW - 184.0, ly + 0.0,
-            TextParams { font_size: 16, color: Color::from_rgba(220, 235, 220, 255), ..Default::default() },
+            SW - 184.0,
+            ly + 0.0,
+            TextParams {
+                font_size: 16,
+                color: Color::from_rgba(220, 235, 220, 255),
+                ..Default::default()
+            },
         );
     }
 }
@@ -1357,32 +1891,75 @@ fn draw_quantity_comparison(hazards: &[Hazard]) {
 fn draw_pattern_legend() {
     let bx = 20.0;
     let by = FOOTER_TOP + 40.0;
-    draw_rectangle(bx - 6.0, by - 22.0, SW - 28.0, 100.0, Color::from_rgba(8, 16, 28, 220));
-    draw_rectangle_lines(bx - 6.0, by - 22.0, SW - 28.0, 100.0, 1.5, Color::from_rgba(60, 100, 80, 200));
+    draw_rectangle(
+        bx - 6.0,
+        by - 22.0,
+        SW - 28.0,
+        100.0,
+        Color::from_rgba(8, 16, 28, 220),
+    );
+    draw_rectangle_lines(
+        bx - 6.0,
+        by - 22.0,
+        SW - 28.0,
+        100.0,
+        1.5,
+        Color::from_rgba(60, 100, 80, 200),
+    );
     draw_text_ex(
-        "Road pattern (AB):", bx, by,
-        TextParams { font_size: 17, color: Color::from_rgba(220, 235, 220, 255), ..Default::default() },
+        "Road pattern (AB):",
+        bx,
+        by,
+        TextParams {
+            font_size: 17,
+            color: Color::from_rgba(220, 235, 220, 255),
+            ..Default::default()
+        },
     );
     for i in 0..4u32 {
-        let c = if i % 2 == 0 { Color::from_rgba(220, 60, 60, 255) } else { Color::from_rgba(60, 110, 230, 255) };
+        let c = if i % 2 == 0 {
+            Color::from_rgba(220, 60, 60, 255)
+        } else {
+            Color::from_rgba(60, 110, 230, 255)
+        };
         draw_rectangle(bx + 200.0 + i as f32 * 50.0, by - 14.0, 40.0, 22.0, c);
         draw_text_ex(
             if i % 2 == 0 { "A" } else { "B" },
-            bx + 215.0 + i as f32 * 50.0, by + 0.0,
-            TextParams { font_size: 17, color: WHITE, ..Default::default() },
+            bx + 215.0 + i as f32 * 50.0,
+            by + 0.0,
+            TextParams {
+                font_size: 17,
+                color: WHITE,
+                ..Default::default()
+            },
         );
     }
     draw_text_ex(
-        "River pattern (AAB):", bx, by + 44.0,
-        TextParams { font_size: 17, color: Color::from_rgba(220, 235, 220, 255), ..Default::default() },
+        "River pattern (AAB):",
+        bx,
+        by + 44.0,
+        TextParams {
+            font_size: 17,
+            color: Color::from_rgba(220, 235, 220, 255),
+            ..Default::default()
+        },
     );
     for i in 0..3u32 {
-        let c = if i < 2 { Color::from_rgba(220, 60, 60, 255) } else { Color::from_rgba(60, 110, 230, 255) };
+        let c = if i < 2 {
+            Color::from_rgba(220, 60, 60, 255)
+        } else {
+            Color::from_rgba(60, 110, 230, 255)
+        };
         draw_rectangle(bx + 200.0 + i as f32 * 50.0, by + 30.0, 40.0, 22.0, c);
         draw_text_ex(
             if i < 2 { "A" } else { "B" },
-            bx + 215.0 + i as f32 * 50.0, by + 44.0,
-            TextParams { font_size: 17, color: WHITE, ..Default::default() },
+            bx + 215.0 + i as f32 * 50.0,
+            by + 44.0,
+            TextParams {
+                font_size: 17,
+                color: WHITE,
+                ..Default::default()
+            },
         );
     }
 }
@@ -1391,8 +1968,14 @@ fn draw_pattern_legend() {
 fn draw_frog(x: f32, y: f32, squash: f32, face_dir: f32, time: f32, invincible_for: f32) {
     let inv = invincible_for > 0.0;
     let alpha: f32 = if inv {
-        if (time * 16.0).sin() > 0.0 { 0.90 } else { 0.35 }
-    } else { 1.0 };
+        if (time * 16.0).sin() > 0.0 {
+            0.90
+        } else {
+            0.35
+        }
+    } else {
+        1.0
+    };
     let tint = |r: u8, g: u8, b: u8, a: u8| -> Color {
         let cyan_mix = if inv { 0.25 } else { 0.0 };
         Color::new(
@@ -1407,8 +1990,13 @@ fn draw_frog(x: f32, y: f32, squash: f32, face_dir: f32, time: f32, invincible_f
     let rx = 24.0 * (1.0 + s * 0.45);
     let ry = 24.0 * (1.0 - s * 0.30);
     // Shadow
-    draw_ellipse_filled(x, y + 24.0 + s * 5.0, 22.0 - s * 6.0, 6.0,
-        Color::new(0.0, 0.0, 0.0, 0.35 * alpha));
+    draw_ellipse_filled(
+        x,
+        y + 24.0 + s * 5.0,
+        22.0 - s * 6.0,
+        6.0,
+        Color::new(0.0, 0.0, 0.0, 0.35 * alpha),
+    );
     // Hind legs
     let leg_col = tint(50, 170, 90, 255);
     draw_circle(x - rx * 0.55, y + ry * 0.45, 8.5, leg_col);
@@ -1417,7 +2005,13 @@ fn draw_frog(x: f32, y: f32, squash: f32, face_dir: f32, time: f32, invincible_f
     let body_col = tint(85, 220, 120, 255);
     draw_ellipse_filled(x, y, rx, ry, body_col);
     // Belly
-    draw_ellipse_filled(x, y + ry * 0.25, rx * 0.7, ry * 0.45, tint(190, 245, 200, 220));
+    draw_ellipse_filled(
+        x,
+        y + ry * 0.25,
+        rx * 0.7,
+        ry * 0.45,
+        tint(190, 245, 200, 220),
+    );
     // Eyes
     let eye_dx = rx * 0.45;
     let eye_y = y - ry * 0.55;
@@ -1427,13 +2021,41 @@ fn draw_frog(x: f32, y: f32, squash: f32, face_dir: f32, time: f32, invincible_f
     draw_circle(x - eye_dx, eye_y, eye_r, tint(250, 250, 250, 255));
     draw_circle(x + eye_dx, eye_y, eye_r, tint(250, 250, 250, 255));
     let pupil_off = face_dir.clamp(-1.0, 1.0) * 2.5;
-    draw_circle(x - eye_dx + pupil_off, eye_y + 1.5, 4.5, tint(20, 20, 30, 255));
-    draw_circle(x + eye_dx + pupil_off, eye_y + 1.5, 4.5, tint(20, 20, 30, 255));
-    draw_circle(x - eye_dx + pupil_off + 1.5, eye_y, 1.5, tint(255, 255, 255, 230));
-    draw_circle(x + eye_dx + pupil_off + 1.5, eye_y, 1.5, tint(255, 255, 255, 230));
+    draw_circle(
+        x - eye_dx + pupil_off,
+        eye_y + 1.5,
+        4.5,
+        tint(20, 20, 30, 255),
+    );
+    draw_circle(
+        x + eye_dx + pupil_off,
+        eye_y + 1.5,
+        4.5,
+        tint(20, 20, 30, 255),
+    );
+    draw_circle(
+        x - eye_dx + pupil_off + 1.5,
+        eye_y,
+        1.5,
+        tint(255, 255, 255, 230),
+    );
+    draw_circle(
+        x + eye_dx + pupil_off + 1.5,
+        eye_y,
+        1.5,
+        tint(255, 255, 255, 230),
+    );
     // Mouth
     let smile_col = tint(30, 90, 50, 255);
-    draw_arc(x, y + ry * 0.2, rx * 0.45, 0.15 * PI, 0.85 * PI, 2.5, smile_col);
+    draw_arc(
+        x,
+        y + ry * 0.2,
+        rx * 0.45,
+        0.15 * PI,
+        0.85 * PI,
+        2.5,
+        smile_col,
+    );
 }
 
 fn draw_arc(cx: f32, cy: f32, r: f32, start: f32, end: f32, thickness: f32, color: Color) {
@@ -1486,10 +2108,30 @@ fn draw_car(x: f32, y: f32, w: f32, h: f32, color: Color, going_right: bool) {
     draw_rectangle(x + w * 0.18, win_y, win_w, win_h, win_col);
     draw_rectangle(x + w * 0.55, win_y, win_w, win_h, win_col);
     let wheel_r = h * 0.30;
-    draw_circle(x + w * 0.22, y + h - 3.0, wheel_r, Color::from_rgba(30, 30, 30, 255));
-    draw_circle(x + w * 0.78, y + h - 3.0, wheel_r, Color::from_rgba(30, 30, 30, 255));
-    draw_circle(x + w * 0.22, y + h - 3.0, wheel_r * 0.45, Color::from_rgba(110, 110, 120, 255));
-    draw_circle(x + w * 0.78, y + h - 3.0, wheel_r * 0.45, Color::from_rgba(110, 110, 120, 255));
+    draw_circle(
+        x + w * 0.22,
+        y + h - 3.0,
+        wheel_r,
+        Color::from_rgba(30, 30, 30, 255),
+    );
+    draw_circle(
+        x + w * 0.78,
+        y + h - 3.0,
+        wheel_r,
+        Color::from_rgba(30, 30, 30, 255),
+    );
+    draw_circle(
+        x + w * 0.22,
+        y + h - 3.0,
+        wheel_r * 0.45,
+        Color::from_rgba(110, 110, 120, 255),
+    );
+    draw_circle(
+        x + w * 0.78,
+        y + h - 3.0,
+        wheel_r * 0.45,
+        Color::from_rgba(110, 110, 120, 255),
+    );
     let hx = if going_right { x + w - 6.0 } else { x + 6.0 };
     draw_circle(hx, y + h * 0.35, 4.0, Color::from_rgba(255, 230, 110, 255));
     draw_circle(hx, y + h * 0.35, 2.0, Color::from_rgba(255, 255, 220, 255));
@@ -1498,7 +2140,9 @@ fn draw_car(x: f32, y: f32, w: f32, h: f32, color: Color, going_right: bool) {
 fn draw_log(x: f32, y: f32, w: f32, h: f32, color: Color, oval_emphasis: bool) {
     draw_rectangle(x + 3.0, y + h - 1.0, w, 4.0, Color::from_rgba(0, 0, 0, 110));
     let r = h * 0.5;
-    if w > 2.0 * r { draw_rectangle(x + r, y, w - 2.0 * r, h, color); }
+    if w > 2.0 * r {
+        draw_rectangle(x + r, y, w - 2.0 * r, h, color);
+    }
     draw_circle(x + r, y + r, r, color);
     draw_circle(x + w - r, y + r, r, color);
     let dark = Color::from_rgba(45, 28, 14, 200);
@@ -1512,8 +2156,14 @@ fn draw_log(x: f32, y: f32, w: f32, h: f32, color: Color, oval_emphasis: bool) {
     draw_circle_lines(x + w - r, y + r, r * 0.55, 1.5, dark);
     draw_circle_lines(x + w - r, y + r, r * 0.32, 1.2, dark);
     if oval_emphasis {
-        draw_ellipse_lines(x + w * 0.5, y + h * 0.5, w * 0.5 - 2.0, h * 0.45, 2.5,
-            Color::from_rgba(255, 240, 130, 220));
+        draw_ellipse_lines(
+            x + w * 0.5,
+            y + h * 0.5,
+            w * 0.5 - 2.0,
+            h * 0.45,
+            2.5,
+            Color::from_rgba(255, 240, 130, 220),
+        );
     }
 }
 
@@ -1546,7 +2196,6 @@ fn draw_heart(cx: f32, cy: f32, r: f32, color: Color) {
     );
 }
 
-
 // ─────────────────────────────────────────────────────────────────────────────
 //  Tests
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1560,9 +2209,20 @@ mod tests {
             let cy = FrogLane::lane_y(lane);
             let top = cy - LANE_H * 0.5;
             let bot = cy + LANE_H * 0.5;
-            assert!(top >= LANE_TOP - 0.001, "lane {} top {} above LANE_TOP {}", lane, top, LANE_TOP);
-            assert!(bot <= LANE_TOP + LANES as f32 * LANE_H + 0.001,
-                "lane {} bot {} below LANE_TOP+lanes {}", lane, bot, LANE_TOP + LANES as f32 * LANE_H);
+            assert!(
+                top >= LANE_TOP - 0.001,
+                "lane {} top {} above LANE_TOP {}",
+                lane,
+                top,
+                LANE_TOP
+            );
+            assert!(
+                bot <= LANE_TOP + LANES as f32 * LANE_H + 0.001,
+                "lane {} bot {} below LANE_TOP+lanes {}",
+                lane,
+                bot,
+                LANE_TOP + LANES as f32 * LANE_H
+            );
         }
     }
 
@@ -1571,8 +2231,18 @@ mod tests {
         let mut rects = Vec::new();
         for i in 0..12 {
             let r = lesson_tile_rect(i);
-            assert!(r.x >= 0.0 && r.x + r.w <= SW, "tile {} overflows width: {:?}", i, r);
-            assert!(r.y >= 0.0 && r.y + r.h <= SH, "tile {} overflows height: {:?}", i, r);
+            assert!(
+                r.x >= 0.0 && r.x + r.w <= SW,
+                "tile {} overflows width: {:?}",
+                i,
+                r
+            );
+            assert!(
+                r.y >= 0.0 && r.y + r.h <= SH,
+                "tile {} overflows height: {:?}",
+                i,
+                r
+            );
             for prev in &rects {
                 let prev_r: Rect = *prev;
                 let separated = r.x + r.w <= prev_r.x
